@@ -89,9 +89,11 @@ Following the specification (`angular.dev/tutorials` -> *Learn Angular*), the 10
   - **Navigation (`RouterLink`):** direct links to `/login`, `/nurse-list`, and `/nurse-search`, with `'' -> /home` configured in `src/app/app.routes.ts`.
   - **Verification:** clean `ng build` with zero warnings and `ng test` passing 5/5 tests (2 in `app.component.spec.ts`, 3 in `home.component.spec.ts`).
 - **Evidence:** screenshots in [`docs/screens/home/`](../screens/home/):
+  - [`home-desktop.png`](../screens/home/home-desktop.png) — Desktop view (`1440x900`) with hospital emblem, shift selector, and navigation cards.
+  - [`home-tablet.png`](../screens/home/home-tablet.png) — Tablet responsive view (`768x1024`).
+  - [`home-mobile.png`](../screens/home/home-mobile.png) — Mobile responsive view (`390x844`).
   - [`home-morning.png`](../screens/home/home-morning.png) — Initial view displaying the hospital logo, `Morning Shift`, and the 3 navigation cards.
   - [`home-night.png`](../screens/home/home-night.png) — Updated view after `(click)` interaction (`Night Shift` and `On-Call Guard` badge rendered via `@switch`).
-  - [`home-mobile.png`](../screens/home/home-mobile.png) — Mobile responsive layout check (`390x844`).
 
 ### 5.3. Login Screen Component (`Login`) — Christopher Roger Tito (`#3`)
 - **Branch:** `3-develop-login-component-with-validation-and-role-switcher`
@@ -121,6 +123,9 @@ Following the specification (`angular.dev/tutorials` -> *Learn Angular*), the 10
     - `ng test` passing 14/14 tests across 3 files, 9 of them new in `login.component.spec.ts`: rendering, navigation, role switch, validation, password toggle, invalid credentials, lock, wrong role and login/logout.
     - `Home -> Login -> Home` navigation checked in Chrome with no console errors.
 - **Evidence:** screenshots in [`docs/screens/login/`](../screens/login/):
+  - [`login-desktop.png`](../screens/login/login-desktop.png) — Desktop view (`1440x900`) with informational side panel and authentication form card.
+  - [`login-tablet.png`](../screens/login/login-tablet.png) — Tablet responsive view (`768x1024`).
+  - [`login-mobile.png`](../screens/login/login-mobile.png) — Mobile responsive view (`390x844`) with single-column stacked layout.
   - [`login-home-link.png`](../screens/login/login-home-link.png) — Home *Nurse Login* card that navigates to `/login`.
   - [`login-default.png`](../screens/login/login-default.png) — Initial view with the logo, the role switcher (`@for`) and the form.
   - [`login-role-switch.png`](../screens/login/login-role-switch.png) — After clicking `Head Nurse` (`(click)` -> `Sign in as Head Nurse` and description rendered via `@switch`).
@@ -128,7 +133,6 @@ Following the specification (`angular.dev/tutorials` -> *Learn Angular*), the 10
   - [`login-invalid-credentials.png`](../screens/login/login-invalid-credentials.png) — Invalid credentials with remaining attempts and visible password (`Hide`).
   - [`login-locked.png`](../screens/login/login-locked.png) — Form locked after 3 failed attempts.
   - [`login-success.png`](../screens/login/login-success.png) — Access granted as `Supervisor` with the welcome panel and the `Go to Home` link.
-  - [`login-mobile.png`](../screens/login/login-mobile.png) — Mobile responsive layout check (`390x844`).
 
 ### 5.4. Registered Nurses List Screen Component (`Nurse List`) — Gorka Ramirez (`#4`)
 - **Branch:** `4-develop-registered-nurses-list-screen-component`
@@ -153,6 +157,9 @@ Following the specification (`angular.dev/tutorials` -> *Learn Angular*), the 10
     - `ng test --watch=false` passing 5/5 tests in `nurse-list.component.spec.ts` (within the full 28/28 suite across 5 files): component creation, logo and `/home` link, rendering all 10 nurses, shift filtering/cycling, and selecting/closing nurse details.
     - `ng build` generates the bundle cleanly (with a CSS budget warning on `nurse-list.component.css`: `6.29 kB` vs the `4.00 kB` warning budget).
 - **Evidence:** screenshots in [`docs/screens/nurse-list/`](../screens/nurse-list/):
+  - [`nurse-list-desktop.png`](../screens/nurse-list/nurse-list-desktop.png) — Desktop view (`1440x900`) with upper inspection card and nurses roster grid.
+  - [`nurse-list-tablet.png`](../screens/nurse-list/nurse-list-tablet.png) — Tablet responsive view (`768x1024`).
+  - [`nurse-list-mobile.png`](../screens/nurse-list/nurse-list-mobile.png) — Mobile responsive view (`390x844`).
   - [`01_home_to_nurse_list.png`](../screens/nurse-list/01_home_to_nurse_list.png) — `Home` screen showing the *Registered Nurses* card linking to `/nurse-list`.
   - [`02_nurse_list_default_all.png`](../screens/nurse-list/02_nurse_list_default_all.png) — Initial view with the `All` filter (`10 of 10 Staff`, `7 On Duty`), `Ana` (`ID #1`) selected, and top roster cards.
   - [`02_nurse_list_default_all_fullpage.png`](../screens/nurse-list/02_nurse_list_default_all_fullpage.png) — Full-page capture showing all 10 roster cards and the footer link back to `Home`.
@@ -189,6 +196,9 @@ Following the specification (`angular.dev/tutorials` -> *Learn Angular*), the 10
     - `ng test --watch=false` passing 9/9 tests in `nurse-search.component.spec.ts` (within the full 28/28 suite across 5 files): component creation, logo/icon/Home links, 3 default results for `'An'`, typed-name search, restoring sample results from no-results state, quick-search chips, no-results state, clear search, and toggling nurse details.
     - `ng build` generates the bundle cleanly (with a CSS budget warning on `nurse-search.component.css`: `5.14 kB` vs the `4.00 kB` warning budget).
 - **Evidence:** screenshots in [`docs/screens/nurse-search/`](../screens/nurse-search/):
+  - [`nurse-search-desktop.png`](../screens/nurse-search/nurse-search-desktop.png) — Desktop view (`1440x900`) with search bar, quick-search chips, and 3 result cards.
+  - [`nurse-search-tablet.png`](../screens/nurse-search/nurse-search-tablet.png) — Tablet responsive view (`768x1024`).
+  - [`nurse-search-mobile.png`](../screens/nurse-search/nurse-search-mobile.png) — Mobile responsive view (`390x844`).
   - [`searchDefault.png`](../screens/nurse-search/searchDefault.png) — Initial view with default query `"An"` displaying 3 results (`Ana`, `Antonio Garcia`, `Manuel Garcia`).
   - [`searchTypedName.png`](../screens/nurse-search/searchTypedName.png) — Name search (`"lucia"`) showing `1 result for "lucia"` with the `Lucia` quick-search chip active.
   - [`searchResultDetails.png`](../screens/nurse-search/searchResultDetails.png) — Expanded details (`Email`, `Phone`, `Ward / Room`, `Experience`) rendered via `@if` after clicking `Antonio Garcia`.
@@ -209,7 +219,98 @@ Following the specification (`angular.dev/tutorials` -> *Learn Angular*), the 10
 
 ---
 
-## 7. Repository Structure
+## 7. Application Flowcharts and Navigation Architecture
+
+### 7.1. SPA Route Map (`src/app/app.routes.ts`)
+
+```mermaid
+flowchart LR
+    Root["/ (root) & ** (fallback)"] -->|redirectTo| Home["/home - Home: Portal & Shift Selector"]
+    Home <-->|RouterLink| Login["/login - Login: Role-based Authentication"]
+    Home <-->|RouterLink| List["/nurse-list - NurseList: Nurse Directory"]
+    Home <-->|RouterLink| Search["/nurse-search - NurseSearch: Search by Name"]
+```
+
+### 7.2. Flowchart: Authentication & Attempt Control (`Login`)
+
+```mermaid
+flowchart TD
+    Start(["Start: User accesses /login"]) --> SelectRole["Select Role: Nurse | Head Nurse | Supervisor"]
+    SelectRole --> FillCreds["Enter credentials or click 'Fill demo account'"]
+    FillCreds --> CheckToggle["(Optional) Click Show/Hide password"]
+    CheckToggle --> Submit["Click 'Sign in' (submit)"]
+    Submit --> ValidateFormat{"Empty fields or invalid format?"}
+    ValidateFormat -- "Yes" --> ShowErrors["Show validation errors (@if)"]
+    ShowErrors --> FillCreds
+    ValidateFormat -- "No" --> CheckLocked{"Form locked? (attempts >= 3)"}
+    CheckLocked -- "Yes" --> LockoutBanner["Show 'Account Locked' banner and disable controls"]
+    CheckLocked -- "No" --> MatchDemo{"Do credentials match DEMO_ACCOUNTS?"}
+    MatchDemo -- "No" --> IncAttempts["Increment failed attempt counter (+1)"]
+    IncAttempts --> CheckNewLock{"Failed attempts >= 3?"}
+    CheckNewLock -- "Yes" --> LockoutBanner
+    CheckNewLock -- "No" --> ShowInvalidAlert["Show invalid credentials alert and remaining attempts"]
+    ShowInvalidAlert --> FillCreds
+    MatchDemo -- "Yes" --> ResetAttempts["Reset failure counter to 0"]
+    ResetAttempts --> SuccessState["State 'success': Render welcome panel (@if)"]
+    SuccessState --> LogoutAction["Options: 'Sign out' (resetForm) or 'Go to Home' (RouterLink)"]
+```
+
+### 7.3. Flowchart: Directory & Shift Filtering (`Nurse List`)
+
+```mermaid
+flowchart TD
+    StartList(["Start: User accesses /nurse-list"]) --> LoadData["Load MOCK_NURSES (10 records) and metrics"]
+    LoadData --> DefaultView["Active filter: 'All' / Upper panel: placeholder (@else)"]
+    DefaultView --> UserAction{"User Action"}
+
+    UserAction -- "Click shift tab" --> ApplyFilter["selectFilter(shift): Update activeFilter signal"]
+    UserAction -- "Click 'Cycle Filter' button" --> CycleFilter["cycleFilter(): Cycle to next shift in list"]
+
+    ApplyFilter --> EvalSwitch["Evaluate @switch (activeFilter) and filter staff"]
+    CycleFilter --> EvalSwitch
+
+    EvalSwitch --> CheckCount{"filteredNurses().length > 0?"}
+    CheckCount -- "No" --> EmptyState["Show empty state (@else) and 'Reset Filter' button"]
+    CheckCount -- "Yes" --> RenderGrid["Render cards with @for and status badges"]
+
+    UserAction -- "Click nurse card" --> SelectNurse["selectNurse(nurse): Set selectedNurse signal"]
+    SelectNurse --> ShowDetail["Render inspection panel (@if) with full profile"]
+    ShowDetail --> ClearNurse["Click '×' button (clearSelection)"]
+    ClearNurse --> DefaultView
+```
+
+### 7.4. Flowchart: Reactive Search & Dynamic Chips (`Nurse Search`)
+
+```mermaid
+flowchart TD
+    StartSearch(["Start: User accesses /nurse-search"]) --> InitDefault["Load default query searchTerm = 'An'"]
+    InitDefault --> ExecSearch["Run reactive filter over MOCK_NURSES"]
+    ExecSearch --> ResultsDef["Get 3 sample results: Ana, Antonio Garcia, Manuel Garcia"]
+    ResultsDef --> UserSearchAction{"User Action"}
+
+    UserSearchAction -- "Type in search box" --> OnInput["onSearchChange(term)"]
+    UserSearchAction -- "Click quick chip ('An', 'Garcia', 'Lucia', 'Pablo')" --> ApplyChip["applySuggestion(query)"]
+    UserSearchAction -- "Click 'Clear' button" --> ClearInput["clearSearch(): searchTerm = ''"]
+
+    OnInput --> EvalQuery{"Evaluate searchTerm()"}
+    ApplyChip --> EvalQuery
+    ClearInput --> EvalQuery
+
+    EvalQuery -- "searchTerm is empty" --> PromptState["Show initial prompt (@if !searchTerm)"]
+    EvalQuery -- "searchTerm has value" --> FilterMocks["Filter MOCK_NURSES by name (case-insensitive)"]
+
+    FilterMocks --> CheckResults{"Matches found?"}
+    CheckResults -- "0 matches" --> NoResultsState["Show no results state (@else if) & 'Show sample results' button"]
+    NoResultsState -- "Click 'Show sample results'" --> InitDefault
+
+    CheckResults -- ">= 1 matches" --> RenderResults["Show results count and list with @for"]
+    RenderResults --> ClickResult["Click nurse card (selectNurse)"]
+    ClickResult --> ToggleAccordion["Toggle expandable detail card (@if)"]
+```
+
+---
+
+## 8. Repository Structure
 
 ```text
 Nurse-Simulator-Frontend/
@@ -256,7 +357,7 @@ Nurse-Simulator-Frontend/
 
 ---
 
-## 8. Local Setup & Execution
+## 9. Local Setup & Execution
 
 ```bash
 # 1. Clone repository
@@ -277,7 +378,7 @@ npm test
 
 ---
 
-## 9. In-Person Review Checklist (Deliverable 2)
+## 10. In-Person Review Checklist (Deliverable 2)
 
 - [ ] All screens run locally via `ng serve` without console errors.
 - [ ] Bidirectional navigation works across `Home <-> Login`, `Home <-> Nurse List`, and `Home <-> Nurse Search`.
