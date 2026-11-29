@@ -89,9 +89,11 @@ Siguiendo las pautas del enunciado (`angular.dev/tutorials` -> *Learn Angular*),
   - **Navegación (`RouterLink`):** enlaces directos hacia `/login`, `/nurse-list` y `/nurse-search`, con redirección base `'' -> /home` en `src/app/app.routes.ts`.
   - **Verificación:** compilación `ng build` sin errores ni advertencias y `ng test` con 5/5 tests superados (2 en `app.component.spec.ts` y 3 en `home.component.spec.ts`).
 - **Evidencias:** capturas en [`docs/screens/home/`](../screens/home/):
+  - [`home-desktop.png`](../screens/home/home-desktop.png) — Vista en ordenador (`1440x900`) con logotipo, selección de turno y módulos de acceso directo.
+  - [`home-tablet.png`](../screens/home/home-tablet.png) — Vista responsive en tablet (`768x1024`).
+  - [`home-mobile.png`](../screens/home/home-mobile.png) — Vista responsive en móvil (`390x844`).
   - [`home-morning.png`](../screens/home/home-morning.png) — Vista inicial con el logotipo hospitalario, el turno `Morning Shift` y las 3 tarjetas de navegación.
   - [`home-night.png`](../screens/home/home-night.png) — Estado tras pulsar el selector de turno (`(click)` -> `Night Shift` y etiqueta `On-Call Guard` mediante `@switch`).
-  - [`home-mobile.png`](../screens/home/home-mobile.png) — Comprobación de diseño responsive en vista móvil (`390x844`).
 
 ### 5.3. Pantalla de Validación de Login (`Login`) — Christopher Roger Tito (`#3`)
 - **Rama:** `3-develop-login-component-with-validation-and-role-switcher`
@@ -121,6 +123,9 @@ Siguiendo las pautas del enunciado (`angular.dev/tutorials` -> *Learn Angular*),
     - `ng test` con 14/14 tests superados en 3 archivos, de los cuales 9 son nuevos en `login.component.spec.ts`: renderizado, navegación, cambio de rol, validación, mostrar/ocultar contraseña, credenciales incorrectas, bloqueo, rol incorrecto y login/logout.
     - Navegación `Home -> Login -> Home` comprobada en Chrome sin errores en consola.
 - **Evidencias:** capturas en [`docs/screens/login/`](../screens/login/):
+  - [`login-desktop.png`](../screens/login/login-desktop.png) — Vista en ordenador (`1440x900`) con panel lateral informativo y formulario de autenticación.
+  - [`login-tablet.png`](../screens/login/login-tablet.png) — Vista responsive en tablet (`768x1024`).
+  - [`login-mobile.png`](../screens/login/login-mobile.png) — Vista responsive en móvil (`390x844`) con distribución adaptada a una columna.
   - [`login-home-link.png`](../screens/login/login-home-link.png) — Tarjeta *Nurse Login* de la Home que navega a `/login`.
   - [`login-default.png`](../screens/login/login-default.png) — Vista inicial con el logotipo, el selector de roles (`@for`) y el formulario.
   - [`login-role-switch.png`](../screens/login/login-role-switch.png) — Tras pulsar `Head Nurse` (`(click)` -> `Sign in as Head Nurse` y descripción mediante `@switch`).
@@ -128,7 +133,6 @@ Siguiendo las pautas del enunciado (`angular.dev/tutorials` -> *Learn Angular*),
   - [`login-invalid-credentials.png`](../screens/login/login-invalid-credentials.png) — Credenciales incorrectas con intentos restantes y contraseña visible (`Hide`).
   - [`login-locked.png`](../screens/login/login-locked.png) — Formulario bloqueado tras 3 intentos fallidos.
   - [`login-success.png`](../screens/login/login-success.png) — Acceso concedido como `Supervisor` con el panel de bienvenida y el enlace `Go to Home`.
-  - [`login-mobile.png`](../screens/login/login-mobile.png) — Comprobación de diseño responsive en vista móvil (`390x844`).
 
 ### 5.4. Pantalla de Enfermeros Registrados (`Nurse List`) — Gorka Ramirez (`#4`)
 - **Rama:** `4-develop-registered-nurses-list-screen-component`
@@ -153,6 +157,9 @@ Siguiendo las pautas del enunciado (`angular.dev/tutorials` -> *Learn Angular*),
     - `ng test --watch=false` con 5/5 tests superados en `nurse-list.component.spec.ts` (dentro de la suite completa con 28/28 tests en 5 archivos): creación, logotipo y enlace a `/home`, renderizado de los 10 enfermeros, filtrado por turno/ciclo y selección/cierre del panel de detalle.
     - `ng build` genera el bundle correctamente (con advertencia de presupuesto CSS en `nurse-list.component.css`: `6.29 kB` frente al límite de aviso de `4.00 kB`).
 - **Evidencias:** capturas en [`docs/screens/nurse-list/`](../screens/nurse-list/):
+  - [`nurse-list-desktop.png`](../screens/nurse-list/nurse-list-desktop.png) — Vista en ordenador (`1440x900`) con panel superior de inspección y directorio de enfermeros.
+  - [`nurse-list-tablet.png`](../screens/nurse-list/nurse-list-tablet.png) — Vista responsive en tablet (`768x1024`).
+  - [`nurse-list-mobile.png`](../screens/nurse-list/nurse-list-mobile.png) — Vista responsive en móvil (`390x844`).
   - [`01_home_to_nurse_list.png`](../screens/nurse-list/01_home_to_nurse_list.png) — Vista de `Home` con el módulo *Registered Nurses* hacia `/nurse-list`.
   - [`02_nurse_list_default_all.png`](../screens/nurse-list/02_nurse_list_default_all.png) — Vista inicial con el filtro `All` (`10 of 10 Staff`, `7 On Duty`), detalle de `Ana` (`ID #1`) y primeras tarjetas.
   - [`02_nurse_list_default_all_fullpage.png`](../screens/nurse-list/02_nurse_list_default_all_fullpage.png) — Captura de página completa con los 10 enfermeros del directorio y el enlace inferior a `Home`.
@@ -189,6 +196,9 @@ Siguiendo las pautas del enunciado (`angular.dev/tutorials` -> *Learn Angular*),
     - `ng test --watch=false` con 9/9 tests superados en `nurse-search.component.spec.ts` (dentro de la suite completa con 28/28 tests en 5 archivos): creación, logotipo/icono/enlaces, 3 resultados por defecto para `'An'`, búsqueda por nombre escrito, restauración desde estado sin resultados, chips rápidos, estado sin coincidencias, limpieza de búsqueda y despliegue/cierre de detalles.
     - `ng build` genera el bundle correctamente (con advertencia de presupuesto CSS en `nurse-search.component.css`: `5.14 kB` frente al límite de aviso de `4.00 kB`).
 - **Evidencias:** capturas en [`docs/screens/nurse-search/`](../screens/nurse-search/):
+  - [`nurse-search-desktop.png`](../screens/nurse-search/nurse-search-desktop.png) — Vista en ordenador (`1440x900`) del buscador con 3 resultados y chips rápidos.
+  - [`nurse-search-tablet.png`](../screens/nurse-search/nurse-search-tablet.png) — Vista responsive en tablet (`768x1024`).
+  - [`nurse-search-mobile.png`](../screens/nurse-search/nurse-search-mobile.png) — Vista responsive en móvil (`390x844`).
   - [`searchDefault.png`](../screens/nurse-search/searchDefault.png) — Vista inicial con la consulta por defecto `"An"` mostrando 3 resultados (`Ana`, `Antonio Garcia`, `Manuel Garcia`).
   - [`searchTypedName.png`](../screens/nurse-search/searchTypedName.png) — Búsqueda por nombre (`"lucia"`) mostrando `1 result for "lucia"` y el chip `Lucia` activo.
   - [`searchResultDetails.png`](../screens/nurse-search/searchResultDetails.png) — Estado tras pulsar una tarjeta (`(click)` -> detalles expandidos de `Antonio Garcia` con email, teléfono, planta y experiencia vía `@if`).
@@ -209,7 +219,98 @@ Siguiendo las pautas del enunciado (`angular.dev/tutorials` -> *Learn Angular*),
 
 ---
 
-## 7. Estructura del Proyecto
+## 7. Diagramas de Flujo y Arquitectura de la Aplicación
+
+### 7.1. Mapa de Rutas SPA (`src/app/app.routes.ts`)
+
+```mermaid
+flowchart LR
+    Root["/ (root) & ** (fallback)"] -->|redirectTo| Home["/home - Home: Portal y Selector de Turno"]
+    Home <-->|RouterLink| Login["/login - Login: Acceso por Rol y Validación"]
+    Home <-->|RouterLink| List["/nurse-list - NurseList: Directorio de Enfermeros"]
+    Home <-->|RouterLink| Search["/nurse-search - NurseSearch: Búsqueda por Nombre"]
+```
+
+### 7.2. Diagrama de Flujo: Autenticación y Control de Intentos (`Login`)
+
+```mermaid
+flowchart TD
+    Start(["Inicio: Usuario accede a /login"]) --> SelectRole["Seleccionar Rol: Nurse | Head Nurse | Supervisor"]
+    SelectRole --> FillCreds["Introducir credenciales o pulsar 'Fill demo account'"]
+    FillCreds --> CheckToggle["(Opcional) Pulsar Show/Hide password"]
+    CheckToggle --> Submit["Pulsar 'Sign in' (submit)"]
+    Submit --> ValidateFormat{"¿Campos vacíos o formato inválido?"}
+    ValidateFormat -- "Sí" --> ShowErrors["Mostrar errores de validación (@if)"]
+    ShowErrors --> FillCreds
+    ValidateFormat -- "No" --> CheckLocked{"¿Formulario bloqueado? (attempts >= 3)"}
+    CheckLocked -- "Sí" --> LockoutBanner["Mostrar banner 'Account Locked' y deshabilitar controles"]
+    CheckLocked -- "No" --> MatchDemo{"¿Credenciales coinciden con DEMO_ACCOUNTS?"}
+    MatchDemo -- "No" --> IncAttempts["Incrementar contador de intentos fallidos (+1)"]
+    IncAttempts --> CheckNewLock{"¿Intentos fallidos >= 3?"}
+    CheckNewLock -- "Sí" --> LockoutBanner
+    CheckNewLock -- "No" --> ShowInvalidAlert["Mostrar alerta de credenciales incorrectas e intentos restantes"]
+    ShowInvalidAlert --> FillCreds
+    MatchDemo -- "Sí" --> ResetAttempts["Reiniciar contador de fallos a 0"]
+    ResetAttempts --> SuccessState["Estado 'success': Renderizar panel de bienvenida (@if)"]
+    SuccessState --> LogoutAction["Opciones: 'Sign out' (resetForm) o 'Go to Home' (RouterLink)"]
+```
+
+### 7.3. Diagrama de Flujo: Directorio y Filtrado por Turno (`Nurse List`)
+
+```mermaid
+flowchart TD
+    StartList(["Inicio: Usuario accede a /nurse-list"]) --> LoadData["Cargar MOCK_NURSES (10 registros) y métricas"]
+    LoadData --> DefaultView["Filtro activo: 'All' / Panel superior: placeholder (@else)"]
+    DefaultView --> UserAction{"Acción del Usuario"}
+
+    UserAction -- "Pulsar pestaña de turno" --> ApplyFilter["selectFilter(shift): Actualizar activeFilter signal"]
+    UserAction -- "Pulsar botón 'Cycle Filter'" --> CycleFilter["cycleFilter(): Avanzar al siguiente turno cíclicamente"]
+
+    ApplyFilter --> EvalSwitch["Evaluar @switch (activeFilter) y filtrar personal"]
+    CycleFilter --> EvalSwitch
+
+    EvalSwitch --> CheckCount{"¿filteredNurses().length > 0?"}
+    CheckCount -- "No" --> EmptyState["Mostrar estado vacío (@else) y botón 'Reset Filter'"]
+    CheckCount -- "Sí" --> RenderGrid["Renderizar cuadrícula con @for e insignias de turno"]
+
+    UserAction -- "Pulsar tarjeta de enfermero" --> SelectNurse["selectNurse(nurse): Asignar selectedNurse signal"]
+    SelectNurse --> ShowDetail["Renderizar panel de inspección (@if) con ficha completa"]
+    ShowDetail --> ClearNurse["Pulsar botón '×' (clearSelection)"]
+    ClearNurse --> DefaultView
+```
+
+### 7.4. Diagrama de Flujo: Búsqueda Reactiva y Chips Dinámicos (`Nurse Search`)
+
+```mermaid
+flowchart TD
+    StartSearch(["Inicio: Usuario accede a /nurse-search"]) --> InitDefault["Cargar consulta por defecto searchTerm = 'An'"]
+    InitDefault --> ExecSearch["Ejecutar filtro reactivo sobre MOCK_NURSES"]
+    ExecSearch --> ResultsDef["Obtener 3 resultados: Ana, Antonio Garcia, Manuel Garcia"]
+    ResultsDef --> UserSearchAction{"Acción del Usuario"}
+
+    UserSearchAction -- "Escribir en caja de búsqueda" --> OnInput["onSearchChange(term)"]
+    UserSearchAction -- "Pulsar chip rápido ('An', 'Garcia', 'Lucia', 'Pablo')" --> ApplyChip["applySuggestion(query)"]
+    UserSearchAction -- "Pulsar botón 'Clear'" --> ClearInput["clearSearch(): searchTerm = ''"]
+
+    OnInput --> EvalQuery{"Evaluar searchTerm()"}
+    ApplyChip --> EvalQuery
+    ClearInput --> EvalQuery
+
+    EvalQuery -- "searchTerm está vacío" --> PromptState["Mostrar sugerencia inicial (@if !searchTerm)"]
+    EvalQuery -- "searchTerm tiene valor" --> FilterMocks["Filtrar MOCK_NURSES por nombre (case-insensitive)"]
+
+    FilterMocks --> CheckResults{"¿Coincidencias encontradas?"}
+    CheckResults -- "0 coincidencias" --> NoResultsState["Mostrar estado sin resultados (@else if) y botón 'Show sample results'"]
+    NoResultsState -- "Pulsar 'Show sample results'" --> InitDefault
+
+    CheckResults -- ">= 1 coincidencias" --> RenderResults["Mostrar contador de resultados y lista con @for"]
+    RenderResults --> ClickResult["Pulsar tarjeta de enfermero (selectNurse)"]
+    ClickResult --> ToggleAccordion["Expandir/contraer acordeón de detalles completos (@if)"]
+```
+
+---
+
+## 8. Estructura del Proyecto
 
 ```text
 Nurse-Simulator-Frontend/
@@ -256,7 +357,7 @@ Nurse-Simulator-Frontend/
 
 ---
 
-## 8. Instalación y Ejecución Local
+## 9. Instalación y Ejecución Local
 
 ```bash
 # 1. Clonar el repositorio y cambiar a la rama correspondiente
@@ -277,7 +378,7 @@ npm test
 
 ---
 
-## 9. Checklist para Chequeo Presencial (Entregable 2)
+## 10. Checklist para Chequeo Presencial (Entregable 2)
 
 - [ ] Todas las pantallas funcionan localmente con `ng serve` sin errores en consola.
 - [ ] Navegación bidireccional operativa entre `Home <-> Login`, `Home <-> Nurse List` y `Home <-> Nurse Search`.

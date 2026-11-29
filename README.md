@@ -97,9 +97,17 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 - **Funcionalidad:** presenta el turno activo de planta (`Morning`, `Afternoon`, `Night`) con actualización dinámica del horario e insignia (`Standard Duty` / `On-Call Guard`) mediante `selectShift()` y `cycleShift()`, además de las 3 tarjetas de navegación hacia `/login`, `/nurse-list` y `/nurse-search`.
 - **Directivas:** `@switch (activeShift())`, `@for (shift of shifts; track shift)` y `@for (screen of screens; track screen.route)`.
 
-| Vista inicial (`Morning Shift`) | Cambio de turno (`(click)` -> `Night Shift`) | Diseño Responsive (Móvil) |
+**Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
+
+| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
 | :---: | :---: | :---: |
-| <img src="docs/screens/home/home-morning.png" alt="Home Morning Shift" width="320" /> | <img src="docs/screens/home/home-night.png" alt="Home Night Shift" width="320" /> | <img src="docs/screens/home/home-mobile.png" alt="Home Mobile" width="140" /> |
+| <img src="docs/screens/home/home-desktop.png" alt="Home Ordenador" width="310" /> | <img src="docs/screens/home/home-tablet.png" alt="Home Tablet" width="210" /> | <img src="docs/screens/home/home-mobile.png" alt="Home Móvil" width="125" /> |
+
+**Estados Interactivos:**
+
+| Turno Mañana (`Morning Shift`) | Turno Noche (`(click)` -> `Night Shift` + `@switch`) |
+| :---: | :---: |
+| <img src="docs/screens/home/home-morning.png" alt="Home Morning Shift" width="330" /> | <img src="docs/screens/home/home-night.png" alt="Home Night Shift" width="330" /> |
 
 ---
 
@@ -109,9 +117,17 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 - **Funcionalidad:** diseño en dos columnas con un panel informativo con degradado verde y la tarjeta de acceso. Permite alternar entre 3 roles (`Nurse`, `Head Nurse`, `Supervisor`), rellenar cuentas demo (`DEMO_ACCOUNTS`), mostrar/ocultar contraseña (`Show` / `Hide`), validar formato de credenciales, bloquear el formulario tras 3 intentos fallidos y mostrar el panel de bienvenida al iniciar sesión.
 - **Directivas:** `@if` / `@else` (errores de campo, bloqueo, bienvenida), `@switch (selectedRole())` y `@for` (roles y lista de funcionalidades).
 
-| Vista inicial (`Nurse`) | Bloqueo tras 3 intentos fallidos | Acceso concedido (`Supervisor`) | Diseño Responsive (Móvil) |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screens/login/login-default.png" alt="Login Default" width="240" /> | <img src="docs/screens/login/login-locked.png" alt="Login Locked" width="240" /> | <img src="docs/screens/login/login-success.png" alt="Login Success" width="240" /> | <img src="docs/screens/login/login-mobile.png" alt="Login Mobile" width="120" /> |
+**Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
+
+| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
+| :---: | :---: | :---: |
+| <img src="docs/screens/login/login-desktop.png" alt="Login Ordenador" width="310" /> | <img src="docs/screens/login/login-tablet.png" alt="Login Tablet" width="210" /> | <img src="docs/screens/login/login-mobile.png" alt="Login Móvil" width="125" /> |
+
+**Estados Interactivos:**
+
+| Vista Inicial (`Nurse`) | Bloqueo (3 intentos fallidos) | Acceso Concedido (`Supervisor`) |
+| :---: | :---: | :---: |
+| <img src="docs/screens/login/login-default.png" alt="Login Default" width="240" /> | <img src="docs/screens/login/login-locked.png" alt="Login Locked" width="240" /> | <img src="docs/screens/login/login-success.png" alt="Login Success" width="240" /> |
 
 ---
 
@@ -121,9 +137,17 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 - **Funcionalidad:** muestra el catálogo de 10 enfermeros simulados (`MOCK_NURSES`), contadores en tiempo real (`10 of 10 Staff`, `7 On Duty`), filtros por turno (`All`, `Morning`, `Afternoon`, `Night`) y botón `Cycle Filter`. Al hacer clic en cualquier tarjeta (`selectNurse()`), actualiza el panel superior de inspección con correo, teléfono, planta y experiencia; el botón `×` (`clearSelection()`) muestra un placeholder `@else`.
 - **Directivas:** `@if` / `@else` (detalle vs placeholder y cuadrícula vs estado vacío), `@switch` (descripción del filtro y estado del enfermero) y `@for` (pestañas y tarjetas).
 
-| Vista general (`All` + detalle `Ana`) | Filtro por turno (`Night Shift Nurses`) | Selección de enfermero (`Lucia`) | Diseño Responsive (Móvil) |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screens/nurse-list/02_nurse_list_default_all.png" alt="Nurse List All" width="240" /> | <img src="docs/screens/nurse-list/05_nurse_list_filter_night.png" alt="Nurse List Night Filter" width="240" /> | <img src="docs/screens/nurse-list/06_nurse_list_nurse_selected.png" alt="Nurse List Selected" width="240" /> | <img src="docs/screens/nurse-list/08_nurse_list_mobile_viewport.png" alt="Nurse List Mobile" width="120" /> |
+**Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
+
+| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
+| :---: | :---: | :---: |
+| <img src="docs/screens/nurse-list/nurse-list-desktop.png" alt="Nurse List Ordenador" width="310" /> | <img src="docs/screens/nurse-list/nurse-list-tablet.png" alt="Nurse List Tablet" width="210" /> | <img src="docs/screens/nurse-list/nurse-list-mobile.png" alt="Nurse List Móvil" width="125" /> |
+
+**Estados Interactivos:**
+
+| Catálogo Completo (`All`) | Filtro Nocturno (`Night Shift`) | Enfermero Seleccionado (`Lucia`) |
+| :---: | :---: | :---: |
+| <img src="docs/screens/nurse-list/02_nurse_list_default_all.png" alt="Nurse List All" width="240" /> | <img src="docs/screens/nurse-list/05_nurse_list_filter_night.png" alt="Nurse List Night Filter" width="240" /> | <img src="docs/screens/nurse-list/06_nurse_list_nurse_selected.png" alt="Nurse List Selected" width="240" /> |
 
 ---
 
@@ -133,9 +157,17 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 - **Funcionalidad:** buscador reactivo por nombre sobre `MOCK_NURSES` con consulta inicial por defecto `'An'` que devuelve **3 resultados simulados** (`Ana`, `Antonio Garcia`, `Manuel Garcia`), chips de búsqueda rápida (`An`, `Garcia`, `Lucia`, `Pablo`), botón `Clear`, estado sin resultados con botón de recuperación (`Show sample results`) y detalles desplegables al pulsar cualquier tarjeta (`selectNurse()`).
 - **Directivas:** `@if` / `@else if` / `@else` (resumen, estado vacío, sin resultados, lista y detalles expandibles), `@switch (nurse.status)` y `@for` (chips y resultados numerados).
 
-| Consulta por defecto (`"An"` -> 3 resultados) | Detalle desplegado (`Antonio Garcia`) | Sin resultados (`"Pablo"`) | Diseño Responsive (Móvil) |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screens/nurse-search/searchDefault.png" alt="Nurse Search Default" width="240" /> | <img src="docs/screens/nurse-search/searchResultDetails.png" alt="Nurse Search Details" width="240" /> | <img src="docs/screens/nurse-search/searchNoResults.png" alt="Nurse Search No Results" width="240" /> | <img src="docs/screens/nurse-search/searchMobile.png" alt="Nurse Search Mobile" width="120" /> |
+**Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
+
+| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
+| :---: | :---: | :---: |
+| <img src="docs/screens/nurse-search/nurse-search-desktop.png" alt="Nurse Search Ordenador" width="310" /> | <img src="docs/screens/nurse-search/nurse-search-tablet.png" alt="Nurse Search Tablet" width="210" /> | <img src="docs/screens/nurse-search/nurse-search-mobile.png" alt="Nurse Search Móvil" width="125" /> |
+
+**Estados Interactivos:**
+
+| Consulta Inicial (`"An"`) | Detalle Desplegado (`Antonio Garcia`) | Sin Coincidencias (`"Pablo"`) |
+| :---: | :---: | :---: |
+| <img src="docs/screens/nurse-search/searchDefault.png" alt="Nurse Search Default" width="240" /> | <img src="docs/screens/nurse-search/searchResultDetails.png" alt="Nurse Search Details" width="240" /> | <img src="docs/screens/nurse-search/searchNoResults.png" alt="Nurse Search No Results" width="240" /> |
 
 ---
 
@@ -145,25 +177,102 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 ```mermaid
 flowchart LR
-    Root["/ (root) &amp; ** (fallback)"] -->|redirectTo| Home["/home<br><b>Home</b><br>Portal y Selector de Turno"]
-    Home <-->|RouterLink| Login["/login<br><b>Login</b><br>Acceso por Rol y Validación"]
-    Home <-->|RouterLink| List["/nurse-list<br><b>NurseList</b><br>Directorio de Enfermeros"]
-    Home <-->|RouterLink| Search["/nurse-search<br><b>NurseSearch</b><br>Búsqueda por Nombre"]
+    Root["/ (root) & ** (fallback)"] -->|redirectTo| Home["/home - Home: Portal y Selector de Turno"]
+    Home <-->|RouterLink| Login["/login - Login: Acceso por Rol y Validación"]
+    Home <-->|RouterLink| List["/nurse-list - NurseList: Directorio de Enfermeros"]
+    Home <-->|RouterLink| Search["/nurse-search - NurseSearch: Búsqueda por Nombre"]
 ```
 
 ### 5.2. Arquitectura de Componentes y Datos Simulados
 
 ```mermaid
 graph TD
-    App["App (app.component.html)<br>&lt;router-outlet /&gt;"] --> Home["Home<br>WardShift signals"]
-    App --> Login["Login<br>DEMO_ACCOUNTS (POST /nurse/login mirror)"]
-    App --> List["NurseList<br>FilterShift + selectedNurse signals"]
-    App --> Search["NurseSearch<br>DEFAULT_QUERY ('An') + results computed"]
+    App["App (app.component.html) - router-outlet"] --> Home["Home - WardShift signals"]
+    App --> Login["Login - DEMO_ACCOUNTS (POST /nurse/login mirror)"]
+    App --> List["NurseList - FilterShift + selectedNurse signals"]
+    App --> Search["NurseSearch - DEFAULT_QUERY ('An') + results computed"]
 
-    Model["models/nurse.model.ts<br>Nurse | ShiftType | NurseStatus"] --> Mock["mocks/nurses.mock.ts<br>MOCK_NURSES (10 registros)"]
+    Model["models/nurse.model.ts - Nurse | ShiftType | NurseStatus"] --> Mock["mocks/nurses.mock.ts - MOCK_NURSES (10 registros)"]
     Mock --> List
     Mock --> Search
-    Styles["styles.css + public/nurse-logo.png<br>Tokens --ns-* e Identidad Visual"] -.-> App
+    Styles["styles.css + public/nurse-logo.png - Tokens --ns-* e Identidad Visual"] -.-> App
+```
+
+### 5.3. Diagrama de Flujo: Autenticación y Control de Intentos (`Login`)
+
+```mermaid
+flowchart TD
+    Start(["Inicio: Usuario accede a /login"]) --> SelectRole["Seleccionar Rol: Nurse | Head Nurse | Supervisor"]
+    SelectRole --> FillCreds["Introducir credenciales o pulsar 'Fill demo account'"]
+    FillCreds --> CheckToggle["(Opcional) Pulsar Show/Hide password"]
+    CheckToggle --> Submit["Pulsar 'Sign in' (submit)"]
+    Submit --> ValidateFormat{"¿Campos vacíos o formato inválido?"}
+    ValidateFormat -- "Sí" --> ShowErrors["Mostrar errores de validación (@if)"]
+    ShowErrors --> FillCreds
+    ValidateFormat -- "No" --> CheckLocked{"¿Formulario bloqueado? (attempts >= 3)"}
+    CheckLocked -- "Sí" --> LockoutBanner["Mostrar banner 'Account Locked' y deshabilitar controles"]
+    CheckLocked -- "No" --> MatchDemo{"¿Credenciales coinciden con DEMO_ACCOUNTS?"}
+    MatchDemo -- "No" --> IncAttempts["Incrementar contador de intentos fallidos (+1)"]
+    IncAttempts --> CheckNewLock{"¿Intentos fallidos >= 3?"}
+    CheckNewLock -- "Sí" --> LockoutBanner
+    CheckNewLock -- "No" --> ShowInvalidAlert["Mostrar alerta de credenciales incorrectas e intentos restantes"]
+    ShowInvalidAlert --> FillCreds
+    MatchDemo -- "Sí" --> ResetAttempts["Reiniciar contador de fallos a 0"]
+    ResetAttempts --> SuccessState["Estado 'success': Renderizar panel de bienvenida (@if)"]
+    SuccessState --> LogoutAction["Opciones: 'Sign out' (resetForm) o 'Go to Home' (RouterLink)"]
+```
+
+### 5.4. Diagrama de Flujo: Directorio y Filtrado por Turno (`Nurse List`)
+
+```mermaid
+flowchart TD
+    StartList(["Inicio: Usuario accede a /nurse-list"]) --> LoadData["Cargar MOCK_NURSES (10 registros) y métricas"]
+    LoadData --> DefaultView["Filtro activo: 'All' / Panel superior: placeholder (@else)"]
+    DefaultView --> UserAction{"Acción del Usuario"}
+
+    UserAction -- "Pulsar pestaña de turno" --> ApplyFilter["selectFilter(shift): Actualizar activeFilter signal"]
+    UserAction -- "Pulsar botón 'Cycle Filter'" --> CycleFilter["cycleFilter(): Avanzar al siguiente turno cíclicamente"]
+
+    ApplyFilter --> EvalSwitch["Evaluar @switch (activeFilter) y filtrar personal"]
+    CycleFilter --> EvalSwitch
+
+    EvalSwitch --> CheckCount{"¿filteredNurses().length > 0?"}
+    CheckCount -- "No" --> EmptyState["Mostrar estado vacío (@else) y botón 'Reset Filter'"]
+    CheckCount -- "Sí" --> RenderGrid["Renderizar cuadrícula con @for e insignias de turno"]
+
+    UserAction -- "Pulsar tarjeta de enfermero" --> SelectNurse["selectNurse(nurse): Asignar selectedNurse signal"]
+    SelectNurse --> ShowDetail["Renderizar panel de inspección (@if) con ficha completa"]
+    ShowDetail --> ClearNurse["Pulsar botón '×' (clearSelection)"]
+    ClearNurse --> DefaultView
+```
+
+### 5.5. Diagrama de Flujo: Búsqueda Reactiva y Chips Dinámicos (`Nurse Search`)
+
+```mermaid
+flowchart TD
+    StartSearch(["Inicio: Usuario accede a /nurse-search"]) --> InitDefault["Cargar consulta por defecto searchTerm = 'An'"]
+    InitDefault --> ExecSearch["Ejecutar filtro reactivo sobre MOCK_NURSES"]
+    ExecSearch --> ResultsDef["Obtener 3 resultados: Ana, Antonio Garcia, Manuel Garcia"]
+    ResultsDef --> UserSearchAction{"Acción del Usuario"}
+
+    UserSearchAction -- "Escribir en caja de búsqueda" --> OnInput["onSearchChange(term)"]
+    UserSearchAction -- "Pulsar chip rápido ('An', 'Garcia', 'Lucia', 'Pablo')" --> ApplyChip["applySuggestion(query)"]
+    UserSearchAction -- "Pulsar botón 'Clear'" --> ClearInput["clearSearch(): searchTerm = ''"]
+
+    OnInput --> EvalQuery{"Evaluar searchTerm()"}
+    ApplyChip --> EvalQuery
+    ClearInput --> EvalQuery
+
+    EvalQuery -- "searchTerm está vacío" --> PromptState["Mostrar sugerencia inicial (@if !searchTerm)"]
+    EvalQuery -- "searchTerm tiene valor" --> FilterMocks["Filtrar MOCK_NURSES por nombre (case-insensitive)"]
+
+    FilterMocks --> CheckResults{"¿Coincidencias encontradas?"}
+    CheckResults -- "0 coincidencias" --> NoResultsState["Mostrar estado sin resultados (@else if) y botón 'Show sample results'"]
+    NoResultsState -- "Pulsar 'Show sample results'" --> InitDefault
+
+    CheckResults -- ">= 1 coincidencias" --> RenderResults["Mostrar contador de resultados y lista con @for"]
+    RenderResults --> ClickResult["Pulsar tarjeta de enfermero (selectNurse)"]
+    ClickResult --> ToggleAccordion["Expandir/contraer acordeón de detalles completos (@if)"]
 ```
 
 ---
