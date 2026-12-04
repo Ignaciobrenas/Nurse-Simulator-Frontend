@@ -132,15 +132,15 @@
             </span>
             <div>
               <span class="nurse-license"
-                >License: {{ nurse.licenseNumber }} · ID #{{ nurse.id }}</span
+                >License: {{ getMetadata(nurse).licenseNumber }} · ID #{{ nurse.id }}</span
               >
               <h3 class="inspection-name" data-testid="selected-nurse-name">{{ nurse.name }}</h3>
-              <p class="nurse-dept">{{ nurse.department }}</p>
+              <p class="nurse-dept">{{ getMetadata(nurse).department }}</p>
             </div>
           </div>
 
           <div class="inspection-badges">
-            @switch (nurse.status) {
+            @switch (getMetadata(nurse).status) {
               @case ('On Duty') {
                 <span class="status-pill status-pill--onduty">
                   <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
@@ -161,7 +161,7 @@
               }
             }
 
-            <span class="shift-badge"> {{ nurse.shift }} Shift </span>
+            <span class="shift-badge"> {{ getMetadata(nurse).shift }} Shift </span>
 
             <button
               type="button"
@@ -191,15 +191,15 @@
           </div>
           <div class="inspection-item">
             <span class="item-label">Direct Contact Phone</span>
-            <span class="item-value">{{ nurse.phone }}</span>
+            <span class="item-value">{{ getMetadata(nurse).phone }}</span>
           </div>
           <div class="inspection-item">
             <span class="item-label">Assigned Ward / Room</span>
-            <span class="item-value">{{ nurse.roomOrWard }}</span>
+            <span class="item-value">{{ getMetadata(nurse).roomOrWard }}</span>
           </div>
           <div class="inspection-item">
             <span class="item-label">Clinical Experience</span>
-            <span class="item-value">{{ nurse.yearsOfExperience }} years</span>
+            <span class="item-value">{{ getMetadata(nurse).yearsOfExperience }} years</span>
           </div>
         </div>
       </section>
@@ -260,16 +260,18 @@
 
                 <span
                   class="card-shift-tag"
-                  [class.card-shift-tag--night]="nurse.shift === 'Night'"
+                  [class.card-shift-tag--night]="getMetadata(nurse).shift === 'Night'"
                 >
-                  {{ nurse.shift }}
+                  {{ getMetadata(nurse).shift }}
                 </span>
               </div>
 
               <div class="nurse-card-info">
-                <span class="nurse-card-id">#{{ nurse.id }} · {{ nurse.licenseNumber }}</span>
+                <span class="nurse-card-id"
+                  >#{{ nurse.id }} · {{ getMetadata(nurse).licenseNumber }}</span
+                >
                 <h3 class="nurse-card-name">{{ nurse.name }}</h3>
-                <p class="nurse-card-dept">{{ nurse.department }}</p>
+                <p class="nurse-card-dept">{{ getMetadata(nurse).department }}</p>
                 <p class="nurse-card-email">{{ nurse.email }}</p>
                 <p class="nurse-card-ward">
                   <svg
@@ -291,12 +293,12 @@
                       d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
                     />
                   </svg>
-                  <span>{{ nurse.roomOrWard }}</span>
+                  <span>{{ getMetadata(nurse).roomOrWard }}</span>
                 </p>
               </div>
 
               <div class="nurse-card-footer">
-                @switch (nurse.status) {
+                @switch (getMetadata(nurse).status) {
                   @case ('On Duty') {
                     <span class="status-pill status-pill--onduty">
                       <span class="status-dot status-dot--onduty" aria-hidden="true"></span>

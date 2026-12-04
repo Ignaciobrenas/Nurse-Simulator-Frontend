@@ -124,14 +124,14 @@
               <div class="result-main">
                 <span class="result-index">{{ i + 1 }}</span>
                 <span class="result-avatar" aria-hidden="true">
-                  <img src="nurse-silhouette.svg" alt="" width="36" height="36" />
+                  <img [src]="nurse.profileImageUrl" alt="" width="36" height="36" />
                 </span>
                 <div class="result-info">
                   <h3>{{ nurse.name }}</h3>
-                  <p>{{ nurse.department }} · {{ nurse.shift }} Shift</p>
+                  <p>{{ getMetadata(nurse).department }} · {{ getMetadata(nurse).shift }} Shift</p>
                 </div>
 
-                @switch (nurse.status) {
+                @switch (getMetadata(nurse).status) {
                   @case ('On Duty') {
                     <span class="status-pill status-pill--onduty">On Duty</span>
                   }
@@ -152,15 +152,15 @@
                   </div>
                   <div>
                     <dt>Phone</dt>
-                    <dd>{{ nurse.phone }}</dd>
+                    <dd>{{ getMetadata(nurse).phone }}</dd>
                   </div>
                   <div>
                     <dt>Ward / Room</dt>
-                    <dd>{{ nurse.roomOrWard }}</dd>
+                    <dd>{{ getMetadata(nurse).roomOrWard }}</dd>
                   </div>
                   <div>
                     <dt>Experience</dt>
-                    <dd>{{ nurse.yearsOfExperience }} years</dd>
+                    <dd>{{ getMetadata(nurse).yearsOfExperience }} years</dd>
                   </div>
                 </dl>
               }
