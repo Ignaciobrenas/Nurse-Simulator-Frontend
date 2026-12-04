@@ -4,7 +4,7 @@
       <a class="brand-group" routerLink="/home" aria-label="Nurse Simulator home">
         <img
           class="brand-logo"
-          src="nurse-logo.png"
+          src="nurse-logo.svg"
           alt="Nurse Simulator Hospital Logo"
           width="48"
           height="48"
@@ -32,8 +32,13 @@
 
   <main class="workspace">
     <section class="search-card" aria-label="Search nurses by name">
-      <span class="search-eyebrow">Search by Name</span>
-      <h2 class="search-title">Find a Registered Nurse</h2>
+      <div class="search-head">
+        <img src="icons/crud-search.svg" alt="" width="62" height="62" aria-hidden="true" />
+        <div>
+          <span class="search-eyebrow">Search by Name</span>
+          <h2 class="search-title">Find a Registered Nurse</h2>
+        </div>
+      </div>
 
       <form class="search-form" role="search" (submit)="$event.preventDefault(); search()">
         <label class="search-field">
@@ -42,7 +47,7 @@
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="2"
             aria-hidden="true"
           >
             <circle cx="11" cy="11" r="6.5" />
@@ -98,10 +103,26 @@
 
       @if (!searchTerm()) {
         <div class="empty-state" data-testid="empty-query">
+          <img
+            class="empty-mascot"
+            src="icons/help-empty.svg"
+            alt=""
+            width="76"
+            height="76"
+            aria-hidden="true"
+          />
           <p>No search term entered. Type a name or use a quick search above.</p>
         </div>
       } @else if (results().length === 0) {
         <div class="empty-state" data-testid="no-results">
+          <img
+            class="empty-scene"
+            src="illustrations/empty-state.svg"
+            alt=""
+            width="250"
+            height="144"
+            aria-hidden="true"
+          />
           <p>No registered nurses match "{{ searchTerm() }}".</p>
           <button type="button" class="primary-btn" (click)="applySuggestion(defaultQuery)">
             Show sample results
@@ -124,7 +145,7 @@
               <div class="result-main">
                 <span class="result-index">{{ i + 1 }}</span>
                 <span class="result-avatar" aria-hidden="true">
-                  <img [src]="nurse.profileImageUrl" alt="" width="36" height="36" />
+                  <img [src]="nurse.profileImageUrl" alt="" width="44" height="44" />
                 </span>
                 <div class="result-info">
                   <h3>{{ nurse.name }}</h3>
@@ -146,21 +167,57 @@
 
               @if (selectedNurse()?.id === nurse.id) {
                 <dl class="result-details" data-testid="result-details">
-                  <div>
-                    <dt>Email</dt>
-                    <dd>{{ nurse.email }}</dd>
+                  <div class="detail-cell">
+                    <img
+                      src="icons/contact-email.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt>Email</dt>
+                      <dd>{{ nurse.email }}</dd>
+                    </div>
                   </div>
-                  <div>
-                    <dt>Phone</dt>
-                    <dd>{{ getMetadata(nurse).phone }}</dd>
+                  <div class="detail-cell">
+                    <img
+                      src="icons/staff-chat.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt>Phone</dt>
+                      <dd>{{ getMetadata(nurse).phone }}</dd>
+                    </div>
                   </div>
-                  <div>
-                    <dt>Ward / Room</dt>
-                    <dd>{{ getMetadata(nurse).roomOrWard }}</dd>
+                  <div class="detail-cell">
+                    <img
+                      src="icons/ward-location.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt>Ward / Room</dt>
+                      <dd>{{ getMetadata(nurse).roomOrWard }}</dd>
+                    </div>
                   </div>
-                  <div>
-                    <dt>Experience</dt>
-                    <dd>{{ getMetadata(nurse).yearsOfExperience }} years</dd>
+                  <div class="detail-cell">
+                    <img
+                      src="icons/ward-metrics.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt>Experience</dt>
+                      <dd>{{ getMetadata(nurse).yearsOfExperience }} years</dd>
+                    </div>
                   </div>
                 </dl>
               }
