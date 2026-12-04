@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/nurse-logo.png" alt="Nurse Simulator Hospital Shield Logo" width="110" />
+<img src="public/nurse-logo-stacked.svg" alt="NurseSimulator Official Brand Logo" width="280" />
 
 # Nurse Simulator — Frontend
 
@@ -10,7 +10,7 @@
 [![Vitest](https://img.shields.io/badge/Vitest-5.0-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Prettier](https://img.shields.io/badge/Prettier-3.8-F7B93E?style=for-the-badge&logo=prettier&logoColor=black)](.prettierrc)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![STUCOM](https://img.shields.io/badge/STUCOM-Pelai%20(Barcelona)-E2001A?style=for-the-badge)](https://www.stucom.com/)
+[![STUCOM](<https://img.shields.io/badge/STUCOM-Pelai%20(Barcelona)-E2001A?style=for-the-badge>)](https://www.stucom.com/)
 [![Course](https://img.shields.io/badge/DAW%202-2026%2F27-4B0082?style=for-the-badge)](#)
 
 <p align="center">
@@ -18,7 +18,7 @@
   M0616 — Proyecto Intermodular | 2º Desarrollo de Aplicaciones Web (DAW)
 </p>
 
-[Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Guía de Agentes (AGENTS.md)](AGENTS.md) • [API Backend (Nurse-Simulator)](https://github.com/Ignaciobrenas/Nurse-Simulator)
+[Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Sistema de Diseño (DESIGN.md)](DESIGN.md) • [Guía de Agentes (AGENTS.md)](AGENTS.md) • [API Backend (Nurse-Simulator)](https://github.com/Ignaciobrenas/Nurse-Simulator)
 
 ---
 
@@ -32,12 +32,12 @@ Este repositorio corresponde a la fase **PR06 (Introducció al Front-End)** del 
 
 ### Equipo de Desarrollo y Roles (Grupo PR06)
 
-| Miembro | Rol y Responsabilidades | Issues / PRs | GitHub |
-|---|---|---|---|
-| **Ignacio Breñas Muñoz** | **Project Manager & Tech Lead**<br>• Organización del tablero de proyecto, creación de ramas y revisión/integración de Pull Requests.<br>• Setup inicial de Angular 22, `<router-outlet />` base, tokens visuales (`--ns-*`) y logotipo hospitalario (`#1`).<br>• Desarrollo de la pantalla **Home** con selector de turnos y tarjetas de módulos (`#2`).<br>• Coordinación de la documentación técnica bilingüe y plantilla de PR (`#6`). | [#1](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/1), [#2](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/2), [#6](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/6)<br>(`PR #8`, `PR #9`) | [@Ignaciobrenas](https://github.com/Ignaciobrenas) |
-| **Christopher Roger Tito** | **Desarrollador Frontend**<br>• Implementación de la pantalla **Login** con selector de roles, validación de campos, visibilidad de contraseña y bloqueo tras 3 intentos fallidos (`#3`).<br>• Pruebas unitarias en Vitest y evidencias gráficas de estados y responsive. | [#3](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/3)<br>(`PR #10`) | [@RogerTito455](https://github.com/RogerTito455) |
-| **Gorka Ramirez** | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse List** con listado completo de 10 enfermeros, filtros por turno y panel de inspección de perfil (`#4`).<br>• Modelo `Nurse`, dataset `MOCK_NURSES`, pruebas unitarias y capturas desktop/móvil. | [#4](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/4)<br>(`PR #11`) | [@gorkarmz](https://github.com/gorkarmz) |
-| **Zehao Yin** | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse Search** con búsqueda por nombre, consulta inicial de 3 resultados simulados (`'An'`), chips rápidos y detalles desplegables (`#5`).<br>• Pruebas unitarias en Vitest y capturas de todos los estados de búsqueda. | [#5](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/5)<br>(`PR #12`) | [@zyin-08](https://github.com/zyin-08) |
+| Miembro                    | Rol y Responsabilidades                                                                                                                                                                                                                                                                                                                                                                                                                    | Issues / PRs                                                                                                                                                                                                                                       | GitHub                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **Ignacio Breñas Muñoz**   | **Project Manager & Tech Lead**<br>• Organización del tablero de proyecto, creación de ramas y revisión/integración de Pull Requests.<br>• Setup inicial de Angular 22, `<router-outlet />` base, tokens visuales (`--ns-*`) y logotipo hospitalario (`#1`).<br>• Desarrollo de la pantalla **Home** con selector de turnos y tarjetas de módulos (`#2`).<br>• Coordinación de la documentación técnica bilingüe y plantilla de PR (`#6`). | [#1](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/1), [#2](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/2), [#6](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/6)<br>(`PR #8`, `PR #9`) | [@Ignaciobrenas](https://github.com/Ignaciobrenas) |
+| **Christopher Roger Tito** | **Desarrollador Frontend**<br>• Implementación de la pantalla **Login** con selector de roles, validación de campos, visibilidad de contraseña y bloqueo tras 3 intentos fallidos (`#3`).<br>• Pruebas unitarias en Vitest y evidencias gráficas de estados y responsive.                                                                                                                                                                  | [#3](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/3)<br>(`PR #10`)                                                                                                                                                             | [@RogerTito455](https://github.com/RogerTito455)   |
+| **Gorka Ramirez**          | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse List** con listado completo de 10 enfermeros, filtros por turno y panel de inspección de perfil (`#4`).<br>• Modelo `Nurse`, dataset `MOCK_NURSES`, pruebas unitarias y capturas desktop/móvil.                                                                                                                                                                      | [#4](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/4)<br>(`PR #11`)                                                                                                                                                             | [@gorkarmz](https://github.com/gorkarmz)           |
+| **Zehao Yin**              | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse Search** con búsqueda por nombre, consulta inicial de 3 resultados simulados (`'An'`), chips rápidos y detalles desplegables (`#5`).<br>• Pruebas unitarias en Vitest y capturas de todos los estados de búsqueda.                                                                                                                                                   | [#5](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/5)<br>(`PR #12`)                                                                                                                                                             | [@zyin-08](https://github.com/zyin-08)             |
 
 ---
 
@@ -53,32 +53,33 @@ Siguiendo las directrices de la práctica **PR06 (`pr06_daw_front_end.pdf`)**, c
 
 ---
 
-## 3. Identidad Visual, Diseño y Logotipo
+## 3. Identidad Visual, Diseño y Logotipo (`DESIGN.md`)
 
-La interfaz sigue una estética **clínica y hospitalaria limpia (*white & clinical green*)**, pensada para maximizar la legibilidad en entornos sanitarios mediante alto contraste sobre superficies blancas, bordes suaves y acentos en verde médico.
+La interfaz sigue una identidad **Clinical Mint & Nurse Pokémon 100% vectorial (`.svg`)**, combinando superficies clínicas blancas de alto contraste con nuestra mascota oficial inspirada en Chansey. Consulta la guía visual completa y el catálogo de 30 iconos e ilustraciones de error en **[`DESIGN.md`](DESIGN.md)**.
 
-### 3.1. Logotipo Oficial (`public/nurse-logo.png`)
+### 3.1. Logotipo Oficial y Wordmark (`public/nurse-logo.svg` & `public/nurse-logo-wordmark.svg`)
 
-| Emblema Hospitalario | Significado y Uso en la Aplicación |
-| :---: | :--- |
-| <img src="public/nurse-logo.png" alt="Emblema Nurse Simulator" width="120" /> | **Composición visual:**<br>• **Escudo bipartito en verde clínico:** un escudo protector dividido verticalmente en dos tonalidades de verde (verde teal profundo a la izquierda y verde esmeralda brillante a la derecha) con un borde interior claro que simboliza seguridad y cuidado hospitalario.<br>• **Cruz médica blanca:** situada en el centro como símbolo universal de asistencia sanitaria y enfermería.<br>• **Trazo de pulso ECG:** una línea de electrocardiograma cruza horizontalmente la cruz, conectando ambos hemisferios del escudo para representar monitorización clínica activa y precisión en tiempo real.<br><br>**Presencia en el proyecto:** se muestra en la barra superior de las 4 pantallas (`Home`, `Login`, `Nurse List`, `Nurse Search`), en la tarjeta lateral de bienvenida de `Login` y como *favicon* de la aplicación en [`src/index.html`](src/index.html). |
+|                                                                         Emblema y Wordmark Oficial                                                                          | Significado y Uso en la Aplicación                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="public/nurse-logo.svg" alt="Emblema Nurse Simulator" width="115" /><br><br><img src="public/nurse-logo-wordmark.svg" alt="Wordmark NurseSimulator" width="260" /> | **Composición visual:**<br>• **Mascota Pokémon Enfermera (100% SVG):** emblema circular en verde pino profundo (`#114F4E`) y menta clínica (`#60D3A8`) con cofia sanitaria, cruz médica y huevo curativo.<br>• **Wordmark personalizado `NurseSimulator`:** letras redondeadas vectoriales trazadas a curvas con pulso ECG inferior, disponible en versión clara (`nurse-logo-wordmark.svg`), oscura (`nurse-logo-wordmark-dark.svg`) y vertical (`nurse-logo-stacked.svg`).<br>• **Sistema de 30 iconos + 6 escenas de error SVG:** iconografía propia en `public/icons/` y `public/illustrations/` para navegación, CRUD completo, alertas, notificaciones y páginas diagnósticas (`/error/:code`). |
 
 ### 3.2. Sistema de Diseño y Tokens CSS (`src/styles.css`)
 
 Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [`src/styles.css`](src/styles.css) junto con la fuente `'Inter', system-ui, sans-serif`:
 
-| Token CSS | Valor | Rol Visual en la Interfaz |
-| :--- | :--- | :--- |
-| `--ns-bg` | `#f4f8f5` | Fondo general de la aplicación con un matiz verde hospitalario muy tenue. |
-| `--ns-surface` | `#ffffff` | Superficie principal de tarjetas, formularios y paneles de detalle. |
-| `--ns-surface-muted` | `#edf5f0` | Contenedores secundarios, grupos de pestañas y bloques informativos. |
-| `--ns-green` | `#0f766e` | Color primario de marca, acentos laterales y etiquetas clínicas destacadas. |
-| `--ns-green-strong` / `--ns-green-hover` | `#047857` / `#065f46` | Botones principales de acción (`Switch Shift`, `Sign in`, `Cycle Filter`, `Search`) y estado `:hover`. |
-| `--ns-green-soft` | `#e6f4ee` | Fondos de insignias activas (`Standard Duty`, `On Duty`), iconos de módulo y chips seleccionados. |
-| `--ns-amber-bg` / `--ns-amber-text` | `#fef3c7` / `#92400e` | Alertas e insignias de guardia o turno nocturno (`On-Call Guard`, `Night`, bloqueo de `Login`). |
-| `--ns-text` / `--ns-text-muted` | `#13261e` / `#4b6559` | Tipografía principal de alto contraste y textos descriptivos secundarios. |
-| `--ns-border` / `--ns-border-hover` | `#d7e4dc` / `#7bb89b` | Contornos sutiles de tarjetas y resaltado interactivo al pasar el cursor o seleccionar un elemento. |
-| `--ns-radius-lg` / `--ns-radius-md` | `14px` / `10px` | Geometría redondeada uniforme en tarjetas principales, inputs y botones. |
+| Token CSS                                | Valor                 | Rol Visual en la Interfaz                                                       |
+| :--------------------------------------- | :-------------------- | :------------------------------------------------------------------------------ |
+| `--ns-bg`                                | `#f1faf6`             | Fondo general de la aplicación con un matiz menta hospitalario muy tenue.       |
+| `--ns-surface` / `--ns-surface-elevated` | `#ffffff` / `#f5fcf9` | Superficie principal de tarjetas, formularios y estado seleccionado.            |
+| `--ns-surface-muted`                     | `#e6f6ef`             | Contenedores secundarios, grupos de pestañas y bloques informativos.            |
+| `--ns-mint` / `--ns-green`               | `#60d3a8` / `#147a63` | Menta oficial de la mascota, acentos laterales y etiquetas clínicas destacadas. |
+| `--ns-green-strong` / `--ns-green-hover` | `#114f4e` / `#0b3736` | Verde pino profundo de marca para botones principales y estado `:hover`.        |
+| `--ns-green-soft`                        | `#e3f7ef`             | Fondos de insignias activas (`Standard Duty`, `On Duty`) y chips seleccionados. |
+| `--ns-amber-bg` / `--ns-amber-text`      | `#fef5dc` / `#854d0e` | Alertas e insignias de guardia, turno nocturno o bloqueo de seguridad.          |
+| `--ns-danger-bg` / `--ns-danger-text`    | `#fde8e6` / `#991b1b` | Alertas de error, credenciales inválidas y acciones destructivas CRUD.          |
+| `--ns-text` / `--ns-text-muted`          | `#0d2e2d` / `#3f615c` | Tipografía principal de alto contraste y textos descriptivos secundarios.       |
+| `--ns-border` / `--ns-border-hover`      | `#cae4d9` / `#44b88d` | Contornos suaves de tarjetas y resaltado interactivo al pasar el cursor.        |
+| `--ns-radius-lg` / `--ns-radius-md`      | `16px` / `11px`       | Geometría redondeada uniforme en tarjetas principales, inputs y botones.        |
 
 ### 3.3. Patrones de Interfaz y Responsive Design
 
@@ -99,14 +100,14 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 **Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
 
-| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
-| :---: | :---: | :---: |
+|                              Ordenador (`1440x900`)                               |                              Tablet (`768x1024`)                              |                              Móvil (`390x844`)                               |
+| :-------------------------------------------------------------------------------: | :---------------------------------------------------------------------------: | :--------------------------------------------------------------------------: |
 | <img src="docs/screens/home/home-desktop.png" alt="Home Ordenador" width="310" /> | <img src="docs/screens/home/home-tablet.png" alt="Home Tablet" width="210" /> | <img src="docs/screens/home/home-mobile.png" alt="Home Móvil" width="125" /> |
 
 **Estados Interactivos:**
 
-| Turno Mañana (`Morning Shift`) | Turno Noche (`(click)` -> `Night Shift` + `@switch`) |
-| :---: | :---: |
+|                            Turno Mañana (`Morning Shift`)                             |               Turno Noche (`(click)` -> `Night Shift` + `@switch`)                |
+| :-----------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
 | <img src="docs/screens/home/home-morning.png" alt="Home Morning Shift" width="330" /> | <img src="docs/screens/home/home-night.png" alt="Home Night Shift" width="330" /> |
 
 ---
@@ -119,14 +120,14 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 **Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
 
-| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
-| :---: | :---: | :---: |
+|                                Ordenador (`1440x900`)                                |                               Tablet (`768x1024`)                                |                                Móvil (`390x844`)                                |
+| :----------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------: |
 | <img src="docs/screens/login/login-desktop.png" alt="Login Ordenador" width="310" /> | <img src="docs/screens/login/login-tablet.png" alt="Login Tablet" width="210" /> | <img src="docs/screens/login/login-mobile.png" alt="Login Móvil" width="125" /> |
 
 **Estados Interactivos:**
 
-| Vista Inicial (`Nurse`) | Bloqueo (3 intentos fallidos) | Acceso Concedido (`Supervisor`) |
-| :---: | :---: | :---: |
+|                              Vista Inicial (`Nurse`)                               |                          Bloqueo (3 intentos fallidos)                           |                          Acceso Concedido (`Supervisor`)                           |
+| :--------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |
 | <img src="docs/screens/login/login-default.png" alt="Login Default" width="240" /> | <img src="docs/screens/login/login-locked.png" alt="Login Locked" width="240" /> | <img src="docs/screens/login/login-success.png" alt="Login Success" width="240" /> |
 
 ---
@@ -139,14 +140,14 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 **Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
 
-| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
-| :---: | :---: | :---: |
+|                                       Ordenador (`1440x900`)                                        |                                       Tablet (`768x1024`)                                       |                                       Móvil (`390x844`)                                        |
+| :-------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
 | <img src="docs/screens/nurse-list/nurse-list-desktop.png" alt="Nurse List Ordenador" width="310" /> | <img src="docs/screens/nurse-list/nurse-list-tablet.png" alt="Nurse List Tablet" width="210" /> | <img src="docs/screens/nurse-list/nurse-list-mobile.png" alt="Nurse List Móvil" width="125" /> |
 
 **Estados Interactivos:**
 
-| Catálogo Completo (`All`) | Filtro Nocturno (`Night Shift`) | Enfermero Seleccionado (`Lucia`) |
-| :---: | :---: | :---: |
+|                                      Catálogo Completo (`All`)                                       |                                        Filtro Nocturno (`Night Shift`)                                         |                                       Enfermero Seleccionado (`Lucia`)                                       |
+| :--------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: |
 | <img src="docs/screens/nurse-list/02_nurse_list_default_all.png" alt="Nurse List All" width="240" /> | <img src="docs/screens/nurse-list/05_nurse_list_filter_night.png" alt="Nurse List Night Filter" width="240" /> | <img src="docs/screens/nurse-list/06_nurse_list_nurse_selected.png" alt="Nurse List Selected" width="240" /> |
 
 ---
@@ -159,14 +160,14 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 **Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
 
-| Ordenador (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
-| :---: | :---: | :---: |
+|                                          Ordenador (`1440x900`)                                           |                                          Tablet (`768x1024`)                                          |                                          Móvil (`390x844`)                                           |
+| :-------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: |
 | <img src="docs/screens/nurse-search/nurse-search-desktop.png" alt="Nurse Search Ordenador" width="310" /> | <img src="docs/screens/nurse-search/nurse-search-tablet.png" alt="Nurse Search Tablet" width="210" /> | <img src="docs/screens/nurse-search/nurse-search-mobile.png" alt="Nurse Search Móvil" width="125" /> |
 
 **Estados Interactivos:**
 
-| Consulta Inicial (`"An"`) | Detalle Desplegado (`Antonio Garcia`) | Sin Coincidencias (`"Pablo"`) |
-| :---: | :---: | :---: |
+|                                    Consulta Inicial (`"An"`)                                     |                                 Detalle Desplegado (`Antonio Garcia`)                                  |                                     Sin Coincidencias (`"Pablo"`)                                     |
+| :----------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
 | <img src="docs/screens/nurse-search/searchDefault.png" alt="Nurse Search Default" width="240" /> | <img src="docs/screens/nurse-search/searchResultDetails.png" alt="Nurse Search Details" width="240" /> | <img src="docs/screens/nurse-search/searchNoResults.png" alt="Nurse Search No Results" width="240" /> |
 
 ---
@@ -290,9 +291,9 @@ flowchart LR
     Staging --> Main["main<br>(Release Estable)"]
 ```
 
-* **Prefijos oficiales de commit:** `ibrenas` | `rtito` | `gramirez` | `zyin-08`
-* **Ejemplo válido:** `ibrenas/Docs: redesign README matching Nurse-Simulator style #6`
-* **Verificación obligatoria antes de PR:** `npm run build` y `npm test` sin errores.
+- **Prefijos oficiales de commit:** `ibrenas` | `rtito` | `gramirez` | `zyin-08`
+- **Ejemplo válido:** `ibrenas/Docs: redesign README matching Nurse-Simulator style #6`
+- **Verificación obligatoria antes de PR:** `npm run build` y `npm test` sin errores.
 
 ---
 
@@ -300,13 +301,13 @@ flowchart LR
 
 ### Stack Principal
 
-| Tecnología | Versión | Uso en el Proyecto |
-| :--- | :--- | :--- |
-| **Angular** | `^22.2.0` | Componentes standalone, `@if` / `@switch` / `@for`, Signals y `@angular/router`. |
-| **TypeScript** | `~6.0.2` | Tipado estricto (`tsconfig.json`) de componentes, modelos y mocks. |
-| **RxJS** | `~7.8.0` | Utilidades reactivas base del ecosistema Angular. |
-| **Vitest + jsdom** | `^5.0.0` / `^30.0.0` | Suite de pruebas unitarias de los 5 archivos `.spec.ts` (`28/28` tests). |
-| **Prettier** | `^3.8.1` | Formateo consistente para TypeScript y plantillas Angular (`.prettierrc`). |
+| Tecnología         | Versión              | Uso en el Proyecto                                                               |
+| :----------------- | :------------------- | :------------------------------------------------------------------------------- |
+| **Angular**        | `^22.2.0`            | Componentes standalone, `@if` / `@switch` / `@for`, Signals y `@angular/router`. |
+| **TypeScript**     | `~6.0.2`             | Tipado estricto (`tsconfig.json`) de componentes, modelos y mocks.               |
+| **RxJS**           | `~7.8.0`             | Utilidades reactivas base del ecosistema Angular.                                |
+| **Vitest + jsdom** | `^5.0.0` / `^30.0.0` | Suite de pruebas unitarias de los 5 archivos `.spec.ts` (`28/28` tests).         |
+| **Prettier**       | `^3.8.1`             | Formateo consistente para TypeScript y plantillas Angular (`.prettierrc`).       |
 
 ### Instalación y Ejecución Local
 
@@ -349,11 +350,21 @@ Nurse-Simulator-Frontend/
 │   │   └── nurse-search/               # Capturas de Nurse Search (6 PNGs)
 │   └── tutorials/                      # Evidencias de ejercicios angular.dev
 ├── public/
-│   ├── favicon.ico
-│   └── nurse-logo.png                  # Logotipo oficial de Nurse Simulator
+│   ├── icons/                          # 30 iconos SVG personalizados del Pokémon enfermera
+│   ├── illustrations/                  # 6 ilustraciones escénicas SVG (404, 401, 403, 500, Offline, Empty)
+│   ├── favicon.svg                     # Favicon vectorial oficial
+│   ├── favicon.ico                     # Favicon multirresolución de respaldo
+│   ├── nurse-logo.svg                  # Emblema oficial SVG de Nurse Simulator
+│   ├── nurse-logo-wordmark.svg         # Wordmark horizontal con letras NurseSimulator
+│   ├── nurse-logo-wordmark-dark.svg    # Wordmark horizontal para fondos oscuros
+│   ├── nurse-logo-stacked.svg          # Lockup vertical oficial
+│   ├── nurse-list.svg                  # Ilustración SVG del directorio de enfermería
+│   ├── nurse-silhouette.svg            # Avatar SVG de ficha de enfermero/a
+│   └── user-avatar.svg                 # Avatar SVG de acceso en Login
 ├── src/
 │   ├── app/
 │   │   ├── components/
+│   │   │   ├── error-page/             # Páginas diagnósticas 404/401/403/500/Offline (#23)
 │   │   │   ├── home/                   # Pantalla Home (#2)
 │   │   │   ├── login/                  # Pantalla Login (#3)
 │   │   │   ├── nurse-list/             # Pantalla Nurse List (#4)
@@ -361,17 +372,18 @@ Nurse-Simulator-Frontend/
 │   │   ├── mocks/
 │   │   │   └── nurses.mock.ts          # Dataset simulado MOCK_NURSES
 │   │   ├── models/
-│   │   │   └── nurse.model.ts          # Tipos Nurse, ShiftType y NurseStatus
+│   │   │   └── nurse.model.ts          # Clase Nurse alineada con Backend
 │   │   ├── app.component.css
 │   │   ├── app.component.html          # Shell raíz con <router-outlet />
 │   │   ├── app.component.spec.ts
 │   │   ├── app.component.ts
 │   │   ├── app.config.ts               # Configuración con provideRouter(routes)
 │   │   └── app.routes.ts               # Definición de rutas de la aplicación
-│   ├── index.html                      # HTML raíz con título y favicon nurse-logo.png
+│   ├── index.html                      # HTML raíz con título y favicon.svg
 │   ├── main.ts
-│   └── styles.css                      # Tokens globales --ns-* (paleta clínica)
+│   └── styles.css                      # Tokens globales --ns-* y utilidades de marca
 ├── AGENTS.md                           # Normas compartidas del ecosistema Nurse Simulator
+├── DESIGN.md                           # Guía oficial de identidad visual y sistema SVG
 ├── angular.json
 ├── package.json
 └── README.md

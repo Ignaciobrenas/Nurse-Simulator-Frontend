@@ -21,6 +21,7 @@ interface DemoAccount {
 interface AccessFeature {
   title: string;
   detail: string;
+  iconSrc: string;
 }
 
 export const MAX_LOGIN_ATTEMPTS = 3;
@@ -66,9 +67,21 @@ export class Login {
   ];
 
   protected readonly features: AccessFeature[] = [
-    { title: 'Shift handover', detail: 'Review patient notes before starting your shift.' },
-    { title: 'Staff directory', detail: 'Check registered nursing staff by unit.' },
-    { title: 'Role-based access', detail: 'Each role unlocks its own clinical tools.' },
+    {
+      title: 'Shift handover',
+      detail: 'Review patient notes before starting your shift.',
+      iconSrc: 'icons/handover-notes.svg',
+    },
+    {
+      title: 'Staff directory',
+      detail: 'Check registered nursing staff by unit.',
+      iconSrc: 'icons/nurse-profile.svg',
+    },
+    {
+      title: 'Role-based access',
+      detail: 'Each role unlocks its own clinical tools.',
+      iconSrc: 'icons/auth-security.svg',
+    },
   ];
 
   protected readonly selectedRole = signal<StaffRole>('nurse');

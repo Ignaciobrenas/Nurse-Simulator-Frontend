@@ -25,7 +25,7 @@ describe('NurseList', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const logo = compiled.querySelector('img.brand-logo') as HTMLImageElement | null;
     expect(logo).not.toBeNull();
-    expect(logo?.getAttribute('src')).toBe('nurse-logo.png');
+    expect(logo?.getAttribute('src')).toBe('nurse-logo.svg');
 
     const backLinks = Array.from(compiled.querySelectorAll('a[href="/home"]'));
     expect(backLinks.length).toBeGreaterThanOrEqual(1);
@@ -40,7 +40,7 @@ describe('NurseList', () => {
       'img[data-testid="nurse-list-banner-image"]',
     ) as HTMLImageElement | null;
     expect(nurseListImg).not.toBeNull();
-    expect(nurseListImg?.getAttribute('src')).toBe('nurse-list.png');
+    expect(nurseListImg?.getAttribute('src')).toBe('nurse-list.svg');
     expect(nurseListImg?.getAttribute('alt')).toContain('Directory');
   });
 

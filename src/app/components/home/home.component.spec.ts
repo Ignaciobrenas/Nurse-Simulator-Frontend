@@ -25,7 +25,10 @@ describe('Home', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const logo = compiled.querySelector('img.brand-logo') as HTMLImageElement | null;
     expect(logo).not.toBeNull();
-    expect(logo?.getAttribute('src')).toBe('nurse-logo.png');
+    expect(logo?.getAttribute('src')).toBe('nurse-logo.svg');
+
+    const wordmark = compiled.querySelector('img.ns-wordmark') as HTMLImageElement | null;
+    expect(wordmark?.getAttribute('src')).toBe('nurse-logo-wordmark.svg');
 
     const links = Array.from(compiled.querySelectorAll('a.module-card')).map((el) =>
       el.getAttribute('href'),
