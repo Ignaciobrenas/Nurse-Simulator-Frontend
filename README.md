@@ -295,6 +295,19 @@ flowchart LR
 - **Ejemplo válido:** `ibrenas/Docs: redesign README matching Nurse-Simulator style #6`
 - **Verificación obligatoria antes de PR:** `npm run build` y `npm test` sin errores.
 
+### Integración Continua (GitHub Actions)
+
+Cada `push` y Pull Request hacia `staging` o `main` ejecuta estos workflows (`.github/workflows/`, permisos `contents: read`, Node.js 24 con caché de `npm`):
+
+| Workflow             | Archivo              | Comprobaciones                                                                |
+| :------------------- | :------------------- | :---------------------------------------------------------------------------- |
+| **1 - Unit Tests**   | `1-unit-tests.yml`   | `npm ci` + `npm run test:ci` (Vitest + jsdom, sin modo watch).                |
+| **2 - Build**        | `2-build.yml`        | `npm ci` + `npm run build` (TypeScript estricto y budgets de `angular.json`). |
+| **3 - Code Quality** | `3-code-quality.yml` | `npm ci` + `npm run format:check` (Prettier) + `tsc --noEmit` de app y specs. |
+| **Protect Main**     | `protect-main.yml`   | Solo permite actualizar `main` desde `staging`.                               |
+
+`AGENTS.md` (idéntico en ambos repositorios) y las memorias de `docs/general/*.md` quedan fuera de Prettier mediante `.prettierignore`.
+
 ---
 
 ## 7. Stack Tecnológico, Instalación y Pruebas
@@ -338,8 +351,10 @@ npm test -- --watch=false
 ```text
 Nurse-Simulator-Frontend/
 ├── .github/
+│   ├── workflows/                      # CI: unit tests, build, code quality y protect-main (#29)
 │   └── pull_request_template.md        # Plantilla oficial de Pull Request
 ├── docs/
+│   ├── ci/                             # Evidencias de los workflows de CI (#29)
 │   ├── general/
 │   │   ├── DOCUMENTACION_ES.md         # Memoria técnica completa en español
 │   │   └── DOCUMENTATION_EN.md         # Complete technical documentation in English
