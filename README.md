@@ -308,6 +308,8 @@ Cada `push` y Pull Request hacia `staging` o `main` ejecuta estos workflows (`.g
 
 `AGENTS.md` (idéntico en ambos repositorios) y las memorias de `docs/general/*.md` quedan fuera de Prettier mediante `.prettierignore`.
 
+**Evidencias:** `docs/ci/` (`ciGreenPR.png`, `ciLocalChecks.png`) y una carpeta por workflow (`unitTests/`, `build/`, `codeQuality/`) con la ejecución en la PR (`*GreenSteps.png`) y tras el merge en `staging` (`*GreenStaging.png`).
+
 ---
 
 ## 7. Stack Tecnológico, Instalación y Pruebas
