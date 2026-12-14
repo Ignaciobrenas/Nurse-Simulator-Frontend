@@ -331,6 +331,31 @@ npm run build
 npm test -- --watch=false
 ```
 
+### Ejecución Full-Stack Local (Backend Symfony + Frontend Angular)
+
+El frontend llama a la API REST de [`Nurse-Simulator`](https://github.com/Ignaciobrenas/Nurse-Simulator) mediante `HttpClient` (`provideHttpClient()` en `src/app/app.config.ts`). La URL base vive en `src/environments/`:
+
+| Entorno                 | Archivo                                       | `apiUrl`                | Cómo llega al backend                                                 |
+| :---------------------- | :-------------------------------------------- | :---------------------- | :-------------------------------------------------------------------- |
+| Desarrollo (`ng serve`) | `src/environments/environment.development.ts` | `/api`                  | Proxy del dev server (`proxy.conf.json`) a `http://127.0.0.1:8000`.   |
+| Producción (`ng build`) | `src/environments/environment.ts`             | `http://localhost:8000` | Petición directa; el backend la permite con CORS (issue Backend #81). |
+
+El proxy reescribe `/api/nurse/index` a `http://127.0.0.1:8000/nurse/index`. Se usa el prefijo `/api` (y no `/nurse`) para que rutas de Angular como `/nurse-list` o `/nurse-search` no se reenvíen al backend al recargar la página.
+
+```bash
+# Terminal 1 — Backend (repositorio Nurse-Simulator)
+composer install
+php -S 127.0.0.1:8000 -t public
+# o: symfony server:start --no-tls --port=8000
+
+# Terminal 2 — Frontend (este repositorio)
+npm install
+npm start            # http://localhost:4200
+
+# Comprobación rápida del proxy
+curl -i http://localhost:4200/api/nurse/index
+```
+
 ---
 
 ## 8. Estructura del Proyecto
@@ -344,6 +369,7 @@ Nurse-Simulator-Frontend/
 │   │   ├── DOCUMENTACION_ES.md         # Memoria técnica completa en español
 │   │   └── DOCUMENTATION_EN.md         # Complete technical documentation in English
 │   ├── screens/                        # Evidencias gráficas unificadas por pantalla
+│   │   ├── api-proxy/                  # Evidencias del proxy /api y HttpClient (#20)
 │   │   ├── home/                       # Capturas de Home (3 PNGs)
 │   │   ├── login/                      # Capturas de Login (8 PNGs)
 │   │   ├── nurse-list/                 # Capturas de Nurse List (13 PNGs)
@@ -377,8 +403,12 @@ Nurse-Simulator-Frontend/
 │   │   ├── app.component.html          # Shell raíz con <router-outlet />
 │   │   ├── app.component.spec.ts
 │   │   ├── app.component.ts
-│   │   ├── app.config.ts               # Configuración con provideRouter(routes)
+│   │   ├── app.config.spec.ts
+│   │   ├── app.config.ts               # provideRouter(routes) y provideHttpClient() (#20)
 │   │   └── app.routes.ts               # Definición de rutas de la aplicación
+│   ├── environments/
+│   │   ├── environment.ts              # apiUrl de producción (#20)
+│   │   └── environment.development.ts  # apiUrl /api para ng serve con proxy (#20)
 │   ├── index.html                      # HTML raíz con título y favicon.svg
 │   ├── main.ts
 │   └── styles.css                      # Tokens globales --ns-* y utilidades de marca
@@ -386,6 +416,7 @@ Nurse-Simulator-Frontend/
 ├── DESIGN.md                           # Guía oficial de identidad visual y sistema SVG
 ├── angular.json
 ├── package.json
+├── proxy.conf.json                     # Proxy /api -> Symfony 127.0.0.1:8000 (#20)
 └── README.md
 ```
 
