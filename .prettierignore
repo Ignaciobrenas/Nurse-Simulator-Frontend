@@ -1,0 +1,5 @@
+# Shared byte-for-byte with the Nurse-Simulator backend repo
+AGENTS.md
+
+# Bilingual technical reports, maintained in their own documentation issues
+docs/general/*.md
