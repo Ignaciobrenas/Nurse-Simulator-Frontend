@@ -1,0 +1,109 @@
+<div class="error-page">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-group" routerLink="/home" aria-label="Nurse Simulator home">
+        <img
+          class="brand-logo"
+          src="nurse-logo.svg"
+          alt="Nurse Simulator Hospital Logo"
+          width="48"
+          height="48"
+        />
+        <div>
+          <h1>Nurse Simulator</h1>
+          <p class="brand-subtitle">Clinical Diagnostic &amp; Recovery Center</p>
+        </div>
+      </a>
+
+      <a routerLink="/home" class="nav-back-btn" data-testid="error-back-home">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7 7-7-7 7-7" />
+        </svg>
+        Return to Home
+      </a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="error-card" aria-labelledby="error-heading" data-testid="error-card">
+      <div class="error-switcher" role="group" aria-label="Preview clinical error states">
+        <span class="switcher-label">Diagnostic state:</span>
+        @for (code of codes; track code) {
+          <button
+            type="button"
+            class="code-chip"
+            [class.code-chip--active]="activeCode() === code"
+            [attr.data-testid]="'error-tab-' + code"
+            (click)="selectError(code)"
+          >
+            {{ code === 'offline' ? 'Offline' : 'Error ' + code }}
+          </button>
+        }
+      </div>
+
+      <div class="error-hero">
+        <img
+          class="error-illustration"
+          [src]="scenario().illustration"
+          [alt]="scenario().title"
+          width="420"
+          height="240"
+          data-testid="error-illustration"
+        />
+
+        <div class="error-content">
+          @switch (scenario().tone) {
+            @case ('danger') {
+              <span class="diag-pill diag-pill--danger" data-testid="error-badge">
+                {{ scenario().badge }}
+              </span>
+            }
+            @case ('warning') {
+              <span class="diag-pill diag-pill--warning" data-testid="error-badge">
+                {{ scenario().badge }}
+              </span>
+            }
+            @default {
+              <span class="diag-pill diag-pill--info" data-testid="error-badge">
+                {{ scenario().badge }}
+              </span>
+            }
+          }
+
+          <h2 id="error-heading" data-testid="error-title">{{ scenario().title }}</h2>
+          <p class="error-summary">{{ scenario().summary }}</p>
+
+          <ul class="recovery-list">
+            @for (tip of scenario().tips; track $index) {
+              <li>
+                <img
+                  src="icons/alert-success.svg"
+                  alt=""
+                  width="26"
+                  height="26"
+                  aria-hidden="true"
+                />
+                <span>{{ tip }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="error-actions">
+            <a routerLink="/home" class="ns-crud-btn ns-crud-btn--create" data-testid="cta-home">
+              Return to Hospital Home
+            </a>
+            <a routerLink="/login" class="ns-crud-btn ns-crud-btn--update" data-testid="cta-login">
+              Open Staff Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

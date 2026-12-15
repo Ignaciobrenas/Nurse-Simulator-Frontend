@@ -1,20 +1,92 @@
-/* Shared hospital theme tokens (white & clinical green) for Nurse Simulator */
+/* ==========================================================================
+   Nurse Simulator — Official Brand Identity & Global Design Tokens (--ns-*)
+   Theme: Nurse Pokémon Clinical Mint (#60D3A8) & Deep Pine-Teal (#114F4E)
+   ========================================================================== */
 :root {
-  --ns-bg: #f4f8f5;
+  color-scheme: light;
+
+  /* 1. Brand Core Palette (extracted from Official Nurse Pokémon Emblem) */
+  --ns-pine: #114f4e;
+  --ns-pine-deep: #0b3736;
+  --ns-emerald: #147a63;
+  --ns-mint: #60d3a8;
+  --ns-mint-bright: #45c496;
+  --ns-mint-light: #bcead8;
+  --ns-ice: #f4fdfa;
+
+  /* 2. Surfaces & Backgrounds */
+  --ns-bg: #f1faf6;
   --ns-surface: #ffffff;
-  --ns-surface-muted: #edf5f0;
-  --ns-border: #d7e4dc;
-  --ns-border-hover: #7bb89b;
-  --ns-green: #0f766e;
-  --ns-green-strong: #047857;
-  --ns-green-hover: #065f46;
-  --ns-green-soft: #e6f4ee;
-  --ns-text: #13261e;
-  --ns-text-muted: #4b6559;
-  --ns-amber-bg: #fef3c7;
-  --ns-amber-text: #92400e;
-  --ns-radius-lg: 14px;
-  --ns-radius-md: 10px;
+  --ns-surface-muted: #e6f6ef;
+  --ns-surface-elevated: #f5fcf9;
+
+  /* 3. Borders & Interactive Outlines (WCAG 1.4.11 Non-text Contrast aware) */
+  --ns-border: #cae4d9;
+  --ns-border-strong: #88cfb4;
+  --ns-border-hover: #44b88d;
+
+  /* 4. Primary Action & Accent Tokens */
+  --ns-green: #147a63;
+  --ns-green-strong: #114f4e;
+  --ns-green-hover: #0b3736;
+  --ns-green-soft: #e3f7ef;
+
+  /* 5. Typography Ink */
+  --ns-text: #0d2e2d;
+  --ns-text-muted: #3f615c;
+  --ns-font-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* 6. Semantic Feedback, Notifications & Guard States */
+  --ns-success-bg: #e3f7ef;
+  --ns-success-border: #84d8b9;
+  --ns-success-text: #0e5643;
+
+  --ns-amber-bg: #fef5dc;
+  --ns-amber-border: #f0cb6e;
+  --ns-amber-text: #854d0e;
+
+  --ns-danger-bg: #fde8e6;
+  --ns-danger-border: #f3b1ab;
+  --ns-danger-text: #991b1b;
+  --ns-danger: #c5362e;
+  --ns-danger-hover: #9f2620;
+
+  --ns-info-bg: #e6f4f1;
+  --ns-info-border: #9ad0c4;
+  --ns-info-text: #114f4e;
+
+  /* 7. Geometry & Elevation */
+  --ns-radius-xl: 20px;
+  --ns-radius-lg: 16px;
+  --ns-radius-md: 11px;
+  --ns-radius-sm: 8px;
+  --ns-radius-pill: 999px;
+
+  --ns-shadow-sm: 0 2px 10px rgba(17, 79, 78, 0.05);
+  --ns-shadow-md: 0 10px 26px rgba(17, 79, 78, 0.09);
+  --ns-shadow-card-hover: 0 12px 28px rgba(17, 79, 78, 0.11);
+
+  /* 8. Brand SVG Icon Tokens (root-relative public/icons/*) */
+  --ns-icon-create: url('/icons/crud-create.svg');
+  --ns-icon-search: url('/icons/crud-search.svg');
+  --ns-icon-update: url('/icons/crud-update.svg');
+  --ns-icon-delete: url('/icons/crud-delete.svg');
+  --ns-icon-delete-doc: url('/icons/crud-delete-doc.svg');
+  --ns-icon-bell: url('/icons/notification-bell.svg');
+  --ns-icon-megaphone: url('/icons/alert-megaphone.svg');
+  --ns-icon-warning: url('/icons/alert-warning.svg');
+  --ns-icon-success: url('/icons/alert-success.svg');
+  --ns-icon-urgent: url('/icons/alert-urgent.svg');
+  --ns-icon-schedule: url('/icons/shift-schedule.svg');
+  --ns-icon-calendar: url('/icons/shift-calendar.svg');
+  --ns-icon-location: url('/icons/ward-location.svg');
+  --ns-icon-security: url('/icons/auth-security.svg');
+  --ns-icon-profile: url('/icons/nurse-profile.svg');
+  --ns-icon-inspect: url('/icons/inspect-detail.svg');
+  --ns-icon-notes: url('/icons/handover-notes.svg');
+  --ns-icon-help: url('/icons/help-empty.svg');
+  --ns-icon-settings: url('/icons/settings-config.svg');
 }
 
 *,
@@ -27,15 +99,373 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--ns-bg);
+  background-image: radial-gradient(circle at 12% 0%, rgba(96, 211, 168, 0.12), transparent 42%);
   color: var(--ns-text);
-  font-family:
-    'Inter',
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
+  font-family: var(--ns-font-sans);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Shared Layout, Header, Pill & Navigation Primitives
+   ========================================================================== */
+.top-bar {
+  background: var(--ns-surface);
+  border-bottom: 1.5px solid var(--ns-border);
+}
+
+.top-bar-inner,
+.workspace {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.top-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-block: 0.95rem;
+}
+
+.workspace {
+  padding-block: 1.85rem 3.5rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: var(--ns-text);
+}
+
+.brand-logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ns-text);
+}
+
+h1 {
+  font-size: 1.35rem;
+  letter-spacing: -0.015em;
+}
+
+.brand-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ns-text-muted);
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  color: var(--ns-text);
+}
+
+.section-head p {
+  margin: 0.2rem 0 1.25rem;
+  font-size: 0.88rem;
+  color: var(--ns-text-muted);
+}
+
+.empty-state {
+  margin-top: 1.5rem;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-surface);
+  border: 1.5px dashed var(--ns-border-strong);
+  color: var(--ns-text-muted);
+}
+
+.filter-tabs,
+.shift-tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-surface-muted);
+  border: 1px solid var(--ns-border);
+}
+
+.filter-tab,
+.shift-tab {
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ns-text-muted);
+  font-size: 0.85rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--ns-radius-sm);
+}
+
+.filter-tab--active,
+.shift-tab--active {
+  background: var(--ns-surface);
+  color: var(--ns-green-strong);
+  box-shadow: 0 1px 4px rgba(17, 79, 78, 0.12);
+}
+
+.cycle-btn,
+.shift-cycle-btn {
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-green-strong);
+  color: #fff;
+  font-size: 0.88rem;
+  padding: 0.62rem 1.05rem;
+}
+
+.cycle-btn:hover,
+.shift-cycle-btn:hover {
+  background: var(--ns-green-hover);
+}
+
+.nav-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ns-green-strong);
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--ns-radius-md);
+  border: 1.5px solid var(--ns-border);
+  background: var(--ns-surface-muted);
+  cursor: pointer;
+}
+
+.nav-back-btn:hover {
+  background: var(--ns-green-soft);
+  border-color: var(--ns-border-hover);
+}
+
+.nav-back-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.unit-badge,
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: var(--ns-radius-pill);
+  padding: 0.22rem 0.68rem;
+}
+
+.unit-badge {
+  background: var(--ns-green-soft);
+  color: var(--ns-green-strong);
+  border: 1.5px solid var(--ns-border-strong);
+  padding: 0.28rem 0.78rem;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot--onduty {
+  background: var(--ns-emerald);
+}
+
+.status-dot--oncall {
+  background: var(--ns-amber-text);
+}
+
+.status-dot--offduty {
+  background: #64748b;
+}
+
+.status-pill--onduty {
+  background: var(--ns-green-soft);
+  color: var(--ns-green-strong);
+}
+
+.status-pill--oncall {
+  background: var(--ns-amber-bg);
+  color: var(--ns-amber-text);
+}
+
+.status-pill--offduty {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.navigation-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ns-border);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ns-green-strong);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Shared Brand UI Primitives (Icons, Alerts, Notifications & CRUD Controls)
+   ========================================================================== */
+.ns-mascot-icon {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  vertical-align: middle;
+  transition: transform 0.2s ease;
+}
+
+.ns-mascot-icon--sm {
+  width: 28px;
+  height: 28px;
+}
+
+.ns-mascot-icon--md {
+  width: 38px;
+  height: 38px;
+}
+
+.ns-mascot-icon--lg {
+  width: 56px;
+  height: 56px;
+}
+
+.ns-mascot-icon--xl {
+  width: 76px;
+  height: 76px;
+}
+
+.ns-wordmark {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Branded Alert & Notification Banners (CRUD, Auth, Guard & System States) */
+.ns-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--ns-radius-md);
+  border: 1.5px solid var(--ns-border);
+  background: var(--ns-surface);
+  color: var(--ns-text);
+  font-size: 0.9rem;
+  box-shadow: var(--ns-shadow-sm);
+}
+
+.ns-alert--success {
+  background: var(--ns-success-bg);
+  border-color: var(--ns-success-border);
+  color: var(--ns-success-text);
+}
+
+.ns-alert--warning {
+  background: var(--ns-amber-bg);
+  border-color: var(--ns-amber-border);
+  color: var(--ns-amber-text);
+}
+
+.ns-alert--danger {
+  background: var(--ns-danger-bg);
+  border-color: var(--ns-danger-border);
+  color: var(--ns-danger-text);
+}
+
+.ns-alert--info {
+  background: var(--ns-info-bg);
+  border-color: var(--ns-info-border);
+  color: var(--ns-info-text);
+}
+
+/* Shared CRUD Action Button Variants (ready for Register, Profile & Roster) */
+.ns-crud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.1rem;
+  border-radius: var(--ns-radius-md);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.ns-crud-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ns-crud-btn--create {
+  background: var(--ns-green-strong);
+  border-color: var(--ns-green-strong);
+  color: #ffffff;
+}
+
+.ns-crud-btn--create:hover:not(:disabled) {
+  background: var(--ns-green-hover);
+}
+
+.ns-crud-btn--update {
+  background: var(--ns-green-soft);
+  border-color: var(--ns-border-strong);
+  color: var(--ns-green-strong);
+}
+
+.ns-crud-btn--update:hover:not(:disabled) {
+  background: var(--ns-mint-light);
+}
+
+.ns-crud-btn--delete {
+  background: var(--ns-danger-bg);
+  border-color: var(--ns-danger-border);
+  color: var(--ns-danger-text);
+}
+
+.ns-crud-btn--delete:hover:not(:disabled) {
+  background: var(--ns-danger);
+  border-color: var(--ns-danger);
+  color: #ffffff;
+}
+
+@media (forced-colors: active) {
+  .ns-alert,
+  .ns-crud-btn {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-mascot-icon,
+  .ns-crud-btn {
+    transition: none;
+  }
 }

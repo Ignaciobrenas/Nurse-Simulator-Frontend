@@ -8,7 +8,7 @@ interface ScreenCard {
   description: string;
   route: string;
   category: string;
-  icon: 'login' | 'list' | 'search';
+  iconSrc: string;
   cta: string;
 }
 
@@ -28,7 +28,7 @@ export class Home {
       description: 'Sign in with nurse credentials to verify staff access to the shift portal.',
       route: '/login',
       category: 'Access',
-      icon: 'login',
+      iconSrc: 'icons/auth-security.svg',
       cta: 'Go to Login',
     },
     {
@@ -36,7 +36,7 @@ export class Home {
       description: 'Consult the directory with information for all registered nursing staff.',
       route: '/nurse-list',
       category: 'Directory',
-      icon: 'list',
+      iconSrc: 'icons/nurse-profile.svg',
       cta: 'View Nurses',
     },
     {
@@ -44,7 +44,7 @@ export class Home {
       description: 'Search nursing staff by name and inspect matching result records.',
       route: '/nurse-search',
       category: 'Search',
-      icon: 'search',
+      iconSrc: 'icons/crud-search.svg',
       cta: 'Search by Name',
     },
   ];

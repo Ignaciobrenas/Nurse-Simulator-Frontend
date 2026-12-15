@@ -45,7 +45,10 @@ describe('Login', () => {
   });
 
   it('should render the logo image and a link back to Home', () => {
-    expect(query<HTMLImageElement>('img.brand-logo').getAttribute('src')).toBe('nurse-logo.png');
+    expect(query<HTMLImageElement>('img.brand-logo').getAttribute('src')).toBe('nurse-logo.svg');
+    expect(query<HTMLImageElement>('img.panel-wordmark').getAttribute('src')).toBe(
+      'nurse-logo-wordmark-dark.svg',
+    );
     expect(query('[data-testid="back-home"]').getAttribute('href')).toBe('/home');
   });
 
