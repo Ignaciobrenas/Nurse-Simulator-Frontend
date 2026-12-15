@@ -70,41 +70,9 @@ h2 {
   box-shadow: var(--ns-shadow-md);
 }
 
-.role-switcher {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-surface-muted);
-  border: 1px solid var(--ns-border);
-}
-
-.role-tab {
-  border: 0;
-  border-radius: var(--ns-radius-sm);
-  padding: 0.5rem;
-  background: transparent;
-  color: var(--ns-text-muted);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.role-tab small {
-  display: block;
-  font-size: 0.72rem;
-}
-
-.role-tab--active {
-  background: var(--ns-surface);
-  color: var(--ns-green-strong);
-  box-shadow: 0 1px 4px rgba(17, 79, 78, 0.12);
-}
-
 .login-avatar {
   display: block;
-  margin: 1.35rem auto 0;
+  margin: 0 auto;
 }
 
 .alert-gap {
@@ -126,53 +94,16 @@ h2 {
   transform: translateY(-50%);
 }
 
-.demo-hint,
-.welcome-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.demo-hint {
-  justify-content: space-between;
-  margin-block-start: 1.25rem;
+.register-hint {
+  margin-block: 1.25rem 0;
   padding-block-start: 1rem;
   border-block-start: 1px dashed var(--ns-border);
-  font-size: 0.82rem;
-  color: var(--ns-text-muted);
-}
-
-code {
-  background: var(--ns-surface-muted);
-  padding: 0.12rem 0.38rem;
-  border-radius: 5px;
-}
-
-.welcome {
-  padding-block: 0.75rem;
-}
-
-.welcome-mascot {
-  display: block;
-}
-
-.session-info {
-  display: grid;
-  gap: 0.6rem;
-  margin: 1.5rem 0;
-  padding: 1rem;
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-surface-muted);
-}
-
-dt {
   font-size: 0.88rem;
   color: var(--ns-text-muted);
 }
 
-dd {
-  margin: 0;
+.register-hint a {
+  color: var(--ns-green-strong);
   font-weight: 600;
 }
 
