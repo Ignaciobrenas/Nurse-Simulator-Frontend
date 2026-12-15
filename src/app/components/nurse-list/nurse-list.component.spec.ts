@@ -1,86 +1,151 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { environment } from '../../../environments/environment';
+import { NURSE_AVATAR_ASSETS } from '../../models/nurse.model';
 import { NurseList } from './nurse-list.component';
+
+const SAMPLE_API_NURSES = [
+  { id: 1, name: 'Ana', email: 'ana@hospital.com', password: 'secret-bcrypt-hash' },
+  { id: 2, name: 'Carlos', email: 'carlos@hospital.com' },
+  { id: 3, name: 'Beatriz', email: 'beatriz@hospital.com' },
+];
 
 describe('NurseList', () => {
   let component: NurseList;
   let fixture: ComponentFixture<NurseList>;
+  let compiled: HTMLElement;
+  let httpMock: HttpTestingController;
+  const endpoint = `${environment.apiUrl}/nurse/index`;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NurseList],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
+    httpMock = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(NurseList);
     component = fixture.componentInstance;
+    compiled = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  const flushNurses = async (payload: unknown[] = SAMPLE_API_NURSES) => {
+    const req = httpMock.expectOne(endpoint);
+    expect(req.request.method).toBe('GET');
+    req.flush(payload);
     await fixture.whenStable();
-  });
+  };
 
-  it('should create', () => {
+  it('should create and show the loading state while GET /nurse/index is pending', async () => {
     expect(component).toBeTruthy();
+    expect(compiled.querySelector('[data-testid="nurse-list-loading"]')).not.toBeNull();
+    expect(compiled.querySelector('[data-testid="nurse-count-pill"]')?.textContent).toContain(
+      'Loading',
+    );
+
+    await flushNurses();
+    expect(compiled.querySelector('[data-testid="nurse-list-loading"]')).toBeNull();
   });
 
-  it('should render the directory heading and return to home link', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const backLinks = Array.from(compiled.querySelectorAll('a[href="/home"]'));
-    expect(backLinks.length).toBeGreaterThanOrEqual(1);
+  it('should render the Nurse Management Panel with API data, profile images, and no password exposure', async () => {
+    await flushNurses();
 
-    const title = compiled.querySelector('h1')?.textContent;
-    expect(title).toContain('All Registered Nurses');
-  });
-
-  it('should render the nurse list illustration banner image', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const nurseListImg = compiled.querySelector(
+    const banner = compiled.querySelector(
       'img[data-testid="nurse-list-banner-image"]',
     ) as HTMLImageElement | null;
-    expect(nurseListImg).not.toBeNull();
-    expect(nurseListImg?.getAttribute('src')).toBe('nurse-list.svg');
-    expect(nurseListImg?.getAttribute('alt')).toContain('Directory');
-  });
+    expect(banner?.getAttribute('src')).toBe('nurse-list.svg');
 
-  it('should render the sample list of registered nurses', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const cards = compiled.querySelectorAll('article.nurse-card');
-    expect(cards.length).toBe(10);
-
-    const firstCardText = cards[0].textContent;
-    expect(firstCardText).toContain('Ana');
-    expect(firstCardText).toContain('ana@hospital.com');
-  });
-
-  it('should filter nurses and update visible count when clicking shift filter tabs', async () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const morningTab = compiled.querySelector(
-      '[data-testid="filter-morning"]',
-    ) as HTMLButtonElement;
-    expect(morningTab).not.toBeNull();
-
-    morningTab.click();
-    await fixture.whenStable();
-
-    const title = compiled.querySelector('[data-testid="active-filter-title"]')?.textContent;
-    expect(title).toContain('Morning Shift Nurses');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Nurse Management Panel');
+    expect(compiled.querySelector('[data-testid="nurse-count-pill"]')?.textContent).toContain(
+      '3 Nurses',
+    );
 
     const cards = compiled.querySelectorAll('article.nurse-card');
-    // Ana (1), Lucia (3), Antonio Garcia (6), Laura Garcia (8) are Morning
-    expect(cards.length).toBe(4);
+    expect(cards.length).toBe(3);
 
-    const cycleButton = compiled.querySelector(
-      '[data-testid="cycle-filter-btn"]',
-    ) as HTMLButtonElement;
-    cycleButton.click();
-    await fixture.whenStable();
+    expect(cards[0].textContent).toContain('Ana');
+    expect(cards[0].textContent).toContain('ana@hospital.com');
+    expect(compiled.textContent).not.toContain('secret-bcrypt-hash');
 
-    const cycledTitle = compiled.querySelector('[data-testid="active-filter-title"]')?.textContent;
-    expect(cycledTitle).toContain('Afternoon Shift Nurses');
+    const avatar1 = compiled.querySelector(
+      '[data-testid="nurse-avatar-1"]',
+    ) as HTMLImageElement | null;
+    const avatar2 = compiled.querySelector(
+      '[data-testid="nurse-avatar-2"]',
+    ) as HTMLImageElement | null;
+    const avatar3 = compiled.querySelector(
+      '[data-testid="nurse-avatar-3"]',
+    ) as HTMLImageElement | null;
+    expect(avatar1?.getAttribute('src')).toBe(NURSE_AVATAR_ASSETS[0]);
+    expect(avatar2?.getAttribute('src')).toBe(NURSE_AVATAR_ASSETS[1]);
+    expect(avatar3?.getAttribute('src')).toBe(NURSE_AVATAR_ASSETS[2]);
+
+    const detailAvatar = compiled.querySelector(
+      '[data-testid="selected-nurse-avatar"]',
+    ) as HTMLImageElement | null;
+    expect(detailAvatar?.getAttribute('src')).toBe(NURSE_AVATAR_ASSETS[0]);
   });
 
-  it('should update inspected nurse details when clicking a nurse card', async () => {
-    const compiled = fixture.nativeElement as HTMLElement;
+  it('should sort registered nurses by Name A-Z and Z-A', async () => {
+    await flushNurses();
 
-    // Initially Ana (ID 1) is selected
+    (compiled.querySelector('[data-testid="sort-name-asc"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    const ascNames = Array.from(compiled.querySelectorAll('.nurse-card-name')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(ascNames).toEqual(['Ana', 'Beatriz', 'Carlos']);
+
+    (compiled.querySelector('[data-testid="sort-name-desc"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    const descNames = Array.from(compiled.querySelectorAll('.nurse-card-name')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(descNames).toEqual(['Carlos', 'Beatriz', 'Ana']);
+  });
+
+  it('should filter nurses in real time and switch between card grid and table view', async () => {
+    await flushNurses();
+
+    const filterInput = compiled.querySelector(
+      '[data-testid="quick-filter-input"]',
+    ) as HTMLInputElement;
+    filterInput.value = 'beatriz';
+    filterInput.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(1);
+    expect(compiled.querySelector('.nurse-card-name')?.textContent?.trim()).toBe('Beatriz');
+
+    (compiled.querySelector('[data-testid="quick-filter-clear"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(3);
+
+    (compiled.querySelector('[data-testid="view-mode-table"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('[data-testid="nurse-table"]')).not.toBeNull();
+    expect(compiled.querySelectorAll('tbody tr.roster-row').length).toBe(3);
+
+    (compiled.querySelector('[data-testid="nurse-row-3"]') as HTMLElement).click();
+    await fixture.whenStable();
+    expect(compiled.querySelector('[data-testid="selected-nurse-name"]')?.textContent).toContain(
+      'Beatriz',
+    );
+  });
+
+  it('should update inspected nurse details and profile image on card click and allow closing', async () => {
+    await flushNurses();
+
     expect(compiled.querySelector('[data-testid="selected-nurse-name"]')?.textContent).toContain(
       'Ana',
     );
@@ -88,9 +153,7 @@ describe('NurseList', () => {
       'ana@hospital.com',
     );
 
-    // Click Carlos (ID 2)
     const carlosCard = compiled.querySelector('[data-testid="nurse-card-2"]') as HTMLElement;
-    expect(carlosCard).not.toBeNull();
     carlosCard.click();
     await fixture.whenStable();
 
@@ -100,13 +163,81 @@ describe('NurseList', () => {
     expect(compiled.querySelector('[data-testid="selected-nurse-email"]')?.textContent).toContain(
       'carlos@hospital.com',
     );
+    expect(
+      compiled.querySelector('[data-testid="selected-nurse-avatar"]')?.getAttribute('src'),
+    ).toBe(NURSE_AVATAR_ASSETS[1]);
 
-    // Close detail panel
     const closeBtn = compiled.querySelector('.close-detail-btn') as HTMLButtonElement;
     closeBtn.click();
     await fixture.whenStable();
 
     expect(compiled.querySelector('[data-testid="nurse-detail-panel"]')).toBeNull();
     expect(compiled.querySelector('[data-testid="nurse-placeholder"]')).not.toBeNull();
+  });
+
+  it('should paginate large rosters smoothly when more than 24 nurses are returned', async () => {
+    const manyNurses = Array.from({ length: 30 }, (_, index) => ({
+      id: index + 1,
+      name: `Nurse ${index + 1}`,
+      email: `nurse${index + 1}@hospital.com`,
+    }));
+
+    await flushNurses(manyNurses);
+
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(24);
+    expect(compiled.querySelector('[data-testid="pagination-bar"]')).not.toBeNull();
+
+    (compiled.querySelector('[data-testid="pagination-next"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(6);
+    expect(compiled.querySelector('[data-testid="nurse-card-25"]')).not.toBeNull();
+  });
+
+  it('should display the empty directory state when GET /nurse/index returns an empty array', async () => {
+    await flushNurses([]);
+
+    expect(compiled.querySelector('[data-testid="nurse-list-empty"]')).not.toBeNull();
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(0);
+    expect(compiled.querySelector('[data-testid="nurse-count-pill"]')?.textContent).toContain(
+      '0 Nurses',
+    );
+  });
+
+  it('should display an error state on API failure and recover when clicking Retry', async () => {
+    const failedReq = httpMock.expectOne(endpoint);
+    failedReq.flush(
+      { error: 'Database unavailable' },
+      { status: 500, statusText: 'Internal Server Error' },
+    );
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('[data-testid="nurse-list-error"]')).not.toBeNull();
+    expect(
+      compiled.querySelector('[data-testid="nurse-list-error-message"]')?.textContent,
+    ).toContain('Database unavailable');
+
+    const retryBtn = compiled.querySelector('[data-testid="retry-btn"]') as HTMLButtonElement;
+    retryBtn.click();
+    await fixture.whenStable();
+
+    await flushNurses();
+
+    expect(compiled.querySelector('[data-testid="nurse-list-error"]')).toBeNull();
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(3);
+  });
+
+  it('should replace raw HTML 500 error pages with a clean diagnostic message', async () => {
+    const failedReq = httpMock.expectOne(endpoint);
+    failedReq.flush('<!DOCTYPE html><html><body>Symfony 500 Exception</body></html>', {
+      status: 500,
+      statusText: 'Internal Server Error',
+    });
+    await fixture.whenStable();
+
+    const message =
+      compiled.querySelector('[data-testid="nurse-list-error-message"]')?.textContent ?? '';
+    expect(message).toContain('HTTP 500');
+    expect(message).not.toContain('<!DOCTYPE html>');
   });
 });

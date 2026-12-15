@@ -1,310 +1,629 @@
 <div class="hospital-nurse-list">
-  <div class="workspace">
-    <section class="overview-card ns-card ns-card--accent" aria-label="Directory roster controls">
-      <div class="overview-main">
-        <img
-          class="overview-nurse-image"
-          src="nurse-list.svg"
-          alt="Hospital Nursing Staff Directory Illustration"
-          width="86"
-          height="86"
-          data-testid="nurse-list-banner-image"
-        />
-        <div class="overview-details">
-          <span class="eyebrow">Nursing Directory Roster</span>
-          <div class="overview-title-row">
-            <h1 class="overview-value" data-testid="active-filter-title">
-              {{
-                activeFilter() === 'All'
-                  ? 'All Registered Nurses'
-                  : activeFilter() + ' Shift Nurses'
-              }}
-            </h1>
-            <span class="status-pill status-pill--count" data-testid="nurse-count-pill">
-              {{ filteredNurses().length }} of {{ totalCount() }} Staff
-            </span>
-            <span class="status-pill status-pill--onduty">
-              <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
-              {{ onDutyCount() }} On Duty
-            </span>
+  <div class="workspace mgmt-workspace">
+    <section class="mgmt-hero" aria-label="Nurse Management Panel overview">
+      <div class="mgmt-hero-top">
+        <div class="mgmt-hero-brand">
+          <div class="mgmt-hero-avatar">
+            <img
+              class="overview-nurse-image"
+              src="nurse-list.svg"
+              alt="Nurse Management Panel Illustration"
+              width="76"
+              height="76"
+              data-testid="nurse-list-banner-image"
+            />
           </div>
 
-          <p class="overview-note">
-            @switch (activeFilter()) {
-              @case ('All') {
-                Viewing all hospital registered nursing staff across every department and schedule.
-              }
-              @case ('Morning') {
-                Viewing morning shift nursing personnel (07:00 – 15:00) assigned to primary care and
-                rounds.
-              }
-              @case ('Afternoon') {
-                Viewing afternoon shift nursing personnel (15:00 – 23:00) handling shift handovers
-                and inpatient care.
-              }
-              @case ('Night') {
-                Viewing night guard personnel (23:00 – 07:00) monitoring wards and emergency
-                rotations.
-              }
-            }
-          </p>
+          <div class="mgmt-hero-copy">
+            <span class="mgmt-eyebrow">
+              <span
+                class="mgmt-live-dot"
+                [class.mgmt-live-dot--error]="errorMessage() !== null"
+                aria-hidden="true"
+              ></span>
+              Hospital Operations · Staff Administration
+            </span>
+            <div class="overview-title-row">
+              <h1 class="mgmt-title" data-testid="directory-heading">Nurse Management Panel</h1>
+              <span class="mgmt-count-badge" data-testid="nurse-count-pill">
+                @if (isLoading()) {
+                  Loading…
+                } @else {
+                  {{ totalCount() }} {{ totalCount() === 1 ? 'Nurse' : 'Nurses' }}
+                }
+              </span>
+            </div>
+            <p class="mgmt-subtitle">
+              Centralized clinical console for supervising registered nursing staff, inspecting
+              active hospital records, and auditing staff accounts in real time.
+            </p>
+          </div>
+        </div>
+
+        <div class="mgmt-hero-actions">
+          <a routerLink="/nurse-search" class="mgmt-btn-mint">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="6.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5" />
+            </svg>
+            Search Staff
+          </a>
+          <button
+            type="button"
+            class="mgmt-btn-glass"
+            [disabled]="isLoading()"
+            data-testid="refresh-btn"
+            (click)="loadNurses()"
+          >
+            <svg
+              class="refresh-icon"
+              [class.refresh-icon--spin]="isLoading()"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5"
+              />
+            </svg>
+            Refresh
+          </button>
         </div>
       </div>
 
-      <div class="overview-controls">
-        <div class="filter-tabs" role="group" aria-label="Filter nurses by shift">
-          @for (shift of filterShifts; track shift) {
+      <div class="mgmt-kpi-grid" aria-label="Roster summary metrics">
+        <div class="mgmt-kpi-tile">
+          <img src="icons/ward-metrics.svg" alt="" width="36" height="36" aria-hidden="true" />
+          <div class="mgmt-kpi-meta">
+            <span class="mgmt-kpi-label">Registered Staff</span>
+            <strong class="mgmt-kpi-value">
+              @if (isLoading()) {
+                —
+              } @else {
+                {{ totalCount() }}
+              }
+            </strong>
+          </div>
+        </div>
+
+        <div class="mgmt-kpi-tile">
+          <img src="icons/nurse-profile.svg" alt="" width="36" height="36" aria-hidden="true" />
+          <div class="mgmt-kpi-meta">
+            <span class="mgmt-kpi-label">Showing in Roster</span>
+            <strong class="mgmt-kpi-value">
+              @if (isLoading()) {
+                Syncing…
+              } @else {
+                {{ pageRangeLabel() }}
+              }
+            </strong>
+          </div>
+        </div>
+
+        <div class="mgmt-kpi-tile">
+          <img src="icons/alert-success.svg" alt="" width="36" height="36" aria-hidden="true" />
+          <div class="mgmt-kpi-meta">
+            <span class="mgmt-kpi-label">Directory Status</span>
+            <strong class="mgmt-kpi-value">
+              @if (isLoading()) {
+                Connecting…
+              } @else if (errorMessage() !== null) {
+                Offline
+              } @else if (lastSyncedAt(); as synced) {
+                Live · {{ synced }}
+              } @else {
+                Connected
+              }
+            </strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    @if (isLoading()) {
+      <section
+        class="state-card ns-card"
+        role="status"
+        aria-live="polite"
+        data-testid="nurse-list-loading"
+      >
+        <div class="loading-head">
+          <p class="loading-title">Loading registered nursing staff from hospital database…</p>
+          <progress class="loading-progress" aria-label="Loading registered nurses"></progress>
+        </div>
+        <div class="skeleton-grid" aria-hidden="true">
+          @for (slot of [1, 2, 3, 4, 5, 6]; track slot) {
+            <div class="skeleton-card">
+              <div class="skeleton-avatar"></div>
+              <div class="skeleton-line skeleton-line--lg"></div>
+              <div class="skeleton-line skeleton-line--sm"></div>
+            </div>
+          }
+        </div>
+      </section>
+    } @else if (errorMessage(); as error) {
+      <section
+        class="state-card state-card--error ns-card"
+        role="alert"
+        data-testid="nurse-list-error"
+      >
+        <img
+          class="state-illustration"
+          src="illustrations/error-offline.svg"
+          alt=""
+          width="240"
+          height="138"
+          aria-hidden="true"
+        />
+        <h2>Unable to Load Nurse Management Panel</h2>
+        <p class="state-message" data-testid="nurse-list-error-message">{{ error }}</p>
+        <div class="state-actions">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-testid="retry-btn"
+            (click)="loadNurses()"
+          >
+            Retry Connection
+          </button>
+          <a routerLink="/error/offline" class="btn btn-ghost">Diagnostic Center</a>
+        </div>
+      </section>
+    } @else if (nurses().length === 0) {
+      <div class="empty-state" data-testid="nurse-list-empty">
+        <img
+          class="state-illustration"
+          src="illustrations/empty-state.svg"
+          alt=""
+          width="240"
+          height="138"
+          aria-hidden="true"
+        />
+        <h2>No Nursing Staff Records Yet</h2>
+        <p>No registered nurses were found in the hospital directory.</p>
+        <button type="button" class="btn btn-primary" (click)="loadNurses()">
+          Reload Directory
+        </button>
+      </div>
+    } @else {
+      <section class="mgmt-toolbar ns-card" aria-label="Roster filter and display controls">
+        <div class="mgmt-search-box">
+          <svg
+            class="mgmt-search-icon"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="6.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5" />
+          </svg>
+          <input
+            type="search"
+            class="mgmt-search-input"
+            placeholder="Quick filter by name, email, or #ID…"
+            aria-label="Filter registered nurses by name, email, or ID"
+            [value]="searchQuery()"
+            data-testid="quick-filter-input"
+            (input)="onSearchInput($event)"
+          />
+          @if (searchQuery().trim().length > 0) {
             <button
               type="button"
-              class="filter-tab"
-              [class.filter-tab--active]="activeFilter() === shift"
-              [attr.data-testid]="'filter-' + shift.toLowerCase()"
-              (click)="selectFilter(shift)"
+              class="mgmt-search-clear"
+              aria-label="Clear quick filter"
+              data-testid="quick-filter-clear"
+              (click)="clearSearch()"
             >
-              {{ shift }}
+              ×
             </button>
           }
         </div>
 
-        <button
-          type="button"
-          class="cycle-btn"
-          data-testid="cycle-filter-btn"
-          (click)="cycleFilter()"
-        >
-          Cycle Filter
-        </button>
-      </div>
-    </section>
-
-    @if (selectedNurse(); as nurse) {
-      <section
-        class="inspection-card ns-card"
-        aria-label="Selected nurse profile"
-        data-testid="nurse-detail-panel"
-      >
-        <div class="inspection-header">
-          <div class="nurse-profile-row">
-            <img
-              class="nurse-avatar-svg"
-              src="icons/inspect-detail.svg"
-              alt=""
-              width="56"
-              height="56"
-              aria-hidden="true"
-            />
-            <div>
-              <span class="eyebrow"
-                >License: {{ getMetadata(nurse).licenseNumber }} · ID #{{ nurse.id }}</span
+        <div class="mgmt-toolbar-right">
+          <div class="filter-tabs" role="group" aria-label="Sort registered nurses">
+            @for (option of sortOptions; track option.id) {
+              <button
+                type="button"
+                class="filter-tab"
+                [class.filter-tab--active]="sortOrder() === option.id"
+                [attr.data-testid]="'sort-' + option.id"
+                (click)="setSortOrder(option.id)"
               >
-              <h2 class="inspection-name" data-testid="selected-nurse-name">{{ nurse.name }}</h2>
-              <p class="nurse-dept">{{ getMetadata(nurse).department }}</p>
-            </div>
+                {{ option.label }}
+              </button>
+            }
           </div>
 
-          <div class="inspection-badges">
-            @switch (getMetadata(nurse).status) {
-              @case ('On Duty') {
-                <span class="status-pill status-pill--onduty">
-                  <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
-                  On Duty
-                </span>
-              }
-              @case ('On Call') {
-                <span class="status-pill status-pill--oncall">
-                  <span class="status-dot status-dot--oncall" aria-hidden="true"></span>
-                  On Call Guard
-                </span>
-              }
-              @case ('Off Duty') {
-                <span class="status-pill status-pill--offduty">
-                  <span class="status-dot status-dot--offduty" aria-hidden="true"></span>
-                  Off Duty
-                </span>
-              }
-            }
-
-            <span class="shift-badge"> {{ getMetadata(nurse).shift }} Shift </span>
-
+          <div class="filter-tabs" role="group" aria-label="Switch roster view mode">
             <button
               type="button"
-              class="close-detail-btn"
-              aria-label="Close detail panel"
-              (click)="clearSelection()"
+              class="filter-tab view-tab"
+              [class.filter-tab--active]="viewMode() === 'grid'"
+              [attr.aria-pressed]="viewMode() === 'grid'"
+              data-testid="view-mode-grid"
+              (click)="setViewMode('grid')"
             >
               <svg
-                width="14"
-                height="14"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2.2"
+                stroke-width="2"
                 aria-hidden="true"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
               </svg>
+              <span>Cards</span>
+            </button>
+            <button
+              type="button"
+              class="filter-tab view-tab"
+              [class.filter-tab--active]="viewMode() === 'table'"
+              [attr.aria-pressed]="viewMode() === 'table'"
+              data-testid="view-mode-table"
+              (click)="setViewMode('table')"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span>Table</span>
             </button>
           </div>
         </div>
-
-        <div class="inspection-grid">
-          <div class="inspection-item">
-            <img src="icons/contact-email.svg" alt="" width="34" height="34" aria-hidden="true" />
-            <div>
-              <span class="eyebrow">Hospital Email</span>
-              <span class="item-value" data-testid="selected-nurse-email">{{ nurse.email }}</span>
-            </div>
-          </div>
-          <div class="inspection-item">
-            <img src="icons/staff-chat.svg" alt="" width="34" height="34" aria-hidden="true" />
-            <div>
-              <span class="eyebrow">Direct Contact Phone</span>
-              <span class="item-value">{{ getMetadata(nurse).phone }}</span>
-            </div>
-          </div>
-          <div class="inspection-item">
-            <img src="icons/ward-location.svg" alt="" width="34" height="34" aria-hidden="true" />
-            <div>
-              <span class="eyebrow">Assigned Ward / Room</span>
-              <span class="item-value">{{ getMetadata(nurse).roomOrWard }}</span>
-            </div>
-          </div>
-          <div class="inspection-item">
-            <img src="icons/ward-metrics.svg" alt="" width="34" height="34" aria-hidden="true" />
-            <div>
-              <span class="eyebrow">Clinical Experience</span>
-              <span class="item-value">{{ getMetadata(nurse).yearsOfExperience }} years</span>
-            </div>
-          </div>
-        </div>
       </section>
-    } @else {
-      <div class="inspection-placeholder" data-testid="nurse-placeholder">
-        <img src="icons/help-empty.svg" alt="" width="44" height="44" aria-hidden="true" />
-        <p>
-          Select any registered nurse from the roster below to inspect their full profile and
-          assignment details.
-        </p>
-      </div>
-    }
 
-    <section class="roster-section" aria-label="Nurse list directory">
-      <div class="section-head">
-        <h2>Registered Nursing Staff</h2>
-        <p>
-          Directory of hospital nursing professionals. Click any profile card to view detailed file.
-        </p>
-      </div>
+      <div class="mgmt-layout">
+        <section class="mgmt-main" aria-label="Nurse directory roster">
+          <div class="roster-bar">
+            <div>
+              <h2>Registered Nursing Staff</h2>
+              <p class="roster-subcopy">
+                Showing <strong>{{ pageRangeLabel() }}</strong>
+                @if (searchQuery().trim().length > 0) {
+                  matching “{{ searchQuery().trim() }}”
+                }
+              </p>
+            </div>
 
-      @if (filteredNurses().length > 0) {
-        <div class="roster-grid">
-          @for (nurse of filteredNurses(); track nurse.id) {
-            <article
-              class="nurse-card ns-card ns-card--interactive"
-              [class.nurse-card--selected]="selectedNurse()?.id === nurse.id"
-              [attr.data-testid]="'nurse-card-' + nurse.id"
-              (click)="selectNurse(nurse)"
-              tabindex="0"
-              role="button"
-              [attr.aria-pressed]="selectedNurse()?.id === nurse.id"
-              (keydown.enter)="selectNurse(nurse)"
-              (keydown.space)="selectNurse(nurse)"
-            >
-              <div class="nurse-card-top">
-                <img
-                  class="nurse-card-avatar"
-                  [src]="nurse.profileImageUrl"
-                  alt=""
-                  width="48"
-                  height="48"
-                  aria-hidden="true"
-                />
-
-                <span
-                  class="card-shift-tag"
-                  [class.card-shift-tag--night]="getMetadata(nurse).shift === 'Night'"
+            @if (filteredCount() > 12) {
+              <label class="page-size-picker">
+                <span>Rows</span>
+                <select
+                  aria-label="Nurses per page"
+                  [value]="pageSize()"
+                  (change)="onPageSizeChange($event)"
                 >
-                  {{ getMetadata(nurse).shift }}
+                  @for (size of pageSizeOptions; track size) {
+                    <option [value]="size" [selected]="pageSize() === size">{{ size }}</option>
+                  }
+                </select>
+              </label>
+            }
+          </div>
+
+          @if (filteredCount() === 0) {
+            <div class="empty-state mgmt-filter-empty" data-testid="nurse-filter-empty">
+              <img src="icons/crud-search.svg" alt="" width="48" height="48" aria-hidden="true" />
+              <h3>No matching staff records</h3>
+              <p>No registered nurses matched “{{ searchQuery().trim() }}”.</p>
+              <button type="button" class="btn btn-secondary" (click)="clearSearch()">
+                Reset Quick Filter
+              </button>
+            </div>
+          } @else if (viewMode() === 'grid') {
+            <div class="roster-grid">
+              @for (nurse of paginatedNurses(); track nurse.id) {
+                <article
+                  class="nurse-card ns-card ns-card--interactive"
+                  [class.nurse-card--selected]="selectedNurse()?.id === nurse.id"
+                  [attr.data-testid]="'nurse-card-' + nurse.id"
+                  tabindex="0"
+                  role="button"
+                  [attr.aria-pressed]="selectedNurse()?.id === nurse.id"
+                  (click)="selectNurse(nurse)"
+                  (keydown.enter)="selectNurse(nurse)"
+                  (keydown.space)="$event.preventDefault(); selectNurse(nurse)"
+                >
+                  <div class="nurse-card-top">
+                    <div class="nurse-avatar-ring">
+                      <img
+                        class="nurse-card-avatar"
+                        [src]="nurse.profileImageUrl"
+                        [alt]="nurse.name + ' profile image'"
+                        width="52"
+                        height="52"
+                        loading="lazy"
+                        [attr.data-testid]="'nurse-avatar-' + nurse.id"
+                      />
+                    </div>
+                    <div class="card-top-badges">
+                      <span class="card-id-badge">ID #{{ nurse.id }}</span>
+                      @if (selectedNurse()?.id === nurse.id) {
+                        <span class="active-inspect-pill">Inspecting</span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="nurse-card-info">
+                    <h3 class="nurse-card-name">{{ nurse.name }}</h3>
+                    <p class="nurse-card-email">
+                      <img
+                        src="icons/contact-email.svg"
+                        alt=""
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                      />
+                      <span>{{ nurse.email }}</span>
+                    </p>
+                  </div>
+
+                  <div class="nurse-card-footer">
+                    <span class="initials-chip" aria-hidden="true">{{ nurse.initials }}</span>
+                    <span class="nurse-cta">
+                      Inspect Record
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M5 12h14m-6-6 6 6-6 6"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </article>
+              }
+            </div>
+          } @else {
+            <div class="roster-table-wrap ns-card" data-testid="nurse-table">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nurse</th>
+                    <th scope="col">Hospital Email</th>
+                    <th scope="col" class="col-action">Record</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (nurse of paginatedNurses(); track nurse.id) {
+                    <tr
+                      class="roster-row"
+                      [class.roster-row--selected]="selectedNurse()?.id === nurse.id"
+                      [attr.data-testid]="'nurse-row-' + nurse.id"
+                      (click)="selectNurse(nurse)"
+                    >
+                      <td>
+                        <span class="card-id-badge">#{{ nurse.id }}</span>
+                      </td>
+                      <td>
+                        <div class="table-nurse-cell">
+                          <img
+                            class="table-avatar"
+                            [src]="nurse.profileImageUrl"
+                            [alt]="nurse.name + ' profile image'"
+                            width="36"
+                            height="36"
+                            loading="lazy"
+                            [attr.data-testid]="'nurse-avatar-' + nurse.id"
+                          />
+                          <span class="nurse-card-name table-name">{{ nurse.name }}</span>
+                        </div>
+                      </td>
+                      <td class="table-email">{{ nurse.email }}</td>
+                      <td class="col-action">
+                        <button
+                          type="button"
+                          class="table-inspect-btn"
+                          (click)="$event.stopPropagation(); selectNurse(nurse)"
+                        >
+                          {{ selectedNurse()?.id === nurse.id ? 'Selected' : 'Inspect' }}
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+
+          @if (totalPages() > 1) {
+            <nav
+              class="mgmt-pagination"
+              aria-label="Nurse directory pagination"
+              data-testid="pagination-bar"
+            >
+              <button
+                type="button"
+                class="page-btn"
+                [disabled]="safePage() <= 1"
+                data-testid="pagination-prev"
+                (click)="goToPage(safePage() - 1)"
+              >
+                ← Prev
+              </button>
+
+              <div class="page-numbers">
+                @for (item of visiblePages(); track $index) {
+                  @if (item === 'ellipsis') {
+                    <span class="page-ellipsis" aria-hidden="true">…</span>
+                  } @else {
+                    <button
+                      type="button"
+                      class="page-btn page-btn--num"
+                      [class.page-btn--active]="safePage() === item"
+                      [attr.aria-current]="safePage() === item ? 'page' : null"
+                      (click)="goToPage(item)"
+                    >
+                      {{ item }}
+                    </button>
+                  }
+                }
+              </div>
+
+              <button
+                type="button"
+                class="page-btn"
+                [disabled]="safePage() >= totalPages()"
+                data-testid="pagination-next"
+                (click)="goToPage(safePage() + 1)"
+              >
+                Next →
+              </button>
+            </nav>
+          }
+        </section>
+
+        <aside class="mgmt-inspector" aria-label="Selected nurse inspector">
+          @if (selectedNurse(); as nurse) {
+            <section class="inspector-card ns-card" data-testid="nurse-detail-panel">
+              <div class="inspector-banner">
+                <span class="inspector-tag">Active Record · ID #{{ nurse.id }}</span>
+                <button
+                  type="button"
+                  class="close-detail-btn"
+                  aria-label="Close detail panel"
+                  (click)="clearSelection()"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="inspector-profile">
+                <div class="inspector-avatar-wrap">
+                  <img
+                    class="nurse-detail-avatar"
+                    [src]="nurse.profileImageUrl"
+                    [alt]="nurse.name + ' profile image'"
+                    width="76"
+                    height="76"
+                    data-testid="selected-nurse-avatar"
+                  />
+                  <span class="inspector-initials" aria-hidden="true">{{ nurse.initials }}</span>
+                </div>
+                <h2 class="inspection-name" data-testid="selected-nurse-name">{{ nurse.name }}</h2>
+                <span class="status-pill status-pill--onduty">
+                  <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
+                  Registered Nursing Staff
                 </span>
               </div>
 
-              <div class="nurse-card-info">
-                <span class="eyebrow"
-                  >#{{ nurse.id }} · {{ getMetadata(nurse).licenseNumber }}</span
-                >
-                <h3 class="nurse-card-name">{{ nurse.name }}</h3>
-                <p class="nurse-card-dept">{{ getMetadata(nurse).department }}</p>
-                <p class="nurse-card-email">{{ nurse.email }}</p>
-                <p class="nurse-card-ward">
+              <dl class="inspector-meta-list">
+                <div class="inspector-meta-row">
                   <img
-                    src="icons/ward-location.svg"
+                    src="icons/inspect-detail.svg"
                     alt=""
                     width="30"
                     height="30"
                     aria-hidden="true"
                   />
-                  <span>{{ getMetadata(nurse).roomOrWard }}</span>
-                </p>
-              </div>
+                  <div>
+                    <dt class="eyebrow">Staff ID</dt>
+                    <dd class="item-value" data-testid="selected-nurse-id">#{{ nurse.id }}</dd>
+                  </div>
+                </div>
 
-              <div class="nurse-card-footer">
-                @switch (getMetadata(nurse).status) {
-                  @case ('On Duty') {
-                    <span class="status-pill status-pill--onduty">
-                      <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
-                      Active Duty
-                    </span>
-                  }
-                  @case ('On Call') {
-                    <span class="status-pill status-pill--oncall">
-                      <span class="status-dot status-dot--oncall" aria-hidden="true"></span>
-                      On Call
-                    </span>
-                  }
-                  @case ('Off Duty') {
-                    <span class="status-pill status-pill--offduty">
-                      <span class="status-dot status-dot--offduty" aria-hidden="true"></span>
-                      Off Duty
-                    </span>
-                  }
-                }
-
-                <span class="nurse-cta">
-                  View Profile
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
+                <div class="inspector-meta-row">
+                  <img
+                    src="icons/nurse-profile.svg"
+                    alt=""
+                    width="30"
+                    height="30"
                     aria-hidden="true"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M5 12h14m-6-6 6 6-6 6"
-                    />
-                  </svg>
-                </span>
+                  />
+                  <div>
+                    <dt class="eyebrow">Full Name</dt>
+                    <dd class="item-value">{{ nurse.name }}</dd>
+                  </div>
+                </div>
+
+                <div class="inspector-meta-row">
+                  <img
+                    src="icons/contact-email.svg"
+                    alt=""
+                    width="30"
+                    height="30"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <dt class="eyebrow">Hospital Email</dt>
+                    <dd class="item-value" data-testid="selected-nurse-email">{{ nurse.email }}</dd>
+                  </div>
+                </div>
+              </dl>
+
+              <div class="inspector-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary inspector-action-btn"
+                  data-testid="copy-email-btn"
+                  (click)="copyEmail(nurse.email)"
+                >
+                  {{ copiedEmail() ? 'Email Copied ✓' : 'Copy Email' }}
+                </button>
+                <a routerLink="/nurse-search" class="btn btn-ghost inspector-action-btn">
+                  Open in Search
+                </a>
               </div>
-            </article>
+            </section>
+          } @else {
+            <div class="inspection-placeholder" data-testid="nurse-placeholder">
+              <img src="icons/help-empty.svg" alt="" width="48" height="48" aria-hidden="true" />
+              <h3>Record Inspector</h3>
+              <p>
+                Select any nurse card or row from the roster to inspect their full hospital profile.
+              </p>
+            </div>
           }
-        </div>
-      } @else {
-        <div class="empty-state">
-          <img
-            class="empty-illustration"
-            src="illustrations/empty-state.svg"
-            alt=""
-            width="240"
-            height="138"
-          />
-          <p>No registered nurses found for the current shift filter.</p>
-          <button type="button" class="cycle-btn" (click)="selectFilter('All')">
-            Reset Filter
-          </button>
-        </div>
-      }
-    </section>
+        </aside>
+      </div>
+    }
 
     <div class="navigation-footer">
       <a routerLink="/home" class="nav-back-btn">
