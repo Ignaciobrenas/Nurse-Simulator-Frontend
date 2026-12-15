@@ -112,23 +112,23 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 ---
 
-### 4.2. Login (`/login`) — Autenticación por Rol y Validación
+### 4.2. Login (`/login`) — Autenticación contra la API
 
 - **Componente:** `Login` ([`login.component.html`](src/app/components/login/login.component.html) | [`login.component.ts`](src/app/components/login/login.component.ts))
-- **Funcionalidad:** diseño en dos columnas con un panel informativo con degradado verde y la tarjeta de acceso. Permite alternar entre 3 roles (`Nurse`, `Head Nurse`, `Supervisor`), rellenar cuentas demo (`DEMO_ACCOUNTS`), mostrar/ocultar contraseña (`Show` / `Hide`), validar formato de credenciales, bloquear el formulario tras 3 intentos fallidos y mostrar el panel de bienvenida al iniciar sesión.
-- **Directivas:** `@if` / `@else` (errores de campo, bloqueo, bienvenida), `@switch (selectedRole())` y `@for` (roles y lista de funcionalidades).
+- **Funcionalidad:** diseño en dos columnas con un panel informativo con degradado verde y la tarjeta de acceso. Envía nombre o email y contraseña a `POST /nurse/login` mediante `NurseService`, guarda el enfermero en `AuthService` y redirige a `/nurse-list`. Permite mostrar/ocultar la contraseña, bloquea el formulario tras 3 credenciales rechazadas (`400` / `401`) y distingue los fallos del servidor, que no consumen intentos. Enlaza a `/register` (#25).
+- **Directivas:** `[(ngModel)]` (campos), `@if` (errores de campo), `@switch (status())` (credenciales, servidor, bloqueo) y `@for` (lista de funcionalidades).
 
 **Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
 
-|                                Ordenador (`1440x900`)                                |                               Tablet (`768x1024`)                                |                                Móvil (`390x844`)                                |
-| :----------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------: |
-| <img src="docs/screens/login/login-desktop.png" alt="Login Ordenador" width="310" /> | <img src="docs/screens/login/login-tablet.png" alt="Login Tablet" width="210" /> | <img src="docs/screens/login/login-mobile.png" alt="Login Móvil" width="125" /> |
+|                                  Ordenador (`1440x900`)                                  |                                 Tablet (`768x1024`)                                  |                                  Móvil (`390x844`)                                  |
+| :--------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
+| <img src="docs/screens/login/login-api-desktop.png" alt="Login Ordenador" width="310" /> | <img src="docs/screens/login/login-api-tablet.png" alt="Login Tablet" width="210" /> | <img src="docs/screens/login/login-api-mobile.png" alt="Login Móvil" width="125" /> |
 
 **Estados Interactivos:**
 
-|                              Vista Inicial (`Nurse`)                               |                          Bloqueo (3 intentos fallidos)                           |                          Acceso Concedido (`Supervisor`)                           |
-| :--------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |
-| <img src="docs/screens/login/login-default.png" alt="Login Default" width="240" /> | <img src="docs/screens/login/login-locked.png" alt="Login Locked" width="240" /> | <img src="docs/screens/login/login-success.png" alt="Login Success" width="240" /> |
+|                                              Credenciales incorrectas                                               |                              Bloqueo (3 intentos fallidos)                              |                                          Servidor no disponible                                           |                                    Acceso concedido                                     |
+| :-----------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: |
+| <img src="docs/screens/login/login-api-invalid-credentials.png" alt="Login credenciales incorrectas" width="200" /> | <img src="docs/screens/login/login-api-locked.png" alt="Login bloqueado" width="200" /> | <img src="docs/screens/login/login-api-unavailable.png" alt="Login servidor no disponible" width="200" /> | <img src="docs/screens/login/login-api-success.png" alt="Login correcto" width="200" /> |
 
 ---
 
@@ -179,7 +179,7 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 ```mermaid
 flowchart LR
     Root["/ (root) & ** (fallback)"] -->|redirectTo| Home["/home - Home: Portal y Selector de Turno"]
-    Home <-->|RouterLink| Login["/login - Login: Acceso por Rol y Validación"]
+    Home <-->|RouterLink| Login["/login - Login: Acceso con la API"]
     Home <-->|RouterLink| List["/nurse-list - NurseList: Directorio de Enfermeros"]
     Home <-->|RouterLink| Search["/nurse-search - NurseSearch: Búsqueda por Nombre"]
 ```
@@ -189,7 +189,7 @@ flowchart LR
 ```mermaid
 graph TD
     App["App (app.component.html) - router-outlet"] --> Home["Home - WardShift signals"]
-    App --> Login["Login - DEMO_ACCOUNTS (POST /nurse/login mirror)"]
+    App --> Login["Login - NurseService.login() + AuthService"]
     App --> List["NurseList - FilterShift + selectedNurse signals"]
     App --> Search["NurseSearch - DEFAULT_QUERY ('An') + results computed"]
 
@@ -203,24 +203,21 @@ graph TD
 
 ```mermaid
 flowchart TD
-    Start(["Inicio: Usuario accede a /login"]) --> SelectRole["Seleccionar Rol: Nurse | Head Nurse | Supervisor"]
-    SelectRole --> FillCreds["Introducir credenciales o pulsar 'Fill demo account'"]
-    FillCreds --> CheckToggle["(Opcional) Pulsar Show/Hide password"]
-    CheckToggle --> Submit["Pulsar 'Sign in' (submit)"]
-    Submit --> ValidateFormat{"¿Campos vacíos o formato inválido?"}
-    ValidateFormat -- "Sí" --> ShowErrors["Mostrar errores de validación (@if)"]
+    Start(["Inicio: Usuario accede a /login"]) --> FillCreds["Introducir nombre o email y contraseña"]
+    FillCreds --> Submit["Pulsar 'Sign in' (ngSubmit)"]
+    Submit --> Validate{"¿Campos vacíos?"}
+    Validate -- "Sí" --> ShowErrors["Mostrar errores de validación (@if)"]
     ShowErrors --> FillCreds
-    ValidateFormat -- "No" --> CheckLocked{"¿Formulario bloqueado? (attempts >= 3)"}
-    CheckLocked -- "Sí" --> LockoutBanner["Mostrar banner 'Account Locked' y deshabilitar controles"]
-    CheckLocked -- "No" --> MatchDemo{"¿Credenciales coinciden con DEMO_ACCOUNTS?"}
-    MatchDemo -- "No" --> IncAttempts["Incrementar contador de intentos fallidos (+1)"]
-    IncAttempts --> CheckNewLock{"¿Intentos fallidos >= 3?"}
-    CheckNewLock -- "Sí" --> LockoutBanner
-    CheckNewLock -- "No" --> ShowInvalidAlert["Mostrar alerta de credenciales incorrectas e intentos restantes"]
-    ShowInvalidAlert --> FillCreds
-    MatchDemo -- "Sí" --> ResetAttempts["Reiniciar contador de fallos a 0"]
-    ResetAttempts --> SuccessState["Estado 'success': Renderizar panel de bienvenida (@if)"]
-    SuccessState --> LogoutAction["Opciones: 'Sign out' (resetForm) o 'Go to Home' (RouterLink)"]
+    Validate -- "No" --> Api["NurseService.login() - POST /nurse/login"]
+    Api -- "200" --> Session["AuthService.setSession()"]
+    Session --> List(["Redirigir a /nurse-list"])
+    Api -- "400 / 401" --> IncAttempts["Incrementar intentos fallidos (+1)"]
+    IncAttempts --> CheckLock{"¿Intentos fallidos >= 3?"}
+    CheckLock -- "Sí" --> Locked["Bloquear formulario hasta 'Reset form'"]
+    CheckLock -- "No" --> Invalid["Mostrar credenciales incorrectas e intentos restantes"]
+    Invalid --> FillCreds
+    Api -- "Otro error" --> Unavailable["Mostrar servidor no disponible (sin consumir intento)"]
+    Unavailable --> FillCreds
 ```
 
 ### 5.4. Diagrama de Flujo: Directorio y Filtrado por Turno (`Nurse List`)
@@ -388,7 +385,7 @@ Nurse-Simulator-Frontend/
 │   ├── screens/                        # Evidencias gráficas unificadas por pantalla
 │   │   ├── api-proxy/                  # Evidencias del proxy /api y HttpClient (#20)
 │   │   ├── home/                       # Capturas de Home (3 PNGs)
-│   │   ├── login/                      # Capturas de Login (8 PNGs)
+│   │   ├── login/                      # Capturas de Login (PR06 y login-api-* de #32)
 │   │   ├── nurse-list/                 # Capturas de Nurse List (13 PNGs)
 │   │   └── nurse-search/               # Capturas de Nurse Search (6 PNGs)
 │   └── tutorials/                      # Evidencias de ejercicios angular.dev
