@@ -44,11 +44,13 @@ describe('authGuard', () => {
     expect(router.serializeUrl(result as UrlTree)).toBe('/login');
   });
 
-  it('should protect nurse-list and nurse-search routes in app.routes', () => {
+  it('should protect nurse-list, nurse-search, and profile routes in app.routes', () => {
     const nurseListRoute = routes.find((route) => route.path === 'nurse-list');
     const nurseSearchRoute = routes.find((route) => route.path === 'nurse-search');
+    const profileRoute = routes.find((route) => route.path === 'profile');
 
     expect(nurseListRoute?.canActivate).toContain(authGuard);
     expect(nurseSearchRoute?.canActivate).toContain(authGuard);
+    expect(profileRoute?.canActivate).toContain(authGuard);
   });
 });

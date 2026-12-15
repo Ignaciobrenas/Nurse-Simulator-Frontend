@@ -1,0 +1,453 @@
+<div class="workspace mgmt-workspace profile-workspace">
+  <section class="mgmt-hero" aria-labelledby="profile-heading">
+    <div class="mgmt-hero-top">
+      <div class="mgmt-hero-brand">
+        <div class="mgmt-hero-avatar">
+          <img src="icons/nurse-profile.svg" alt="" width="64" height="64" aria-hidden="true" />
+        </div>
+        <div>
+          <span class="mgmt-eyebrow">
+            <span
+              class="mgmt-live-dot"
+              [class.mgmt-live-dot--error]="loadError() !== null"
+              aria-hidden="true"
+            ></span>
+            Authenticated Staff Account · Personal Console
+          </span>
+          <div class="overview-title-row">
+            <h1 id="profile-heading" class="mgmt-title" data-testid="profile-heading">
+              My Nurse Profile
+            </h1>
+            <span class="mgmt-count-badge">
+              @if (isLoading()) {
+                Syncing…
+              } @else if (profileNurse(); as nurse) {
+                ID #{{ nurse.id }}
+              } @else {
+                Offline
+              }
+            </span>
+          </div>
+          <p class="mgmt-subtitle">
+            Inspect your staff record, keep your personal details or password up to date, or
+            permanently close your hospital account.
+          </p>
+        </div>
+      </div>
+
+      <div class="mgmt-hero-actions">
+        <a class="mgmt-btn-mint" routerLink="/nurse-list" data-testid="profile-back-directory">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1m7-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm13 9v-1a4 4 0 0 0-3-3.85M16.5 3.2a3.5 3.5 0 0 1 0 6.6"
+            />
+          </svg>
+          Nurse Directory
+        </a>
+        <button
+          type="button"
+          class="mgmt-btn-glass"
+          data-testid="profile-refresh"
+          [disabled]="isLoading() || isSaving() || isDeleting()"
+          (click)="loadProfile()"
+        >
+          <svg
+            class="refresh-icon"
+            [class.refresh-icon--spin]="isLoading()"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5"
+            />
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="mgmt-kpi-grid" aria-label="Account summary metrics">
+      <div class="mgmt-kpi-tile">
+        <img src="icons/inspect-detail.svg" alt="" width="36" height="36" aria-hidden="true" />
+        <div class="mgmt-kpi-meta">
+          <span class="mgmt-kpi-label">Staff ID</span>
+          <strong class="mgmt-kpi-value">
+            @if (isLoading()) {
+              —
+            } @else if (profileNurse(); as nurse) {
+              #{{ nurse.id }}
+            } @else {
+              Unavailable
+            }
+          </strong>
+        </div>
+      </div>
+
+      <div class="mgmt-kpi-tile">
+        <img src="icons/contact-email.svg" alt="" width="36" height="36" aria-hidden="true" />
+        <div class="mgmt-kpi-meta">
+          <span class="mgmt-kpi-label">Hospital Email</span>
+          <strong class="mgmt-kpi-value">
+            @if (isLoading()) {
+              Syncing…
+            } @else if (profileNurse(); as nurse) {
+              {{ nurse.email }}
+            } @else {
+              —
+            }
+          </strong>
+        </div>
+      </div>
+
+      <div class="mgmt-kpi-tile">
+        <img src="icons/alert-success.svg" alt="" width="36" height="36" aria-hidden="true" />
+        <div class="mgmt-kpi-meta">
+          <span class="mgmt-kpi-label">Profile Status</span>
+          <strong class="mgmt-kpi-value">
+            @if (isLoading()) {
+              Connecting…
+            } @else if (loadError() !== null) {
+              Offline
+            } @else if (lastSyncedAt(); as synced) {
+              Live · {{ synced }}
+            } @else {
+              Connected
+            }
+          </strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if (isLoading()) {
+    <section
+      class="ns-card profile-state-card"
+      role="status"
+      aria-live="polite"
+      data-testid="profile-loading"
+    >
+      <img src="icons/nurse-profile.svg" alt="" width="56" height="56" aria-hidden="true" />
+      <h2>Loading your profile…</h2>
+      <p class="muted">Retrieving your nurse details from the hospital server.</p>
+    </section>
+  } @else if (loadError(); as error) {
+    <section
+      class="ns-card profile-state-card profile-state-card--error"
+      role="alert"
+      data-testid="profile-load-error"
+    >
+      <img
+        class="state-illustration"
+        src="illustrations/error-offline.svg"
+        alt=""
+        width="240"
+        height="138"
+        aria-hidden="true"
+      />
+      <h2>Unable to Load Nurse Profile</h2>
+      <p class="muted">{{ error }}</p>
+      <div class="profile-state-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-testid="profile-retry"
+          (click)="loadProfile()"
+        >
+          Retry Connection
+        </button>
+        <a class="btn btn-ghost" routerLink="/home">Back to Home</a>
+      </div>
+    </section>
+  } @else if (profileNurse(); as nurse) {
+    <div class="profile-grid">
+      <aside class="ns-card inspector-card profile-summary-card" aria-label="Account summary">
+        <div class="inspector-banner">
+          <span class="inspector-tag">Active Record · ID #{{ nurse.id }}</span>
+          <span class="card-id-badge" data-testid="profile-id">#{{ nurse.id }}</span>
+        </div>
+
+        <div class="inspector-profile">
+          <div class="inspector-avatar-wrap">
+            <img
+              class="profile-avatar-img"
+              [src]="nurse.profileImageUrl"
+              [alt]="nurse.name + ' profile image'"
+              width="76"
+              height="76"
+              data-testid="profile-image"
+            />
+            <span class="inspector-initials" data-testid="profile-initials">
+              {{ nurse.initials }}
+            </span>
+          </div>
+          <h2 class="inspection-name" data-testid="profile-name">{{ nurse.name }}</h2>
+          <span class="status-pill status-pill--onduty">
+            <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
+            Authenticated Nursing Staff
+          </span>
+        </div>
+
+        <dl class="inspector-meta-list">
+          <div class="inspector-meta-row">
+            <img src="icons/inspect-detail.svg" alt="" width="30" height="30" aria-hidden="true" />
+            <div>
+              <dt class="eyebrow">Staff ID</dt>
+              <dd class="item-value" data-testid="profile-id-value">{{ nurse.id }}</dd>
+            </div>
+          </div>
+
+          <div class="inspector-meta-row">
+            <img src="icons/nurse-profile.svg" alt="" width="30" height="30" aria-hidden="true" />
+            <div>
+              <dt class="eyebrow">Full Name</dt>
+              <dd class="item-value">{{ nurse.name }}</dd>
+            </div>
+          </div>
+
+          <div class="inspector-meta-row">
+            <img src="icons/contact-email.svg" alt="" width="30" height="30" aria-hidden="true" />
+            <div>
+              <dt class="eyebrow">Hospital Email</dt>
+              <dd class="item-value" data-testid="profile-email">{{ nurse.email }}</dd>
+            </div>
+          </div>
+        </dl>
+
+        <div class="inspector-actions">
+          <a routerLink="/nurse-search" class="btn btn-ghost inspector-action-btn">
+            Open Staff Search
+          </a>
+        </div>
+      </aside>
+
+      <div class="profile-main-col">
+        <section class="ns-card profile-panel" aria-labelledby="profile-edit-title">
+          <div class="section-head">
+            <h2 id="profile-edit-title">Update Personal Details</h2>
+            <p>
+              Edit your name, email address, or set a new password. Leave the password field blank
+              to keep your current password.
+            </p>
+          </div>
+
+          @if (updateFeedback(); as feedback) {
+            <div
+              class="ns-alert profile-alert"
+              [class.ns-alert--success]="feedback.type === 'success'"
+              [class.ns-alert--info]="feedback.type === 'info'"
+              [class.ns-alert--danger]="feedback.type === 'danger'"
+              role="alert"
+              data-testid="profile-update-feedback"
+            >
+              <img
+                [src]="
+                  feedback.type === 'success'
+                    ? 'icons/alert-success.svg'
+                    : feedback.type === 'info'
+                      ? 'icons/alert-warning.svg'
+                      : 'icons/alert-urgent.svg'
+                "
+                alt=""
+                width="36"
+                height="36"
+                aria-hidden="true"
+              />
+              <span>{{ feedback.message }}</span>
+            </div>
+          }
+
+          <form class="ns-form" novalidate (ngSubmit)="saveProfile()" data-testid="profile-form">
+            <label class="field">
+              <span class="field-label">Full name</span>
+              <input
+                type="text"
+                name="name"
+                class="field-input"
+                autocomplete="name"
+                placeholder="e.g. Clara Nightingale"
+                required
+                [(ngModel)]="name"
+                [class.invalid]="submitted() && nameError()"
+              />
+              @if (submitted() && nameError(); as error) {
+                <span class="field-error" data-testid="name-error">{{ error }}</span>
+              }
+            </label>
+
+            <label class="field">
+              <span class="field-label">Email address</span>
+              <input
+                type="email"
+                name="email"
+                class="field-input"
+                autocomplete="email"
+                placeholder="e.g. clara@hospital.com"
+                required
+                [(ngModel)]="email"
+                [class.invalid]="submitted() && emailError()"
+              />
+              @if (submitted() && emailError(); as error) {
+                <span class="field-error" data-testid="email-error">{{ error }}</span>
+              }
+            </label>
+
+            <label class="field">
+              <span class="field-label">New password (optional)</span>
+              <span class="password-wrap">
+                <input
+                  name="password"
+                  class="field-input"
+                  autocomplete="new-password"
+                  placeholder="Leave blank to keep current password"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  [(ngModel)]="password"
+                  [class.invalid]="submitted() && passwordError()"
+                />
+                <button
+                  type="button"
+                  class="toggle-btn link-btn"
+                  data-testid="toggle-password"
+                  (click)="togglePassword()"
+                >
+                  {{ showPassword() ? 'Hide' : 'Show' }}
+                </button>
+              </span>
+              <span class="field-hint">
+                If provided, must be at least 8 characters and contain both letters and numbers.
+              </span>
+              @if (submitted() && passwordError(); as error) {
+                <span class="field-error" data-testid="password-error">{{ error }}</span>
+              }
+            </label>
+
+            <div class="profile-form-actions">
+              <button
+                type="submit"
+                class="ns-crud-btn ns-crud-btn--create"
+                data-testid="save-profile-btn"
+                [disabled]="isSaving() || isDeleting()"
+              >
+                {{ isSaving() ? 'Saving...' : 'Save Changes' }}
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-ghost"
+                data-testid="reset-profile-btn"
+                [disabled]="isSaving() || isDeleting() || !hasUnsavedChanges()"
+                (click)="resetForm()"
+              >
+                Reset
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section
+          class="ns-card profile-panel profile-danger-panel"
+          aria-labelledby="danger-zone-title"
+        >
+          <div class="section-head">
+            <h2 id="danger-zone-title">Delete Account</h2>
+            <p>
+              Permanently remove your nurse account from the hospital system. This action cannot be
+              undone.
+            </p>
+          </div>
+
+          @if (deleteError(); as error) {
+            <div
+              class="ns-alert ns-alert--danger profile-alert"
+              role="alert"
+              data-testid="delete-error"
+            >
+              <img src="icons/alert-urgent.svg" alt="" width="36" height="36" aria-hidden="true" />
+              <span>{{ error }}</span>
+            </div>
+          }
+
+          @if (confirmingDelete()) {
+            <div
+              class="delete-confirm-box"
+              role="alertdialog"
+              aria-labelledby="delete-confirm-heading"
+              data-testid="delete-confirmation"
+            >
+              <img src="icons/crud-delete.svg" alt="" width="40" height="40" aria-hidden="true" />
+              <div class="delete-confirm-body">
+                <h3 id="delete-confirm-heading">Confirm account deletion</h3>
+                <p class="muted">
+                  Are you sure you want to delete <strong>{{ nurse.name }}</strong> ({{
+                    nurse.email
+                  }})? Your active session will end immediately.
+                </p>
+                <div class="delete-confirm-actions">
+                  <button
+                    type="button"
+                    class="ns-crud-btn ns-crud-btn--delete"
+                    data-testid="confirm-delete-btn"
+                    [disabled]="isDeleting()"
+                    (click)="confirmDelete()"
+                  >
+                    {{ isDeleting() ? 'Deleting...' : 'Confirm Delete' }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    data-testid="cancel-delete-btn"
+                    [disabled]="isDeleting()"
+                    (click)="cancelDelete()"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          } @else {
+            <button
+              type="button"
+              class="ns-crud-btn ns-crud-btn--delete"
+              data-testid="delete-account-btn"
+              [disabled]="isSaving() || isDeleting()"
+              (click)="requestDelete()"
+            >
+              Delete Account
+            </button>
+          }
+        </section>
+      </div>
+    </div>
+  }
+
+  <div class="navigation-footer">
+    <a routerLink="/home" class="nav-back-btn">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+      </svg>
+      Back to Home
+    </a>
+  </div>
+</div>
