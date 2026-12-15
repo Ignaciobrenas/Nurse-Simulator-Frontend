@@ -315,7 +315,7 @@
                   name="password"
                   class="field-input"
                   autocomplete="new-password"
-                  placeholder="Leave blank to keep current password"
+                  placeholder="Optional (min 8 chars, letters & numbers)"
                   [type]="showPassword() ? 'text' : 'password'"
                   [(ngModel)]="password"
                   [class.invalid]="submitted() && passwordError()"
