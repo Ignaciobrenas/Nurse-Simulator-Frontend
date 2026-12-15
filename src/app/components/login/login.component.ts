@@ -1,22 +1,11 @@
-import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { NurseApiError, NurseService } from '../../services/nurse.service';
 
-type StaffRole = 'nurse' | 'head-nurse' | 'supervisor';
-type LoginStatus = 'idle' | 'error' | 'locked' | 'success';
-
-interface RoleOption {
-  id: StaffRole;
-  label: string;
-  area: string;
-}
-
-interface DemoAccount {
-  role: StaffRole;
-  username: string;
-  password: string;
-  fullName: string;
-  ward: string;
-}
+type LoginStatus = 'idle' | 'pending' | 'error' | 'unavailable' | 'locked';
 
 interface AccessFeature {
   title: string;
@@ -26,45 +15,22 @@ interface AccessFeature {
 
 export const MAX_LOGIN_ATTEMPTS = 3;
 
-/** Simulated credentials (no backend call). Field names mirror POST /nurse/login (username, password). */
-export const DEMO_ACCOUNTS: DemoAccount[] = [
-  {
-    role: 'nurse',
-    username: 'lmartinez',
-    password: 'nurse123',
-    fullName: 'Laura Martínez',
-    ward: 'Internal Medicine · Ward 3B',
-  },
-  {
-    role: 'head-nurse',
-    username: 'jgarcia',
-    password: 'head123',
-    fullName: 'Javier García',
-    ward: 'Emergency Department',
-  },
-  {
-    role: 'supervisor',
-    username: 'mlopez',
-    password: 'super123',
-    fullName: 'Marta López',
-    ward: 'Hospital Nursing Supervision',
-  },
-];
+/** Statuses POST /nurse/login uses to reject credentials; any other failure is a service problem. */
+const REJECTED_LOGIN_STATUSES = [400, 401];
 
 @Component({
-  imports: [RouterLink],
+  imports: [FormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.component.css',
   templateUrl: './login.component.html',
 })
 export class Login {
-  protected readonly maxAttempts = MAX_LOGIN_ATTEMPTS;
+  private readonly nurseService = inject(NurseService);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly roles: RoleOption[] = [
-    { id: 'nurse', label: 'Nurse', area: 'Ward care' },
-    { id: 'head-nurse', label: 'Head Nurse', area: 'Unit lead' },
-    { id: 'supervisor', label: 'Supervisor', area: 'Hospital-wide' },
-  ];
+  protected readonly maxAttempts = MAX_LOGIN_ATTEMPTS;
 
   protected readonly features: AccessFeature[] = [
     {
@@ -78,83 +44,39 @@ export class Login {
       iconSrc: 'icons/nurse-profile.svg',
     },
     {
-      title: 'Role-based access',
-      detail: 'Each role unlocks its own clinical tools.',
+      title: 'Staff-only access',
+      detail: 'Sign in to open the directory and search tools.',
       iconSrc: 'icons/auth-security.svg',
     },
   ];
 
-  protected readonly selectedRole = signal<StaffRole>('nurse');
   protected readonly username = signal('');
   protected readonly password = signal('');
   protected readonly showPassword = signal(false);
   protected readonly submitted = signal(false);
   protected readonly failedAttempts = signal(0);
   protected readonly status = signal<LoginStatus>('idle');
-  protected readonly loggedUser = signal<DemoAccount | null>(null);
 
-  protected readonly selectedRoleLabel = computed(
-    () => this.roles.find((role) => role.id === this.selectedRole())?.label ?? '',
+  protected readonly usernameError = computed(() =>
+    this.username().trim() ? null : 'Name or email is required.',
   );
 
-  protected readonly demoAccount = computed(() =>
-    DEMO_ACCOUNTS.find((account) => account.role === this.selectedRole())!,
+  protected readonly passwordError = computed(() =>
+    this.password() ? null : 'Password is required.',
   );
-
-  protected readonly usernameError = computed(() => {
-    const value = this.username().trim();
-    if (!value) {
-      return 'Username is required.';
-    }
-    if (value.length < 3) {
-      return 'Username must have at least 3 characters.';
-    }
-    if (!/^[a-z0-9._]+$/i.test(value)) {
-      return 'Only letters, numbers, dots and underscores are allowed.';
-    }
-    return null;
-  });
-
-  protected readonly passwordError = computed(() => {
-    const value = this.password();
-    if (!value) {
-      return 'Password is required.';
-    }
-    if (value.length < 6) {
-      return 'Password must have at least 6 characters.';
-    }
-    return null;
-  });
 
   protected readonly remainingAttempts = computed(() => this.maxAttempts - this.failedAttempts());
 
-  protected selectRole(role: StaffRole): void {
-    this.selectedRole.set(role);
-    if (this.status() === 'error') {
-      this.status.set('idle');
-    }
-  }
-
-  protected updateUsername(event: Event): void {
-    this.username.set((event.target as HTMLInputElement).value);
-  }
-
-  protected updatePassword(event: Event): void {
-    this.password.set((event.target as HTMLInputElement).value);
-  }
+  protected readonly submitDisabled = computed(
+    () => this.status() === 'pending' || this.status() === 'locked',
+  );
 
   protected togglePassword(): void {
     this.showPassword.update((visible) => !visible);
   }
 
-  protected fillDemoAccount(): void {
-    this.username.set(this.demoAccount().username);
-    this.password.set(this.demoAccount().password);
-  }
-
-  protected submit(event: Event): void {
-    event.preventDefault();
-    if (this.status() === 'locked') {
+  protected submit(): void {
+    if (this.submitDisabled()) {
       return;
     }
 
@@ -163,21 +85,17 @@ export class Login {
       return;
     }
 
-    const account = DEMO_ACCOUNTS.find(
-      (candidate) =>
-        candidate.role === this.selectedRole() &&
-        candidate.username === this.username().trim().toLowerCase() &&
-        candidate.password === this.password(),
-    );
-
-    if (account) {
-      this.loggedUser.set(account);
-      this.status.set('success');
-      return;
-    }
-
-    this.failedAttempts.update((attempts) => attempts + 1);
-    this.status.set(this.remainingAttempts() <= 0 ? 'locked' : 'error');
+    this.status.set('pending');
+    this.nurseService
+      .login(this.username(), this.password())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (nurse) => {
+          this.authService.setSession(nurse);
+          void this.router.navigate(['/nurse-list']);
+        },
+        error: (error: NurseApiError) => this.handleLoginError(error),
+      });
   }
 
   protected resetForm(): void {
@@ -187,6 +105,15 @@ export class Login {
     this.submitted.set(false);
     this.failedAttempts.set(0);
     this.status.set('idle');
-    this.loggedUser.set(null);
+  }
+
+  private handleLoginError(error: NurseApiError): void {
+    if (!REJECTED_LOGIN_STATUSES.includes(error.status)) {
+      this.status.set('unavailable');
+      return;
+    }
+
+    this.failedAttempts.update((attempts) => attempts + 1);
+    this.status.set(this.remainingAttempts() <= 0 ? 'locked' : 'error');
   }
 }
