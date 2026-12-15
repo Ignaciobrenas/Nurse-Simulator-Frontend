@@ -16,10 +16,13 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render router-outlet inside the app shell', async () => {
+  it('should render shared navbar, main router-outlet, and footer inside the app shell', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('main.app-shell router-outlet')).not.toBeNull();
+
+    expect(compiled.querySelector('.app-shell app-navbar')).not.toBeNull();
+    expect(compiled.querySelector('.app-shell main.app-main router-outlet')).not.toBeNull();
+    expect(compiled.querySelector('.app-shell app-footer')).not.toBeNull();
   });
 });

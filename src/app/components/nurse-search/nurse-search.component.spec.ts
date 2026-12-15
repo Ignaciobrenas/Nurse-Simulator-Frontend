@@ -26,9 +26,8 @@ describe('NurseSearch', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the logo, search icon and links back to home', () => {
-    const logo = compiled.querySelector('img.brand-logo');
-    expect(logo?.getAttribute('src')).toBe('nurse-logo.svg');
+  it('should render the search heading, search icon and link back to home', () => {
+    expect(compiled.querySelector('h1')?.textContent).toContain('Find a Registered Nurse');
     expect(compiled.querySelector('svg.search-icon')).not.toBeNull();
     expect(compiled.querySelectorAll('a[href="/home"]').length).toBeGreaterThanOrEqual(1);
   });

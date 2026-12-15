@@ -1,0 +1,236 @@
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <a
+      class="brand-group"
+      routerLink="/home"
+      aria-label="Nurse Simulator Home"
+      data-testid="navbar-brand"
+      (click)="closeMenu()"
+    >
+      <picture class="brand-picture">
+        <source media="(max-width: 860px)" srcset="nurse-logo.svg" width="52" height="52" />
+        <img
+          class="brand-logo brand-wordmark"
+          src="nurse-logo-wordmark-dark.svg"
+          alt="NurseSimulator"
+          width="243"
+          height="56"
+        />
+      </picture>
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-controls="primary-nav-menu"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      data-testid="navbar-toggle"
+      (click)="toggleMenu()"
+    >
+      @if (menuOpen()) {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+        <span>Close</span>
+      } @else {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>Menu</span>
+      }
+    </button>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul
+        id="primary-nav-menu"
+        class="nav-list"
+        [class.nav-list--open]="menuOpen()"
+        data-testid="navbar-menu"
+      >
+        <li class="nav-group">
+          <span class="dropdown-section-label" aria-hidden="true">Navigation</span>
+
+          <a
+            class="nav-link"
+            routerLink="/home"
+            routerLinkActive="nav-link--active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+            data-testid="nav-home"
+            (click)="closeMenu()"
+          >
+            <svg
+              class="nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5M9.5 20v-6h5v6"
+              />
+            </svg>
+            <span>Home</span>
+          </a>
+
+          @if (authService.isLoggedIn()) {
+            <a
+              class="nav-link"
+              routerLink="/nurse-list"
+              routerLinkActive="nav-link--active"
+              ariaCurrentWhenActive="page"
+              data-testid="nav-nurse-list"
+              (click)="closeMenu()"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1m7-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm13 9v-1a4 4 0 0 0-3-3.85M16.5 3.2a3.5 3.5 0 0 1 0 6.6"
+                />
+              </svg>
+              <span>Nurse List</span>
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/nurse-search"
+              routerLinkActive="nav-link--active"
+              ariaCurrentWhenActive="page"
+              data-testid="nav-nurse-search"
+              (click)="closeMenu()"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="6.5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5" />
+              </svg>
+              <span>Nurse Search</span>
+            </a>
+          }
+        </li>
+
+        <li class="nav-actions">
+          <span class="dropdown-section-label" aria-hidden="true">
+            {{ authService.isLoggedIn() ? 'Staff Session' : 'Staff Access' }}
+          </span>
+
+          @if (authService.isLoggedIn()) {
+            <a
+              class="nav-link nav-link--profile"
+              routerLink="/profile"
+              routerLinkActive="nav-link--active"
+              ariaCurrentWhenActive="page"
+              data-testid="nav-profile"
+              (click)="closeMenu()"
+            >
+              <span class="profile-avatar-wrap">
+                <img
+                  class="profile-avatar"
+                  src="icons/nurse-profile.svg"
+                  alt=""
+                  width="26"
+                  height="26"
+                  aria-hidden="true"
+                />
+                <span class="profile-online-dot" aria-hidden="true"></span>
+              </span>
+              <span class="profile-meta">
+                <span class="profile-label">Profile</span>
+                <span class="profile-name" data-testid="nav-user-name">
+                  {{ authService.currentUser()?.name }}
+                </span>
+              </span>
+            </a>
+
+            <button
+              type="button"
+              class="nav-logout-btn"
+              data-testid="nav-logout"
+              (click)="logout()"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"
+                />
+              </svg>
+              <span>Logout</span>
+            </button>
+          } @else {
+            <a
+              class="nav-link nav-link--cta"
+              routerLink="/login"
+              routerLinkActive="nav-link--active"
+              ariaCurrentWhenActive="page"
+              data-testid="nav-login"
+              (click)="closeMenu()"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.1"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5m5 5H3"
+                />
+              </svg>
+              <span>Staff Login</span>
+            </a>
+          }
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  @if (menuOpen()) {
+    <div
+      class="nav-backdrop"
+      aria-hidden="true"
+      data-testid="navbar-backdrop"
+      (click)="closeMenu()"
+    ></div>
+  }
+</header>
