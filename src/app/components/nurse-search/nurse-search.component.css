@@ -2,35 +2,13 @@
   display: block;
 }
 
-h1,
-h2,
-h3 {
-  margin: 0;
-  color: var(--ns-text);
-}
-
-h1 {
-  font-size: 1.35rem;
-  letter-spacing: -0.015em;
-}
-
-.section-head p,
 .result-info p {
   margin: 0.2rem 0 0;
   font-size: 0.88rem;
   color: var(--ns-text-muted);
 }
 
-.search-card,
-.result-card {
-  background: var(--ns-surface);
-  border: 1.5px solid var(--ns-border);
-  box-shadow: var(--ns-shadow-sm);
-}
-
 .search-card {
-  border-radius: var(--ns-radius-lg);
-  border-inline-start: 5px solid var(--ns-mint);
   padding: 1.5rem 1.75rem;
 }
 
@@ -40,26 +18,16 @@ h1 {
   gap: 1rem;
 }
 
-.search-eyebrow,
-.result-details dt {
-  display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ns-green);
-}
-
 .search-title {
   font-size: 1.4rem;
-  margin-top: 0.15rem;
+  margin-block-start: 0.15rem;
 }
 
 .search-form {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1.15rem;
+  margin-block-start: 1.15rem;
 }
 
 .search-field {
@@ -67,7 +35,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0 0.9rem;
+  padding-inline: 0.9rem;
   border: 1.5px solid var(--ns-border);
   border-radius: var(--ns-radius-md);
   background: var(--ns-surface-muted);
@@ -79,15 +47,15 @@ h1 {
 }
 
 .search-icon {
-  width: 18px;
-  height: 18px;
+  inline-size: 18px;
+  block-size: 18px;
   color: var(--ns-green-strong);
   flex-shrink: 0;
 }
 
 .search-field input {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
   border: 0;
   outline: 0;
   background: transparent;
@@ -97,47 +65,12 @@ h1 {
   padding-block: 0.68rem;
 }
 
-.primary-btn,
-.ghost-btn,
-.suggestion-chip {
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.primary-btn {
-  border: 0;
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-green-strong);
-  color: #fff;
-  font-size: 0.88rem;
-  padding: 0.62rem 1.15rem;
-}
-
-.primary-btn:hover {
-  background: var(--ns-green-hover);
-}
-
-.ghost-btn {
-  border: 1.5px solid var(--ns-border);
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-surface);
-  color: var(--ns-text-muted);
-  font-size: 0.88rem;
-  padding: 0.62rem 1rem;
-}
-
-.ghost-btn:hover {
-  border-color: var(--ns-border-hover);
-  color: var(--ns-text);
-}
-
 .suggestions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  margin-top: 0.95rem;
+  margin-block-start: 0.95rem;
 }
 
 .suggestions-label {
@@ -146,6 +79,9 @@ h1 {
 }
 
 .suggestion-chip {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
   border: 1px solid var(--ns-border);
   border-radius: var(--ns-radius-pill);
   background: var(--ns-surface);
@@ -165,15 +101,7 @@ h1 {
 }
 
 .results-section {
-  margin-top: 2rem;
-}
-
-.section-head h2 {
-  font-size: 1.18rem;
-}
-
-.section-head p {
-  margin-bottom: 1.25rem;
+  margin-block-start: 2rem;
 }
 
 .results-list {
@@ -183,7 +111,6 @@ h1 {
 }
 
 .result-card {
-  border-radius: var(--ns-radius-lg);
   padding: 1rem 1.25rem;
   cursor: pointer;
   transition:
@@ -211,7 +138,7 @@ h1 {
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--ns-text-muted);
-  width: 1.2rem;
+  inline-size: 1.2rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -222,7 +149,7 @@ h1 {
 
 .result-info {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .result-info h3 {
@@ -234,8 +161,8 @@ h1 {
   grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 0.9rem;
   margin: 1rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--ns-border);
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--ns-border);
 }
 
 .detail-cell {
@@ -251,26 +178,14 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.empty-state {
-  padding: 2.5rem 2rem;
-  text-align: center;
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-surface);
-  border: 1.5px dashed var(--ns-border-strong);
-  color: var(--ns-text-muted);
-}
-
 .empty-mascot,
 .empty-scene {
   display: block;
   margin: 0 auto 0.75rem;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+@media (prefers-reduced-motion: reduce) {
+  .result-card {
+    transition: none;
+  }
 }

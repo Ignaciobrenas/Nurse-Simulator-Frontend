@@ -21,12 +21,8 @@ describe('Home', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the hospital logo image and all 3 module links', () => {
+  it('should render the brand wordmark and all 3 module links', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    const logo = compiled.querySelector('img.brand-logo') as HTMLImageElement | null;
-    expect(logo).not.toBeNull();
-    expect(logo?.getAttribute('src')).toBe('nurse-logo.svg');
-
     const wordmark = compiled.querySelector('img.ns-wordmark') as HTMLImageElement | null;
     expect(wordmark?.getAttribute('src')).toBe('nurse-logo-wordmark.svg');
 

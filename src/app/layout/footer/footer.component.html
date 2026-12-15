@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <a class="footer-brand-link" routerLink="/home" aria-label="Nurse Simulator Home">
+        <img
+          class="footer-isotipo"
+          src="nurse-logo.svg"
+          alt="Nurse Simulator"
+          width="36"
+          height="36"
+        />
+      </a>
+      <span class="footer-brand-text">
+        <strong>Nurse Simulator</strong>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-tagline">Student Clinical Training Portal</span>
+      </span>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <ul class="footer-links">
+        <li><a routerLink="/home">Home</a></li>
+        @if (authService.isLoggedIn()) {
+          <li><a routerLink="/nurse-list">Nurse List</a></li>
+          <li><a routerLink="/nurse-search">Nurse Search</a></li>
+          <li><a routerLink="/profile">Profile</a></li>
+        } @else {
+          <li><a routerLink="/login">Staff Login</a></li>
+        }
+        <li><a routerLink="/error/404" data-testid="footer-diagnostics-link">Diagnostics</a></li>
+      </ul>
+    </nav>
+
+    <p class="footer-meta" data-testid="footer-copyright">
+      &copy; {{ currentYear }} Nurse Simulator · DAW 2 STUCOM Pelai
+    </p>
+  </div>
+</footer>

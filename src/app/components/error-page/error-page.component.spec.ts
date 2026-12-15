@@ -28,9 +28,6 @@ describe('ErrorPage', () => {
   });
 
   it('should default to the 404 error SVG illustration and provide recovery links', () => {
-    const logo = compiled.querySelector('img.brand-logo') as HTMLImageElement | null;
-    expect(logo?.getAttribute('src')).toBe('nurse-logo.svg');
-
     const illustration = compiled.querySelector(
       '[data-testid="error-illustration"]',
     ) as HTMLImageElement | null;

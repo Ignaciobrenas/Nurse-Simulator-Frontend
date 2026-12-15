@@ -1,29 +1,7 @@
 <div class="hospital-home">
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand-group">
-        <img
-          class="brand-logo"
-          src="nurse-logo.svg"
-          alt="Nurse Simulator Hospital Logo"
-          width="54"
-          height="54"
-        />
-        <div>
-          <h1>Nurse Simulator</h1>
-          <p class="brand-subtitle">Hospital Nursing Staff Portal</p>
-        </div>
-      </div>
-
-      <span class="unit-badge">
-        <img src="icons/notification-bell.svg" alt="" width="30" height="30" aria-hidden="true" />
-        Nursing Station · Active
-      </span>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <section class="brand-banner" aria-label="NurseSimulator brand welcome">
+  <div class="workspace">
+    <section class="brand-banner ns-card" aria-label="NurseSimulator brand welcome">
+      <h1 class="visually-hidden">Nurse Simulator — Hospital Nursing Staff Portal</h1>
       <img
         class="ns-wordmark"
         src="nurse-logo-wordmark.svg"
@@ -34,9 +12,13 @@
         Centralized clinical workspace for nursing shift handovers, staff roster inspection, and
         role-based ward operations.
       </p>
+      <span class="unit-badge">
+        <img src="icons/notification-bell.svg" alt="" width="24" height="24" aria-hidden="true" />
+        Nursing Station · Active
+      </span>
     </section>
 
-    <section class="shift-card" aria-label="Ward shift status">
+    <section class="shift-card ns-card ns-card--accent" aria-label="Ward shift status">
       <div class="shift-lead">
         <img
           class="shift-mascot"
@@ -48,10 +30,14 @@
         />
 
         <div class="shift-details">
-          <span class="shift-eyebrow">Current Ward Shift</span>
+          <span class="eyebrow">Current Ward Shift</span>
           <div class="shift-title-row">
             <h2 class="shift-value" data-testid="shift-value">{{ activeShift() }} Shift</h2>
-            <span class="status-pill" [class.status-pill--night]="activeShift() === 'Night'">
+            <span
+              class="status-pill"
+              [class.status-pill--onduty]="activeShift() !== 'Night'"
+              [class.status-pill--night]="activeShift() === 'Night'"
+            >
               {{ activeShift() === 'Night' ? 'On-Call Guard' : 'Standard Duty' }}
             </span>
           </div>
@@ -102,7 +88,7 @@
 
       <div class="modules-grid">
         @for (screen of screens; track screen.route) {
-          <a class="module-card" [routerLink]="screen.route">
+          <a class="module-card ns-card ns-card--interactive" [routerLink]="screen.route">
             <div class="module-top">
               <img
                 class="module-icon-svg"
@@ -134,5 +120,5 @@
         }
       </div>
     </section>
-  </main>
+  </div>
 </div>
