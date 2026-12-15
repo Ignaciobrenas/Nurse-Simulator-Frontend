@@ -3,188 +3,83 @@
 }
 
 .overview-title-row,
-.nurse-profile-row,
-.inspection-badges,
-.overview-controls {
+.card-top-badges {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
 }
 
-.nurse-avatar-svg,
+.overview-nurse-image,
 .nurse-card-avatar,
-.empty-illustration {
+.nurse-detail-avatar {
   display: block;
   flex-shrink: 0;
 }
 
-.empty-illustration {
-  margin: 0 auto 0.75rem;
+.mgmt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: start;
+  gap: 1.4rem;
+  margin-block-start: 1.4rem;
 }
 
-.overview-note,
-.nurse-dept,
-.nurse-card-email,
-.nurse-card-ward {
-  margin: 0.2rem 0 0;
-  font-size: 0.88rem;
-  color: var(--ns-text-muted);
-}
-
-.nurse-card-ward {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.card-shift-tag,
-.shift-badge {
-  font-size: 0.76rem;
-  font-weight: 700;
-  border-radius: var(--ns-radius-pill);
-  padding: 0.22rem 0.65rem;
-}
-
-.shift-badge {
-  background: var(--ns-green-soft);
-  color: var(--ns-green-strong);
-  border: 1.5px solid var(--ns-border-strong);
-}
-
-.card-shift-tag {
-  background: var(--ns-surface-muted);
-  color: var(--ns-text-muted);
-  border: 1px solid var(--ns-border);
-}
-
-.card-shift-tag--night {
-  background: var(--ns-amber-bg);
-  color: var(--ns-amber-text);
-}
-
-.overview-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: 1.5rem 1.7rem;
-}
-
-.overview-main {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex: 1 1 500px;
-}
-
-.overview-nurse-image {
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
-}
-
-.overview-nurse-image:hover {
-  transform: scale(1.05);
-}
-
-.overview-value {
-  font-size: 1.4rem;
-}
-
-.inspection-card {
-  margin-block-start: 1.5rem;
-  padding: 1.5rem 1.7rem;
-  border-color: var(--ns-border-hover);
-}
-
-.inspection-header {
+.roster-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-block-end: 1.2rem;
-  border-block-end: 1px solid var(--ns-border);
+  margin-block-end: 1rem;
 }
 
-.inspection-name {
-  font-size: 1.3rem;
-  margin-block-start: 0.15rem;
+.roster-bar h2 {
+  font-size: 1.15rem;
 }
 
-.close-detail-btn {
-  background: var(--ns-surface-muted);
-  border: 1px solid var(--ns-border);
-  border-radius: 50%;
-  inline-size: 32px;
-  block-size: 32px;
+.roster-subcopy {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ns-text-muted);
+}
+
+.page-size-picker {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--ns-text-muted);
-  font-weight: 600;
-  cursor: pointer;
 }
 
-.close-detail-btn:hover {
-  background: var(--ns-danger-bg);
-  color: var(--ns-danger-text);
-}
-
-.inspection-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.1rem;
-  margin-block-start: 1.25rem;
-}
-
-.inspection-item {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.item-value {
-  font-size: 0.94rem;
-  font-weight: 600;
-}
-
-.inspection-placeholder {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-block-start: 1.5rem;
-  padding: 1rem 1.4rem;
-  font-size: 0.9rem;
-  border-radius: var(--ns-radius-md);
+.page-size-picker select {
+  font: inherit;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--ns-radius-sm);
+  border: 1.5px solid var(--ns-border);
   background: var(--ns-surface);
-  border: 1.5px dashed var(--ns-border-strong);
-  color: var(--ns-text-muted);
-}
-
-.roster-section {
-  margin-block-start: 2rem;
+  color: var(--ns-pine);
 }
 
 .roster-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 1rem;
 }
 
 .nurse-card {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.4rem;
+  gap: 0.8rem;
+  padding: 1.2rem;
   cursor: pointer;
 }
 
 .nurse-card--selected {
   border-color: var(--ns-green-strong);
   background: var(--ns-surface-elevated);
-  box-shadow: 0 0 0 2px rgba(96, 211, 168, 0.35);
+  box-shadow: 0 0 0 2.5px rgba(96, 211, 168, 0.42);
 }
 
 .nurse-card-top,
@@ -192,31 +87,77 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
-.nurse-card h3 {
-  margin-block-start: 0.25rem;
-  font-size: 1.1rem;
+.nurse-avatar-ring {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ns-green-soft), var(--ns-mint-light));
+  border: 1.5px solid var(--ns-border-strong);
 }
 
-.nurse-card-dept {
-  font-weight: 600;
-  color: var(--ns-text);
-  margin: 0.15rem 0 0;
-  font-size: 0.88rem;
+.card-id-badge,
+.initials-chip,
+.active-inspect-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: var(--ns-radius-pill);
+  padding: 0.2rem 0.6rem;
+}
+
+.card-id-badge {
+  background: var(--ns-surface-muted);
+  color: var(--ns-pine);
+  border: 1px solid var(--ns-border);
+}
+
+.active-inspect-pill {
+  background: var(--ns-pine);
+  color: var(--ns-mint-light);
+}
+
+.nurse-card-name {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.nurse-card-email {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ns-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.nurse-card-email img {
+  display: block;
+  flex-shrink: 0;
 }
 
 .nurse-card-footer {
-  margin-block-start: 0.5rem;
-  padding-block-start: 0.75rem;
+  margin-block-start: auto;
+  padding-block-start: 0.72rem;
   border-block-start: 1px solid var(--ns-border);
+}
+
+.initials-chip {
+  background: var(--ns-green-soft);
+  color: var(--ns-green-strong);
 }
 
 .nurse-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.88rem;
+  gap: 0.32rem;
+  font-size: 0.83rem;
   font-weight: 700;
   color: var(--ns-green-strong);
 }
@@ -226,15 +167,20 @@
   block-size: 14px;
 }
 
-@media (max-width: 640px) {
-  .overview-main {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 980px) {
+  .mgmt-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mgmt-inspector {
+    position: static;
+    order: -1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .overview-nurse-image {
-    transition: none;
+@media (max-width: 640px) {
+  .mgmt-hero-brand {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

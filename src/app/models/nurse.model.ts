@@ -1,3 +1,10 @@
+export const NURSE_AVATAR_ASSETS = [
+  'nurse-silhouette.svg',
+  'user-avatar.svg',
+  'icons/nurse-profile.svg',
+  'icons/profile-photo.svg',
+] as const;
+
 export interface NurseProps {
   id?: number | null;
   name?: string | null;
@@ -35,9 +42,12 @@ export class Nurse {
     });
   }
 
-  /** Local public asset path used as the nurse's profile image across directory and profile views. */
+  /** Deterministic local avatar asset path used as the nurse's profile image across views. */
   get profileImageUrl(): string {
-    return 'nurse-silhouette.svg';
+    if (this.id <= 0) {
+      return NURSE_AVATAR_ASSETS[0];
+    }
+    return NURSE_AVATAR_ASSETS[(this.id - 1) % NURSE_AVATAR_ASSETS.length];
   }
 
   /** Returns up to two uppercase initials derived from the nurse's name. */
