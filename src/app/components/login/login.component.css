@@ -1,80 +1,11 @@
-.top-bar {
-  background: var(--ns-surface);
-  border-bottom: 1.5px solid var(--ns-border);
-}
-
-.top-bar-inner,
-.login-layout {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding-inline: 1.5rem;
-}
-
-.top-bar-inner,
-.brand-group,
-.back-link,
-.demo-hint,
-.welcome-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.top-bar-inner,
-.demo-hint {
-  justify-content: space-between;
-}
-
-.top-bar-inner {
-  padding-block: 0.9rem;
-}
-
-.brand-group,
-.back-link {
-  text-decoration: none;
-  color: var(--ns-text);
-}
-
-.brand-title,
-.brand-subtitle,
-.feature-list small {
+:host {
   display: block;
-}
-
-.feature-list small,
-.panel-lead {
-  opacity: 0.9;
-}
-
-.brand-subtitle,
-.muted,
-dt {
-  font-size: 0.88rem;
-  color: var(--ns-text-muted);
-}
-
-.back-link {
-  gap: 0.4rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ns-green-strong);
-  padding: 0.5rem 0.85rem;
-  border: 1.5px solid var(--ns-border);
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-surface-muted);
-}
-
-.back-link:hover {
-  background: var(--ns-green-soft);
-  border-color: var(--ns-border-hover);
 }
 
 .login-layout {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   gap: 1.5rem;
-  padding-block: 2.25rem 3.5rem;
 }
 
 .brand-panel,
@@ -84,22 +15,31 @@ dt {
 }
 
 .brand-panel {
-  color: #fff;
+  color: #ffffff;
   line-height: 1.5;
   background: linear-gradient(150deg, var(--ns-pine) 10%, var(--ns-emerald) 72%, #1d9a7b);
   box-shadow: var(--ns-shadow-md);
 }
 
 .brand-panel h1 {
-  color: #fff;
+  color: #ffffff;
 }
 
 .panel-wordmark {
   display: block;
-  max-width: 100%;
-  height: 62px;
-  width: auto;
+  max-inline-size: 100%;
+  block-size: 62px;
+  inline-size: auto;
   object-fit: contain;
+}
+
+.feature-list small {
+  display: block;
+}
+
+.feature-list small,
+.panel-lead {
+  opacity: 0.9;
 }
 
 h1,
@@ -127,8 +67,6 @@ h2 {
 }
 
 .login-card {
-  background: var(--ns-surface);
-  border: 1.5px solid var(--ns-border);
   box-shadow: var(--ns-shadow-md);
 }
 
@@ -170,48 +108,11 @@ h2 {
 }
 
 .alert-gap {
-  margin-top: 1rem;
+  margin-block-start: 1rem;
 }
 
 .login-form {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-.field {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.field-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-input {
-  width: 100%;
-  font: inherit;
-  padding: 0.72rem 0.9rem;
-  border: 1.5px solid var(--ns-border);
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-surface-elevated);
-}
-
-input:focus {
-  outline: 2px solid var(--ns-border-hover);
-  border-color: var(--ns-green-strong);
-  background: var(--ns-surface);
-}
-
-input.invalid {
-  border-color: var(--ns-danger);
-}
-
-.field-error {
-  font-size: 0.8rem;
-  color: var(--ns-danger-text);
-  font-weight: 500;
+  margin-block-start: 1.25rem;
 }
 
 .password-wrap {
@@ -221,56 +122,23 @@ input.invalid {
 .toggle-btn {
   position: absolute;
   inset-inline-end: 6px;
-  top: 50%;
+  inset-block-start: 50%;
   transform: translateY(-50%);
 }
 
-.toggle-btn,
-.link-btn {
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--ns-green-strong);
-  cursor: pointer;
-  padding: 0.35rem 0.5rem;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  padding: 0.75rem 1.2rem;
-  border-radius: var(--ns-radius-md);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1.5px solid var(--ns-green-strong);
-}
-
-.btn-primary {
-  background: var(--ns-green-strong);
-  color: #fff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--ns-green-hover);
-}
-
-.btn-primary:disabled {
-  opacity: 0.5;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--ns-green-strong);
+.demo-hint,
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .demo-hint {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--ns-border);
+  justify-content: space-between;
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px dashed var(--ns-border);
   font-size: 0.82rem;
   color: var(--ns-text-muted);
 }
@@ -296,6 +164,11 @@ code {
   padding: 1rem;
   border-radius: var(--ns-radius-md);
   background: var(--ns-surface-muted);
+}
+
+dt {
+  font-size: 0.88rem;
+  color: var(--ns-text-muted);
 }
 
 dd {

@@ -44,12 +44,11 @@ describe('Login', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the logo image and a link back to Home', () => {
-    expect(query<HTMLImageElement>('img.brand-logo').getAttribute('src')).toBe('nurse-logo.svg');
+  it('should render the dark brand wordmark and portal heading', () => {
     expect(query<HTMLImageElement>('img.panel-wordmark').getAttribute('src')).toBe(
       'nurse-logo-wordmark-dark.svg',
     );
-    expect(query('[data-testid="back-home"]').getAttribute('href')).toBe('/home');
+    expect(query('h1').textContent).toContain('Staff Access Portal');
   });
 
   it('should render one role tab per role and update the heading on click', async () => {

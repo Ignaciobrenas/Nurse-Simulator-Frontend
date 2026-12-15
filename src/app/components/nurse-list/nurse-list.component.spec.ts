@@ -21,17 +21,13 @@ describe('NurseList', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the hospital logo image, title, and return to home link', () => {
+  it('should render the directory heading and return to home link', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    const logo = compiled.querySelector('img.brand-logo') as HTMLImageElement | null;
-    expect(logo).not.toBeNull();
-    expect(logo?.getAttribute('src')).toBe('nurse-logo.svg');
-
     const backLinks = Array.from(compiled.querySelectorAll('a[href="/home"]'));
     expect(backLinks.length).toBeGreaterThanOrEqual(1);
 
     const title = compiled.querySelector('h1')?.textContent;
-    expect(title).toContain('Nurse Simulator');
+    expect(title).toContain('All Registered Nurses');
   });
 
   it('should render the nurse list illustration banner image', () => {

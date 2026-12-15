@@ -18,22 +18,8 @@
   justify-content: space-between;
 }
 
-h1,
-h2,
-h3,
-.shift-value {
-  margin: 0;
-  color: var(--ns-text);
-}
-
-h1 {
-  font-size: 1.35rem;
-  letter-spacing: -0.015em;
-}
-
 .banner-copy,
 .shift-note,
-.section-head p,
 .module-desc {
   margin: 0.2rem 0 0;
   font-size: 0.9rem;
@@ -46,28 +32,20 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  margin-bottom: 1.35rem;
+  margin-block-end: 1.35rem;
   padding: 1.2rem 1.6rem;
-  border-radius: var(--ns-radius-lg);
   background: linear-gradient(135deg, var(--ns-surface) 45%, var(--ns-surface-muted));
-  border: 1.5px solid var(--ns-border);
-  box-shadow: var(--ns-shadow-sm);
 }
 
 .banner-copy {
-  flex: 1 1 320px;
-  max-width: 480px;
+  flex: 1 1 280px;
+  max-inline-size: 460px;
   margin: 0;
 }
 
 .shift-card {
   gap: 1.25rem;
-  background: var(--ns-surface);
-  border: 1.5px solid var(--ns-border);
-  border-inline-start: 5px solid var(--ns-mint);
-  border-radius: var(--ns-radius-lg);
   padding: 1.45rem 1.7rem;
-  box-shadow: var(--ns-shadow-sm);
 }
 
 .shift-lead {
@@ -80,88 +58,16 @@ h1 {
   flex-shrink: 0;
 }
 
-.shift-eyebrow {
-  display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ns-green);
-}
-
 .shift-title-row {
-  margin-top: 0.25rem;
+  margin-block-start: 0.25rem;
 }
 
 .shift-value {
   font-size: 1.4rem;
 }
 
-.status-pill {
-  background: var(--ns-green-soft);
-  color: var(--ns-green-strong);
-}
-
-.status-pill--night {
-  background: var(--ns-amber-bg);
-  color: var(--ns-amber-text);
-  border: 1px solid var(--ns-amber-border);
-}
-
-.shift-tabs {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-surface-muted);
-  border: 1px solid var(--ns-border);
-}
-
-.shift-tab,
-.shift-cycle-btn {
-  border: 0;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.shift-tab {
-  background: transparent;
-  color: var(--ns-text-muted);
-  font-size: 0.85rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--ns-radius-sm);
-}
-
-.shift-tab--active {
-  background: var(--ns-surface);
-  color: var(--ns-green-strong);
-  box-shadow: 0 1px 4px rgba(17, 79, 78, 0.12);
-}
-
-.shift-cycle-btn {
-  border-radius: var(--ns-radius-md);
-  background: var(--ns-green-strong);
-  color: #fff;
-  font-size: 0.88rem;
-  padding: 0.62rem 1.1rem;
-}
-
-.shift-cycle-btn:hover {
-  background: var(--ns-green-hover);
-}
-
 .modules-section {
-  margin-top: 2rem;
-}
-
-.section-head h2 {
-  font-size: 1.18rem;
-}
-
-.section-head p {
-  margin-bottom: 1.25rem;
+  margin-block-start: 2rem;
 }
 
 .modules-grid {
@@ -175,22 +81,8 @@ h1 {
   flex-direction: column;
   gap: 0.6rem;
   padding: 1.45rem;
-  border-radius: var(--ns-radius-lg);
-  background: var(--ns-surface);
-  border: 1.5px solid var(--ns-border);
   text-decoration: none;
   color: inherit;
-  box-shadow: var(--ns-shadow-sm);
-  transition:
-    transform 0.18s ease,
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.module-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--ns-border-hover);
-  box-shadow: var(--ns-shadow-card-hover);
 }
 
 .module-icon-svg {
@@ -214,7 +106,7 @@ h1 {
 }
 
 .module-card h3 {
-  margin-top: 0.25rem;
+  margin-block-start: 0.25rem;
   font-size: 1.12rem;
 }
 
@@ -224,9 +116,9 @@ h1 {
 }
 
 .module-cta {
-  margin-top: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--ns-border);
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--ns-border);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -236,8 +128,8 @@ h1 {
 }
 
 .module-cta svg {
-  width: 15px;
-  height: 15px;
+  inline-size: 15px;
+  block-size: 15px;
   transition: transform 0.15s ease;
 }
 
@@ -248,5 +140,12 @@ h1 {
 @media (max-width: 600px) {
   .shift-lead {
     flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-icon-svg,
+  .module-cta svg {
+    transition: none;
   }
 }
