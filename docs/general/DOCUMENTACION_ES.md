@@ -384,3 +384,110 @@ npm test
 - [ ] Navegación bidireccional operativa entre `Home <-> Login`, `Home <-> Nurse List` y `Home <-> Nurse Search`.
 - [ ] Evidencias actualizadas en `docs/tutorials/` y `docs/screens/`.
 - [ ] Issues `#1`–`#6` cerrados con sus ramas y Pull Requests enlazadas hacia `staging`.
+
+---
+
+## 11. PR07 — Integración Frontend-Backend
+
+En la práctica **PR07 (Front-End con Datos Back-End)** la aplicación deja de usar datos simulados y consume la API REST de [`Nurse-Simulator`](https://github.com/Ignaciobrenas/Nurse-Simulator). Las secciones 1 a 10 describen la entrega PR06; esta sección recoge la aportación de cada miembro a la PR07.
+
+### 11.1. Conexión con la API, CI y Login — Christopher Roger Tito (`#81`, `#20`, `#29`, `#32`)
+
+| Issue | Repositorio | Rama | Pull Request |
+| :--- | :--- | :--- | :--- |
+| [#81](https://github.com/Ignaciobrenas/Nurse-Simulator/issues/81) CORS en Symfony | Backend | `81-configure-cors-headers-in-symfony-backend-for-angular-frontend` | [PR #83](https://github.com/Ignaciobrenas/Nurse-Simulator/pull/83) |
+| [#20](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/20) HttpClient, entornos y proxy | Frontend | `20-configure-httpclient-api-environment-urls-and-backend-proxy` | [PR #36](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/36) |
+| [#29](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/29) Workflows de CI | Frontend | `29-add-github-actions-ci-workflows-for-build-vitest-unit-tests-and-prettier-check` y `29-add-ci-workflow-screenshots` | [PR #37](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/37), [PR #38](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/38) |
+| [#32](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/32) Login contra la API | Frontend | `32-connect-login-screen-to-backend-with-ngmodel-and-session-handling` | [PR #41](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/41) |
+
+Todas las Pull Requests están fusionadas en `staging`.
+
+#### CORS en el backend (`#81`)
+
+- **Problema:** el navegador bloquea las peticiones de `http://localhost:4200` (Angular) a `http://localhost:8000` (Symfony) porque son orígenes distintos.
+- **Solución:** `nelmio/cors-bundle`, configurado en `config/packages/nelmio_cors.yaml` del backend. Responde a las peticiones previas `OPTIONS` y añade las cabeceras `Access-Control-Allow-*`.
+  - **Origen permitido:** variable `CORS_ALLOW_ORIGIN`, declarada en `.env.example` como `^http://localhost:4200$`.
+  - **Métodos:** `GET`, `POST`, `PUT`, `DELETE` y `OPTIONS`.
+  - **Cabeceras:** `Content-Type`, `Accept` y `Authorization`.
+- **Seguridad:** se actualizaron los parches de Symfony 7.4 porque `composer audit` ya fallaba en `staging` con 7 avisos.
+- **Verificación:** 6 tests en `tests/Cors/CorsHeadersTest.php`, que cubren cada método, una petición real y un origen no permitido.
+- **Evidencias (repositorio backend):** [`docs/cors/`](https://github.com/Ignaciobrenas/Nurse-Simulator/tree/staging/docs/cors).
+
+#### HttpClient, URLs de la API y proxy (`#20`)
+
+- **HttpClient:** `provideHttpClient(withFetch())` registrado en `src/app/app.config.ts`.
+- **URL de la API:** los servicios leen `environment.apiUrl`, y `angular.json` elige el archivo según el entorno.
+
+| Entorno | Archivo | `apiUrl` | Camino hasta Symfony |
+| :--- | :--- | :--- | :--- |
+| Desarrollo (`ng serve`) | `src/environments/environment.development.ts` | `/api` | Proxy de `proxy.conf.json` |
+| Producción (`ng build`) | `src/environments/environment.ts` | `http://localhost:8000` | Petición directa, permitida por CORS |
+
+- **Proxy:** `/api/nurse/index` se reenvía a `http://127.0.0.1:8000/nurse/index`. El prefijo es `/api` y no `/nurse` para que, al recargar, rutas de Angular como `/nurse-list` no acaben en el backend.
+- **Evidencias:** [`docs/screens/api-proxy/`](../screens/api-proxy/):
+  - [`apiProxyRequests.png`](../screens/api-proxy/apiProxyRequests.png) — `GET` y `POST` respondidos por Symfony a través del proxy.
+  - [`apiProxyUnitTests.png`](../screens/api-proxy/apiProxyUnitTests.png) — Test que comprueba el registro de `HttpClient`.
+
+#### Integración continua del frontend (`#29`)
+
+Cada `push` y Pull Request a `staging` o `main` ejecuta tres workflows de GitHub Actions sobre Node.js 24:
+
+| Workflow | Comprobación |
+| :--- | :--- |
+| `1-unit-tests.yml` | Tests unitarios con Vitest (`npm run test:ci`) |
+| `2-build.yml` | Build de producción de Angular (`npm run build`) |
+| `3-code-quality.yml` | Formato con Prettier (`npm run format:check`) y tipos con `tsc --noEmit` |
+
+- **Evidencias:** [`docs/ci/`](../ci/):
+  - [`ciGreenPR.png`](../ci/ciGreenPR.png) — Los tres checks superados en la PR #37.
+  - Pasos de cada workflow: [`unitTestsGreenSteps.png`](../ci/unitTests/unitTestsGreenSteps.png), [`buildGreenSteps.png`](../ci/build/buildGreenSteps.png) y [`codeQualityGreenSteps.png`](../ci/codeQuality/codeQualityGreenSteps.png).
+  - Ejecución en `staging` tras el merge: [`unitTestsGreenStaging.png`](../ci/unitTests/unitTestsGreenStaging.png), [`buildGreenStaging.png`](../ci/build/buildGreenStaging.png) y [`codeQualityGreenStaging.png`](../ci/codeQuality/codeQualityGreenStaging.png).
+
+#### Login conectado al backend (`#32`)
+
+- **Archivos:** `src/app/components/login/`.
+- **Formulario:** `FormsModule` con `[(ngModel)]` en usuario y contraseña, sin leer el DOM a mano. El usuario puede ser el nombre o el email, y los dos campos son obligatorios.
+- **Acceso:** el componente llama a `NurseService.login()`. Si el backend acepta las credenciales, guarda el enfermero en `AuthService` y abre `/nurse-list`, protegida por `authGuard`.
+- **Cambios respecto a la PR06:** desaparecen `DEMO_ACCOUNTS` y el selector de roles, porque la entidad `Nurse` del backend no tiene rol.
+
+| Respuesta | Comportamiento |
+| :--- | :--- |
+| `200` | Guarda `id`, `name` y `email` en la sesión (nunca la contraseña) y redirige a `/nurse-list` |
+| `400` / `401` | Muestra credenciales incorrectas e intentos restantes; al tercer fallo bloquea el formulario hasta pulsar `Reset form` |
+| Otro error o sin conexión | Avisa de que el servidor no responde y no consume ningún intento |
+
+El bloqueo solo actúa en la pantalla y orienta al usuario; el backend no limita los intentos.
+
+```mermaid
+sequenceDiagram
+    actor U as Enfermero
+    participant L as Login
+    participant N as NurseService
+    participant B as API Symfony
+    participant A as AuthService
+    U->>L: Nombre o email y contraseña
+    L->>N: login(username, password)
+    N->>B: POST /nurse/login
+    alt 200 OK
+        B-->>N: success, id, name, email
+        N-->>L: Nurse
+        L->>A: setSession(nurse)
+        L-->>U: Redirige a /nurse-list
+    else 400 / 401
+        B-->>N: success = false
+        N-->>L: NurseApiError
+        L-->>U: Credenciales incorrectas e intentos restantes
+    else Otro error
+        N-->>L: NurseApiError
+        L-->>U: Servidor no disponible
+    end
+```
+
+- **Verificación:** 14 tests en `login.component.spec.ts`. También se probó en Chromium contra Symfony y PostgreSQL 15: acceso por nombre y por email, contraseña incorrecta, bloqueo, sesión tras recargar, cierre de sesión y redirección de `authGuard`.
+- **Evidencias:** [`docs/screens/login/`](../screens/login/):
+  - [`login-api-desktop.png`](../screens/login/login-api-desktop.png), [`login-api-tablet.png`](../screens/login/login-api-tablet.png) y [`login-api-mobile.png`](../screens/login/login-api-mobile.png) — Vista en ordenador, tablet y móvil.
+  - [`login-api-validation-errors.png`](../screens/login/login-api-validation-errors.png) — Campos obligatorios vacíos.
+  - [`login-api-invalid-credentials.png`](../screens/login/login-api-invalid-credentials.png) — Credenciales rechazadas por el backend.
+  - [`login-api-locked.png`](../screens/login/login-api-locked.png) — Formulario bloqueado tras 3 intentos.
+  - [`login-api-unavailable.png`](../screens/login/login-api-unavailable.png) — Servidor no disponible.
+  - [`login-api-success.png`](../screens/login/login-api-success.png) — Sesión iniciada, con el nombre del enfermero en la barra superior.

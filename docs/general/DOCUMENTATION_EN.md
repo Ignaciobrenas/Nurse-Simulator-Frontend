@@ -384,3 +384,110 @@ npm test
 - [ ] Bidirectional navigation works across `Home <-> Login`, `Home <-> Nurse List`, and `Home <-> Nurse Search`.
 - [ ] Evidence files added under `docs/tutorials/` and `docs/screens/`.
 - [ ] Issues `#1`–`#6` closed with linked branches and Pull Requests merged to `staging`.
+
+---
+
+## 11. PR07 — Frontend-Backend Integration
+
+In **PR07 (Front-End with Back-End Data)** the application stops using simulated data and consumes the [`Nurse-Simulator`](https://github.com/Ignaciobrenas/Nurse-Simulator) REST API. Sections 1 to 10 describe the PR06 deliverable; this section covers each member's contribution to PR07.
+
+### 11.1. API Connection, CI and Login — Christopher Roger Tito (`#81`, `#20`, `#29`, `#32`)
+
+| Issue | Repository | Branch | Pull Request |
+| :--- | :--- | :--- | :--- |
+| [#81](https://github.com/Ignaciobrenas/Nurse-Simulator/issues/81) CORS in Symfony | Backend | `81-configure-cors-headers-in-symfony-backend-for-angular-frontend` | [PR #83](https://github.com/Ignaciobrenas/Nurse-Simulator/pull/83) |
+| [#20](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/20) HttpClient, environments and proxy | Frontend | `20-configure-httpclient-api-environment-urls-and-backend-proxy` | [PR #36](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/36) |
+| [#29](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/29) CI workflows | Frontend | `29-add-github-actions-ci-workflows-for-build-vitest-unit-tests-and-prettier-check` and `29-add-ci-workflow-screenshots` | [PR #37](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/37), [PR #38](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/38) |
+| [#32](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/32) Login against the API | Frontend | `32-connect-login-screen-to-backend-with-ngmodel-and-session-handling` | [PR #41](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/41) |
+
+All Pull Requests are merged into `staging`.
+
+#### CORS in the backend (`#81`)
+
+- **Problem:** the browser blocks requests from `http://localhost:4200` (Angular) to `http://localhost:8000` (Symfony) because they are different origins.
+- **Solution:** `nelmio/cors-bundle`, configured in the backend's `config/packages/nelmio_cors.yaml`. It answers `OPTIONS` preflight requests and adds the `Access-Control-Allow-*` headers.
+  - **Allowed origin:** `CORS_ALLOW_ORIGIN` variable, declared in `.env.example` as `^http://localhost:4200$`.
+  - **Methods:** `GET`, `POST`, `PUT`, `DELETE` and `OPTIONS`.
+  - **Headers:** `Content-Type`, `Accept` and `Authorization`.
+- **Security:** the Symfony 7.4 patch releases were updated because `composer audit` was already failing on `staging` with 7 advisories.
+- **Verification:** 6 tests in `tests/Cors/CorsHeadersTest.php`, covering each method, an actual request and a disallowed origin.
+- **Evidence (backend repository):** [`docs/cors/`](https://github.com/Ignaciobrenas/Nurse-Simulator/tree/staging/docs/cors).
+
+#### HttpClient, API URLs and proxy (`#20`)
+
+- **HttpClient:** `provideHttpClient(withFetch())` registered in `src/app/app.config.ts`.
+- **API URL:** services read `environment.apiUrl`, and `angular.json` picks the file for each environment.
+
+| Environment | File | `apiUrl` | Path to Symfony |
+| :--- | :--- | :--- | :--- |
+| Development (`ng serve`) | `src/environments/environment.development.ts` | `/api` | `proxy.conf.json` proxy |
+| Production (`ng build`) | `src/environments/environment.ts` | `http://localhost:8000` | Direct request, allowed by CORS |
+
+- **Proxy:** `/api/nurse/index` is forwarded to `http://127.0.0.1:8000/nurse/index`. The prefix is `/api` rather than `/nurse` so that reloading Angular routes such as `/nurse-list` does not reach the backend.
+- **Evidence:** [`docs/screens/api-proxy/`](../screens/api-proxy/):
+  - [`apiProxyRequests.png`](../screens/api-proxy/apiProxyRequests.png) — `GET` and `POST` answered by Symfony through the proxy.
+  - [`apiProxyUnitTests.png`](../screens/api-proxy/apiProxyUnitTests.png) — Test checking that `HttpClient` is registered.
+
+#### Frontend continuous integration (`#29`)
+
+Every `push` and Pull Request to `staging` or `main` runs three GitHub Actions workflows on Node.js 24:
+
+| Workflow | Check |
+| :--- | :--- |
+| `1-unit-tests.yml` | Vitest unit tests (`npm run test:ci`) |
+| `2-build.yml` | Angular production build (`npm run build`) |
+| `3-code-quality.yml` | Prettier formatting (`npm run format:check`) and types with `tsc --noEmit` |
+
+- **Evidence:** [`docs/ci/`](../ci/):
+  - [`ciGreenPR.png`](../ci/ciGreenPR.png) — The three checks passing on PR #37.
+  - Steps of each workflow: [`unitTestsGreenSteps.png`](../ci/unitTests/unitTestsGreenSteps.png), [`buildGreenSteps.png`](../ci/build/buildGreenSteps.png) and [`codeQualityGreenSteps.png`](../ci/codeQuality/codeQualityGreenSteps.png).
+  - Run on `staging` after the merge: [`unitTestsGreenStaging.png`](../ci/unitTests/unitTestsGreenStaging.png), [`buildGreenStaging.png`](../ci/build/buildGreenStaging.png) and [`codeQualityGreenStaging.png`](../ci/codeQuality/codeQualityGreenStaging.png).
+
+#### Login connected to the backend (`#32`)
+
+- **Files:** `src/app/components/login/`.
+- **Form:** `FormsModule` with `[(ngModel)]` for username and password, with no manual DOM reads. The username can be the nurse's name or email, and both fields are required.
+- **Sign-in:** the component calls `NurseService.login()`. When the backend accepts the credentials, it stores the nurse in `AuthService` and opens `/nurse-list`, protected by `authGuard`.
+- **Changes since PR06:** `DEMO_ACCOUNTS` and the role switcher are gone, because the backend `Nurse` entity has no role.
+
+| Response | Behavior |
+| :--- | :--- |
+| `200` | Stores `id`, `name` and `email` in the session (never the password) and redirects to `/nurse-list` |
+| `400` / `401` | Shows invalid credentials and remaining attempts; the third failure locks the form until `Reset form` is clicked |
+| Other error or no connection | Reports that the server is not responding and consumes no attempt |
+
+The lock only acts on the screen as guidance for the user; the backend does not limit attempts.
+
+```mermaid
+sequenceDiagram
+    actor U as Nurse
+    participant L as Login
+    participant N as NurseService
+    participant B as Symfony API
+    participant A as AuthService
+    U->>L: Name or email and password
+    L->>N: login(username, password)
+    N->>B: POST /nurse/login
+    alt 200 OK
+        B-->>N: success, id, name, email
+        N-->>L: Nurse
+        L->>A: setSession(nurse)
+        L-->>U: Redirects to /nurse-list
+    else 400 / 401
+        B-->>N: success = false
+        N-->>L: NurseApiError
+        L-->>U: Invalid credentials and remaining attempts
+    else Other error
+        N-->>L: NurseApiError
+        L-->>U: Server unavailable
+    end
+```
+
+- **Verification:** 14 tests in `login.component.spec.ts`. It was also tested in Chromium against Symfony and PostgreSQL 15: sign-in by name and by email, wrong password, lock, session after reload, logout and `authGuard` redirect.
+- **Evidence:** [`docs/screens/login/`](../screens/login/):
+  - [`login-api-desktop.png`](../screens/login/login-api-desktop.png), [`login-api-tablet.png`](../screens/login/login-api-tablet.png) and [`login-api-mobile.png`](../screens/login/login-api-mobile.png) — Desktop, tablet and mobile views.
+  - [`login-api-validation-errors.png`](../screens/login/login-api-validation-errors.png) — Empty required fields.
+  - [`login-api-invalid-credentials.png`](../screens/login/login-api-invalid-credentials.png) — Credentials rejected by the backend.
+  - [`login-api-locked.png`](../screens/login/login-api-locked.png) — Form locked after 3 attempts.
+  - [`login-api-unavailable.png`](../screens/login/login-api-unavailable.png) — Server unavailable.
+  - [`login-api-success.png`](../screens/login/login-api-success.png) — Signed in, with the nurse's name in the top bar.
