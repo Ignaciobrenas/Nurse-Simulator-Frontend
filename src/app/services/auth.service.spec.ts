@@ -90,4 +90,41 @@ describe('AuthService', () => {
     expect(service.isLoggedIn()).toBe(false);
     expect(sessionStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
   });
+
+  it.each([
+    ['a primitive', '"Ana"'],
+    ['no id', '{"name":"Ana","email":"ana@hospital.com"}'],
+    ['a text id', '{"id":"3","name":"Ana","email":"ana@hospital.com"}'],
+    ['no name', '{"id":3,"email":"ana@hospital.com"}'],
+    ['no email', '{"id":3,"name":"Ana"}'],
+  ])('should remove a stored session with %s', (_case, stored) => {
+    sessionStorage.setItem(SESSION_STORAGE_KEY, stored);
+
+    const service = TestBed.inject(AuthService);
+
+    expect(service.isLoggedIn()).toBe(false);
+    expect(sessionStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
+  });
+
+  it('should keep the session in memory when the browser blocks sessionStorage', () => {
+    const blocked = () => {
+      throw new DOMException('Blocked', 'SecurityError');
+    };
+    const spies = (['getItem', 'setItem', 'removeItem'] as const).map((method) =>
+      vi.spyOn(Storage.prototype, method).mockImplementation(blocked),
+    );
+
+    try {
+      const service = TestBed.inject(AuthService);
+      expect(service.isLoggedIn()).toBe(false);
+
+      service.setSession({ id: 3, name: 'Ana', email: 'ana@hospital.com' });
+      expect(service.currentUser()?.name).toBe('Ana');
+
+      service.logout();
+      expect(service.isLoggedIn()).toBe(false);
+    } finally {
+      spies.forEach((spy) => spy.mockRestore());
+    }
+  });
 });

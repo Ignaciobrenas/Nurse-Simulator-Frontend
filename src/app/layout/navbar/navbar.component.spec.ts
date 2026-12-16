@@ -131,4 +131,18 @@ describe('Navbar', () => {
     expect(toggleButton.getAttribute('aria-expanded')).toBe('false');
     expect(menu.classList.contains('nav-list--open')).toBe(false);
   });
+
+  it('should close the responsive dropdown after navigating', async () => {
+    const toggleButton = compiled.querySelector(
+      '[data-testid="navbar-toggle"]',
+    ) as HTMLButtonElement;
+    toggleButton.click();
+    await fixture.whenStable();
+    expect(toggleButton.getAttribute('aria-expanded')).toBe('true');
+
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+
+    expect(toggleButton.getAttribute('aria-expanded')).toBe('false');
+  });
 });
