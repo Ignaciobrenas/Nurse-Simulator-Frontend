@@ -10,8 +10,8 @@
       </div>
 
       <search>
-        <form class="search-form" (submit)="$event.preventDefault(); search()">
-          <label class="search-field">
+        <form class="search-form" novalidate (ngSubmit)="search()">
+          <label class="search-field" [class.search-field--invalid]="submitted() && queryError()">
             <svg
               class="search-icon"
               viewBox="0 0 24 24"
@@ -30,8 +30,10 @@
               placeholder="Type a nurse name…"
               autocomplete="off"
               data-testid="search-input"
-              [value]="draftQuery()"
-              (input)="onQueryInput($event)"
+              required
+              aria-describedby="search-query-error"
+              [attr.aria-invalid]="submitted() && queryError() !== null"
+              [(ngModel)]="draftQuery"
             />
           </label>
           <button type="submit" class="btn btn-primary" data-testid="search-btn">Search</button>
@@ -44,6 +46,11 @@
             Clear
           </button>
         </form>
+        @if (submitted() && queryError(); as error) {
+          <p id="search-query-error" class="field-error query-error" data-testid="query-error">
+            {{ error }}
+          </p>
+        }
       </search>
 
       <div class="suggestions" role="group" aria-label="Quick searches">
@@ -67,7 +74,13 @@
       <div class="section-head">
         <h2>Search Results</h2>
         <p data-testid="results-summary">
-          @if (searchTerm()) {
+          @if (isLoading()) {
+            Searching for "<strong>{{ searchTerm() }}</strong
+            >"…
+          } @else if (errorMessage()) {
+            The search for "<strong>{{ searchTerm() }}</strong
+            >" could not be completed.
+          } @else if (searchTerm()) {
             {{ results().length }} {{ results().length === 1 ? 'result' : 'results' }} for "<strong
               >{{ searchTerm() }}</strong
             >"
@@ -89,6 +102,35 @@
           />
           <p>No search term entered. Type a name or use a quick search above.</p>
         </div>
+      } @else if (isLoading()) {
+        <div class="state-card ns-card" data-testid="search-loading">
+          <div class="loading-head">
+            <p class="loading-title">Searching the nursing staff directory…</p>
+            <progress class="loading-progress" aria-label="Searching nurses"></progress>
+          </div>
+        </div>
+      } @else if (errorMessage(); as error) {
+        <div class="state-card state-card--error ns-card" role="alert" data-testid="search-error">
+          <img
+            class="state-illustration"
+            src="illustrations/error-offline.svg"
+            alt=""
+            width="240"
+            height="138"
+            aria-hidden="true"
+          />
+          <p class="state-message">{{ error }}</p>
+          <div class="state-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-testid="retry-btn"
+              (click)="retrySearch()"
+            >
+              Retry Search
+            </button>
+          </div>
+        </div>
       } @else if (results().length === 0) {
         <div class="empty-state" data-testid="no-results">
           <img
@@ -100,8 +142,8 @@
             aria-hidden="true"
           />
           <p>No registered nurses match "{{ searchTerm() }}".</p>
-          <button type="button" class="btn btn-primary" (click)="applySuggestion(defaultQuery)">
-            Show sample results
+          <button type="button" class="btn btn-primary" (click)="clearSearch()">
+            Clear search
           </button>
         </div>
       } @else {
@@ -125,24 +167,38 @@
                 </span>
                 <div class="result-info">
                   <h3>{{ nurse.name }}</h3>
-                  <p>{{ getMetadata(nurse).department }} · {{ getMetadata(nurse).shift }} Shift</p>
+                  <p>{{ nurse.email }}</p>
                 </div>
-
-                @switch (getMetadata(nurse).status) {
-                  @case ('On Duty') {
-                    <span class="status-pill status-pill--onduty">On Duty</span>
-                  }
-                  @case ('On Call') {
-                    <span class="status-pill status-pill--oncall">On Call</span>
-                  }
-                  @case ('Off Duty') {
-                    <span class="status-pill status-pill--offduty">Off Duty</span>
-                  }
-                }
               </div>
 
               @if (selectedNurse()?.id === nurse.id) {
                 <dl class="result-details" data-testid="result-details">
+                  <div class="detail-cell">
+                    <img
+                      class="detail-photo"
+                      [src]="nurse.profileImageUrl"
+                      [alt]="nurse.name + ' profile image'"
+                      width="72"
+                      height="72"
+                    />
+                    <div>
+                      <dt class="eyebrow">Full Name</dt>
+                      <dd>{{ nurse.name }}</dd>
+                    </div>
+                  </div>
+                  <div class="detail-cell">
+                    <img
+                      src="icons/inspect-detail.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt class="eyebrow">Staff ID</dt>
+                      <dd>#{{ nurse.id }}</dd>
+                    </div>
+                  </div>
                   <div class="detail-cell">
                     <img
                       src="icons/contact-email.svg"
@@ -154,45 +210,6 @@
                     <div>
                       <dt class="eyebrow">Email</dt>
                       <dd>{{ nurse.email }}</dd>
-                    </div>
-                  </div>
-                  <div class="detail-cell">
-                    <img
-                      src="icons/staff-chat.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt class="eyebrow">Phone</dt>
-                      <dd>{{ getMetadata(nurse).phone }}</dd>
-                    </div>
-                  </div>
-                  <div class="detail-cell">
-                    <img
-                      src="icons/ward-location.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt class="eyebrow">Ward / Room</dt>
-                      <dd>{{ getMetadata(nurse).roomOrWard }}</dd>
-                    </div>
-                  </div>
-                  <div class="detail-cell">
-                    <img
-                      src="icons/ward-metrics.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt class="eyebrow">Experience</dt>
-                      <dd>{{ getMetadata(nurse).yearsOfExperience }} years</dd>
                     </div>
                   </div>
                 </dl>

@@ -155,20 +155,20 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 ### 4.4. Nurse Search (`/nurse-search`) — Búsqueda por Nombre
 
 - **Componente:** `NurseSearch` ([`nurse-search.component.html`](src/app/components/nurse-search/nurse-search.component.html) | [`nurse-search.component.ts`](src/app/components/nurse-search/nurse-search.component.ts))
-- **Funcionalidad:** buscador reactivo por nombre sobre `MOCK_NURSES` con consulta inicial por defecto `'An'` que devuelve **3 resultados simulados** (`Ana`, `Antonio Garcia`, `Manuel Garcia`), chips de búsqueda rápida (`An`, `Garcia`, `Lucia`, `Pablo`), botón `Clear`, estado sin resultados con botón de recuperación (`Show sample results`) y detalles desplegables al pulsar cualquier tarjeta (`selectNurse()`).
-- **Directivas:** `@if` / `@else if` / `@else` (resumen, estado vacío, sin resultados, lista y detalles expandibles), `@switch (nurse.status)` y `@for` (chips y resultados numerados).
+- **Funcionalidad:** busca por nombre parcial con `GET /nurse/search?q=` mediante `NurseService.search()`. Valida que la consulta no esté vacía, ofrece chips de búsqueda rápida (`An`, `Garcia`, `Lucia`, `Pablo`) y botón `Clear`, y cancela la petición anterior al lanzar otra. Distingue carga, sin resultados (`[]` o `404`) y error del servidor con `Retry Search`. Cada tarjeta despliega imagen de perfil, ID y email (`selectNurse()`); la contraseña nunca se muestra.
+- **Directivas:** `[(ngModel)]` (consulta), `@if` / `@else if` / `@else` (validación, carga, error, sin resultados y detalles) y `@for` (chips y resultados numerados).
 
 **Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
 
-|                                          Ordenador (`1440x900`)                                           |                                          Tablet (`768x1024`)                                          |                                          Móvil (`390x844`)                                           |
-| :-------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: |
-| <img src="docs/screens/nurse-search/nurse-search-desktop.png" alt="Nurse Search Ordenador" width="310" /> | <img src="docs/screens/nurse-search/nurse-search-tablet.png" alt="Nurse Search Tablet" width="210" /> | <img src="docs/screens/nurse-search/nurse-search-mobile.png" alt="Nurse Search Móvil" width="125" /> |
+|                                            Ordenador (`1440x900`)                                             |                                            Tablet (`768x1024`)                                            |                                            Móvil (`390x844`)                                             |
+| :-----------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: |
+| <img src="docs/screens/nurse-search/nurse-search-api-desktop.png" alt="Nurse Search Ordenador" width="310" /> | <img src="docs/screens/nurse-search/nurse-search-api-tablet.png" alt="Nurse Search Tablet" width="210" /> | <img src="docs/screens/nurse-search/nurse-search-api-mobile.png" alt="Nurse Search Móvil" width="125" /> |
 
 **Estados Interactivos:**
 
-|                                    Consulta Inicial (`"An"`)                                     |                                 Detalle Desplegado (`Antonio Garcia`)                                  |                                     Sin Coincidencias (`"Pablo"`)                                     |
-| :----------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
-| <img src="docs/screens/nurse-search/searchDefault.png" alt="Nurse Search Default" width="240" /> | <img src="docs/screens/nurse-search/searchResultDetails.png" alt="Nurse Search Details" width="240" /> | <img src="docs/screens/nurse-search/searchNoResults.png" alt="Nurse Search No Results" width="240" /> |
+|                                                       Consulta vacía                                                        |                                                   Cargando                                                   |                                                    Sin resultados                                                     |                                                     Servidor no disponible                                                     |
+| :-------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/screens/nurse-search/nurse-search-api-validation-error.png" alt="Nurse Search consulta vacía" width="200" /> | <img src="docs/screens/nurse-search/nurse-search-api-loading.png" alt="Nurse Search cargando" width="200" /> | <img src="docs/screens/nurse-search/nurse-search-api-no-results.png" alt="Nurse Search sin resultados" width="200" /> | <img src="docs/screens/nurse-search/nurse-search-api-unavailable.png" alt="Nurse Search servidor no disponible" width="200" /> |
 
 ---
 
@@ -193,11 +193,10 @@ graph TD
     App["App (app.component.html) - router-outlet"] --> Home["Home - WardShift signals"]
     App --> Login["Login - NurseService.login() + AuthService"]
     App --> List["NurseList - FilterShift + selectedNurse signals"]
-    App --> Search["NurseSearch - DEFAULT_QUERY ('An') + results computed"]
+    App --> Search["NurseSearch - NurseService.search() + results signal"]
 
     Model["models/nurse.model.ts - Nurse | ShiftType | NurseStatus"] --> Mock["mocks/nurses.mock.ts - MOCK_NURSES (10 registros)"]
     Mock --> List
-    Mock --> Search
     Styles["styles.css + public/nurse-logo.png - Tokens --ns-* e Identidad Visual"] -.-> App
 ```
 
@@ -246,33 +245,23 @@ flowchart TD
     ClearNurse --> DefaultView
 ```
 
-### 5.5. Diagrama de Flujo: Búsqueda Reactiva y Chips Dinámicos (`Nurse Search`)
+### 5.5. Diagrama de Flujo: Búsqueda contra la API (`Nurse Search`)
 
 ```mermaid
 flowchart TD
-    StartSearch(["Inicio: Usuario accede a /nurse-search"]) --> InitDefault["Cargar consulta por defecto searchTerm = 'An'"]
-    InitDefault --> ExecSearch["Ejecutar filtro reactivo sobre MOCK_NURSES"]
-    ExecSearch --> ResultsDef["Obtener 3 resultados: Ana, Antonio Garcia, Manuel Garcia"]
-    ResultsDef --> UserSearchAction{"Acción del Usuario"}
-
-    UserSearchAction -- "Escribir en caja de búsqueda" --> OnInput["onSearchChange(term)"]
-    UserSearchAction -- "Pulsar chip rápido ('An', 'Garcia', 'Lucia', 'Pablo')" --> ApplyChip["applySuggestion(query)"]
-    UserSearchAction -- "Pulsar botón 'Clear'" --> ClearInput["clearSearch(): searchTerm = ''"]
-
-    OnInput --> EvalQuery{"Evaluar searchTerm()"}
-    ApplyChip --> EvalQuery
-    ClearInput --> EvalQuery
-
-    EvalQuery -- "searchTerm está vacío" --> PromptState["Mostrar sugerencia inicial (@if !searchTerm)"]
-    EvalQuery -- "searchTerm tiene valor" --> FilterMocks["Filtrar MOCK_NURSES por nombre (case-insensitive)"]
-
-    FilterMocks --> CheckResults{"¿Coincidencias encontradas?"}
-    CheckResults -- "0 coincidencias" --> NoResultsState["Mostrar estado sin resultados (@else if) y botón 'Show sample results'"]
-    NoResultsState -- "Pulsar 'Show sample results'" --> InitDefault
-
-    CheckResults -- ">= 1 coincidencias" --> RenderResults["Mostrar contador de resultados y lista con @for"]
-    RenderResults --> ClickResult["Pulsar tarjeta de enfermero (selectNurse)"]
-    ClickResult --> ToggleAccordion["Expandir/contraer acordeón de detalles completos (@if)"]
+    Start(["Inicio: Usuario accede a /nurse-search"]) --> Empty["Estado inicial sin consulta"]
+    Empty -- "Escribir y pulsar 'Search'" --> Validate{"¿Consulta vacía?"}
+    Empty -- "Pulsar chip rápido" --> Api["NurseService.search() - GET /nurse/search?q="]
+    Validate -- "Sí" --> ShowError["Mostrar error de validación (@if)"]
+    ShowError --> Empty
+    Validate -- "No" --> Api
+    Api -- "200 con resultados" --> Results["Mostrar contador y lista con @for"]
+    Api -- "200 [] / 404" --> NoResults["Mostrar estado sin resultados"]
+    Api -- "Otro error" --> Failed["Mostrar error y 'Retry Search'"]
+    Failed -- "Retry Search" --> Api
+    Results -- "Pulsar tarjeta (selectNurse)" --> Details["Expandir o contraer detalles (@if)"]
+    Results -- "Clear" --> Empty
+    NoResults -- "Clear search" --> Empty
 ```
 
 ---

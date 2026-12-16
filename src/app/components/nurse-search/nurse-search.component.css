@@ -6,6 +6,7 @@
   margin: 0.2rem 0 0;
   font-size: 0.88rem;
   color: var(--ns-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .search-card {
@@ -44,6 +45,14 @@
 .search-field:focus-within {
   border-color: var(--ns-green-strong);
   background: var(--ns-surface);
+}
+
+.search-field--invalid {
+  border-color: var(--ns-danger);
+}
+
+.query-error {
+  margin: 0.45rem 0 0;
 }
 
 .search-icon {
@@ -169,6 +178,11 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
+}
+
+.detail-photo {
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 
 .result-details dd {
