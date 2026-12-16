@@ -240,4 +240,89 @@ describe('NurseList', () => {
     expect(message).toContain('HTTP 500');
     expect(message).not.toContain('<!DOCTYPE html>');
   });
+
+  it('should explain that the backend is unreachable on a network error', async () => {
+    httpMock.expectOne(endpoint).error(new ProgressEvent('error'));
+    await fixture.whenStable();
+
+    expect(
+      compiled.querySelector('[data-testid="nurse-list-error-message"]')?.textContent,
+    ).toContain('Unable to reach the hospital backend API');
+  });
+
+  it('should show the no-matches state and restore the roster when resetting the filter', async () => {
+    await flushNurses();
+
+    const filterInput = compiled.querySelector(
+      '[data-testid="quick-filter-input"]',
+    ) as HTMLInputElement;
+    filterInput.value = 'zzz';
+    filterInput.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('[data-testid="nurse-filter-empty"]')?.textContent).toContain(
+      'zzz',
+    );
+
+    (
+      compiled.querySelector('[data-testid="nurse-filter-empty"] button') as HTMLButtonElement
+    ).click();
+    await fixture.whenStable();
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(3);
+  });
+
+  it('should change the page size and go back to the first page', async () => {
+    await flushNurses(
+      Array.from({ length: 30 }, (_, index) => ({
+        id: index + 1,
+        name: `Nurse ${index + 1}`,
+        email: `nurse${index + 1}@hospital.com`,
+      })),
+    );
+    (compiled.querySelector('[data-testid="pagination-next"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(compiled.querySelector('[data-testid="nurse-card-25"]')).not.toBeNull();
+
+    const pageSize = compiled.querySelector('select') as HTMLSelectElement;
+    pageSize.value = '12';
+    pageSize.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(compiled.querySelectorAll('article.nurse-card').length).toBe(12);
+    expect(compiled.querySelector('[data-testid="nurse-card-1"]')).not.toBeNull();
+  });
+
+  it('should select a nurse with the keyboard', async () => {
+    await flushNurses();
+
+    compiled
+      .querySelector('[data-testid="nurse-card-2"]')
+      ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('[data-testid="selected-nurse-name"]')?.textContent).toContain(
+      'Carlos',
+    );
+  });
+
+  it('should copy the email of the selected nurse and confirm it', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+
+    try {
+      await flushNurses();
+      const copyButton = compiled.querySelector(
+        '[data-testid="copy-email-btn"]',
+      ) as HTMLButtonElement;
+      const initialText = copyButton.textContent;
+      copyButton.click();
+      await fixture.whenStable();
+
+      expect(writeText).toHaveBeenCalledWith('ana@hospital.com');
+      expect(copyButton.textContent).not.toBe(initialText);
+      expect(copyButton.textContent).toContain('Copied');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

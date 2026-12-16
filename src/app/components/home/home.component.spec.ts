@@ -66,4 +66,15 @@ describe('Home', () => {
       '23:00 – 07:00',
     );
   });
+
+  it('should return to the morning shift after the night shift', async () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const switchButton = compiled.querySelector('button.shift-cycle-btn') as HTMLButtonElement;
+
+    for (const shift of ['Afternoon', 'Night', 'Morning']) {
+      switchButton.click();
+      await fixture.whenStable();
+      expect(compiled.querySelector('[data-testid="shift-value"]')?.textContent).toContain(shift);
+    }
+  });
 });

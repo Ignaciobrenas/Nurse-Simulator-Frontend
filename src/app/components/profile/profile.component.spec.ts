@@ -313,4 +313,33 @@ describe('Profile', () => {
       'existing relational dependencies',
     );
   });
+
+  it('should explain that the backend is unreachable and keep the unsaved edits', async () => {
+    await loadAuthenticatedProfile();
+
+    typeInto('name', 'Clara Updated');
+    await submitForm();
+    httpMock.expectOne(nurseUrl).error(new ProgressEvent('error'));
+    await fixture.whenStable();
+
+    expect(query('[data-testid="profile-update-feedback"]').textContent).toContain(
+      'Unable to reach the hospital backend API',
+    );
+    expect(query<HTMLInputElement>('input[name="name"]').value).toBe('Clara Updated');
+    expect(authService.currentUser()?.name).toBe('Clara Nightingale');
+  });
+
+  it('should hide raw HTML error pages from the backend', async () => {
+    await loadAuthenticatedProfile();
+
+    await submitForm();
+    httpMock
+      .expectOne(nurseUrl)
+      .flush('<!DOCTYPE html><html></html>', { status: 500, statusText: 'Error' });
+    await fixture.whenStable();
+
+    const feedback = query('[data-testid="profile-update-feedback"]').textContent;
+    expect(feedback).toContain('HTTP 500');
+    expect(feedback).not.toContain('<!DOCTYPE');
+  });
 });
