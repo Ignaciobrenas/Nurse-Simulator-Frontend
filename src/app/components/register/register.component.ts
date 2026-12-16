@@ -4,6 +4,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { timer } from 'rxjs';
 import { Nurse } from '../../models/nurse.model';
+import { AuthService } from '../../services/auth.service';
 import { NurseApiError, NurseService } from '../../services/nurse.service';
 
 type RegisterStatus = 'idle' | 'pending' | 'success';
@@ -18,6 +19,7 @@ export const REDIRECT_DELAY_MS = 2500;
   templateUrl: './register.component.html',
 })
 export class Register {
+  protected readonly authService = inject(AuthService);
   private readonly nurseService = inject(NurseService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -25,6 +27,12 @@ export class Register {
   /** Same rules as NurseController::create(); the domain dot is required by PHP's email filter. */
   protected readonly emailPattern = '[^\\s@]+@[^\\s@]+\\.[^\\s@]+';
   protected readonly passwordPattern = '(?=.*[A-Za-z])(?=.*\\d).{8,}';
+
+  protected readonly steps = [
+    { title: 'Register the nurse', iconSrc: 'icons/record-add.svg' },
+    { title: 'Share the access details', iconSrc: 'icons/contact-email.svg' },
+    { title: 'The nurse signs in', iconSrc: 'icons/auth-security.svg' },
+  ];
 
   protected readonly name = signal('');
   protected readonly email = signal('');
@@ -37,6 +45,21 @@ export class Register {
   protected readonly registeredName = signal('');
 
   protected readonly passwordsMatch = computed(() => this.password() === this.confirmPassword());
+
+  /** Unsaved record shown in the preview card while the form is being filled in. */
+  protected readonly preview = computed(
+    () => new Nurse({ name: this.name().trim(), email: this.email().trim() }),
+  );
+
+  protected readonly passwordRules = computed(() => {
+    const password = this.password();
+    return [
+      { label: 'At least 8 characters', met: password.length >= 8 },
+      { label: 'Includes a letter', met: /[A-Za-z]/.test(password) },
+      { label: 'Includes a number', met: /\d/.test(password) },
+      { label: 'Both passwords match', met: password.length > 0 && this.passwordsMatch() },
+    ];
+  });
 
   protected togglePassword(): void {
     this.showPassword.update((visible) => !visible);
@@ -85,12 +108,12 @@ export class Register {
       case 0:
         return 'We could not reach the hospital server. Check your connection and try again.';
       case 409:
-        return 'Email already registered. Sign in or use a different email.';
+        return 'Email already registered to another nurse. Use a different email.';
       case 400:
       case 422:
-        return `Please review your details: ${error.message}.`;
+        return `Please review the nurse details: ${error.message}.`;
       default:
-        return 'The server could not create your account. Please try again later.';
+        return 'The server could not register the nurse. Please try again later.';
     }
   }
 }
