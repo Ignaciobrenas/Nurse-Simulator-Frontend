@@ -95,7 +95,7 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 ### 4.1. Home (`/home`) — Portal Principal y Selector de Turno
 
 - **Componente:** `Home` ([`home.component.html`](src/app/components/home/home.component.html) | [`home.component.ts`](src/app/components/home/home.component.ts))
-- **Funcionalidad:** presenta el turno activo de planta (`Morning`, `Afternoon`, `Night`) con actualización dinámica del horario e insignia (`Standard Duty` / `On-Call Guard`) mediante `selectShift()` y `cycleShift()`, además de las 3 tarjetas de navegación hacia `/login`, `/nurse-list` y `/nurse-search`.
+- **Funcionalidad:** presenta el turno activo de planta (`Morning`, `Afternoon`, `Night`) con actualización dinámica del horario e insignia (`Standard Duty` / `On-Call Guard`) mediante `selectShift()` y `cycleShift()`, además de las 4 tarjetas de navegación hacia `/register`, `/login`, `/nurse-list` y `/nurse-search`.
 - **Directivas:** `@switch (activeShift())`, `@for (shift of shifts; track shift)` y `@for (screen of screens; track screen.route)`.
 
 **Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
@@ -179,7 +179,9 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 ```mermaid
 flowchart LR
     Root["/ (root) & ** (fallback)"] -->|redirectTo| Home["/home - Home: Portal y Selector de Turno"]
-    Home <-->|RouterLink| Login["/login - Login: Acceso con la API"]
+    Home -->|RouterLink| Register["/register - Register: Alta con POST /nurse"]
+    Register <-->|RouterLink y redirección tras 201| Login["/login - Login: Acceso con la API"]
+    Home <-->|RouterLink| Login
     Home <-->|RouterLink| List["/nurse-list - NurseList: Directorio de Enfermeros"]
     Home <-->|RouterLink| Search["/nurse-search - NurseSearch: Búsqueda por Nombre"]
 ```
