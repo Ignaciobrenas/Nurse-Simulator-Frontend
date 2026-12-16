@@ -24,6 +24,14 @@ export class Home {
 
   protected readonly screens: ScreenCard[] = [
     {
+      title: 'Nurse Registration',
+      description: 'Create a nurse account with your name, email and password.',
+      route: '/register',
+      category: 'Sign up',
+      iconSrc: 'icons/crud-create.svg',
+      cta: 'Create Account',
+    },
+    {
       title: 'Nurse Login',
       description: 'Sign in with nurse credentials to verify staff access to the shift portal.',
       route: '/login',
