@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Nurse } from '../models/nurse.model';
 import { NurseApiError, NurseService } from './nurse.service';
@@ -223,5 +224,50 @@ describe('NurseService', () => {
     expect(caughtError).toBeInstanceOf(NurseApiError);
     expect((caughtError as NurseApiError).status).toBe(401);
     expect((caughtError as NurseApiError).message).toBe('Invalid credentials');
+  });
+
+  it.each([
+    ['getAll', () => service.getAll(), '/nurse/index', 500],
+    ['findByName', () => service.findByName('Zzz'), '/nurse/name/Zzz', 404],
+    ['search', () => service.search('Zzz'), '/nurse/search', 400],
+    ['create', () => service.create({ name: 'Ana', email: 'ana@hospital.com' }), '/nurse', 409],
+    ['update', () => service.update(5, { name: 'Ana', email: 'taken@h.com' }), '/nurse/5', 409],
+    ['delete', () => service.delete(5), '/nurse/5', 404],
+    ['login', () => service.login('Ana', 'wrong'), '/nurse/login', 401],
+  ] as [string, () => Observable<unknown>, string, number][])(
+    'should turn a failed %s request into a NurseApiError',
+    (_method, call, path, status) => {
+      let caughtError: unknown;
+      call().subscribe({ error: (error: unknown) => (caughtError = error) });
+
+      httpMock
+        .expectOne((request) => request.url === `${apiUrl}${path}`)
+        .flush({ error: 'Backend message' }, { status, statusText: 'Error' });
+
+      expect(caughtError).toBeInstanceOf(NurseApiError);
+      expect(caughtError).toMatchObject({ status, message: 'Backend message' });
+    },
+  );
+
+  it.each([
+    ['a JSON string', '{"error":"Nurse not found"}', 'Nurse not found'],
+    ['plain text', 'Service down', 'Service down'],
+  ])('should read the error message from %s', (_case, body, message) => {
+    let caughtError: unknown;
+    service.getById(1).subscribe({ error: (error: unknown) => (caughtError = error) });
+
+    httpMock.expectOne(`${apiUrl}/nurse/1`).flush(body, { status: 503, statusText: 'Error' });
+
+    expect(caughtError).toMatchObject({ status: 503, message });
+  });
+
+  it('should report status 0 when the API cannot be reached', () => {
+    let caughtError: unknown;
+    service.getAll().subscribe({ error: (error: unknown) => (caughtError = error) });
+
+    httpMock.expectOne(`${apiUrl}/nurse/index`).error(new ProgressEvent('error'));
+
+    expect(caughtError).toBeInstanceOf(NurseApiError);
+    expect((caughtError as NurseApiError).status).toBe(0);
   });
 });
