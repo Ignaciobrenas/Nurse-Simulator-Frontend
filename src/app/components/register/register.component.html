@@ -1,167 +1,308 @@
-<div class="register-page">
-  <div class="workspace">
-    <section class="register-card ns-card" aria-labelledby="register-title">
-      <header class="register-header">
-        <img src="icons/crud-create.svg" alt="" width="76" height="76" aria-hidden="true" />
-        <div>
-          <h1 id="register-title">Create your nurse account</h1>
-          <p class="muted">Register once, then sign in to open the staff directory.</p>
+<div class="workspace mgmt-workspace">
+  <section class="mgmt-hero" aria-labelledby="register-title">
+    <div class="mgmt-hero-top">
+      <div class="mgmt-hero-brand">
+        <div class="mgmt-hero-avatar">
+          <img src="icons/crud-create.svg" alt="" width="64" height="64" aria-hidden="true" />
         </div>
-      </header>
+        <div>
+          <span class="mgmt-eyebrow">
+            <span class="mgmt-live-dot" aria-hidden="true"></span>
+            Nursing Staff · Management Console
+          </span>
+          <h1 id="register-title" class="mgmt-title">Register a Nurse</h1>
+          <p class="mgmt-subtitle">
+            Add a new member to the nursing staff and prepare the access details they will use to
+            sign in.
+          </p>
+        </div>
+      </div>
 
-      @if (status() === 'success') {
-        <div class="ns-alert ns-alert--success" role="status" data-testid="register-success">
-          <img src="icons/alert-success.svg" alt="" width="38" height="38" aria-hidden="true" />
-          <span>
-            Account created for {{ registeredName() }}. Taking you to the login screen...
+      <div class="mgmt-hero-actions">
+        @if (authService.isLoggedIn()) {
+          <a class="mgmt-btn-mint" routerLink="/nurse-list">Nurse Directory</a>
+        }
+        <a class="mgmt-btn-glass" routerLink="/login" data-testid="login-link">Staff Login</a>
+      </div>
+    </div>
+
+    <ol class="mgmt-kpi-grid register-steps" aria-label="Registration steps">
+      @for (step of steps; track step.title) {
+        <li class="mgmt-kpi-tile">
+          <img [src]="step.iconSrc" alt="" width="36" height="36" aria-hidden="true" />
+          <div class="mgmt-kpi-meta">
+            <span class="mgmt-kpi-label">Step {{ $index + 1 }}</span>
+            <strong class="mgmt-kpi-value">{{ step.title }}</strong>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <div class="register-grid">
+    <aside class="ns-card inspector-card register-preview" aria-label="New staff record preview">
+      <div class="inspector-banner">
+        <span class="inspector-tag">New Staff Record</span>
+      </div>
+
+      <div class="inspector-profile">
+        <div class="inspector-avatar-wrap">
+          <img
+            class="preview-avatar"
+            src="icons/nurse-profile.svg"
+            alt=""
+            width="76"
+            height="76"
+            aria-hidden="true"
+          />
+          <span class="inspector-initials" data-testid="preview-initials">
+            {{ preview().initials }}
           </span>
         </div>
-        <a class="btn btn-primary" routerLink="/login" data-testid="go-to-login">Go to login</a>
+        <h2 class="inspection-name" data-testid="preview-name">
+          {{ preview().name || 'New nurse' }}
+        </h2>
+        @if (status() === 'success') {
+          <span class="status-pill status-pill--onduty">
+            <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
+            Registered
+          </span>
+        } @else {
+          <span class="status-pill preview-pending">Not registered yet</span>
+        }
+      </div>
+
+      <dl class="inspector-meta-list">
+        <div class="inspector-meta-row">
+          <img src="icons/contact-email.svg" alt="" width="30" height="30" aria-hidden="true" />
+          <div>
+            <dt class="eyebrow">Hospital Email</dt>
+            <dd class="item-value" data-testid="preview-email">
+              {{ preview().email || 'Pending' }}
+            </dd>
+          </div>
+        </div>
+        <div class="inspector-meta-row">
+          <img src="icons/auth-security.svg" alt="" width="30" height="30" aria-hidden="true" />
+          <div>
+            <dt class="eyebrow">Access</dt>
+            <dd class="item-value">The nurse can change the password later in their profile</dd>
+          </div>
+        </div>
+      </dl>
+    </aside>
+
+    <section class="ns-card register-panel" aria-labelledby="register-form-title">
+      @if (status() === 'success') {
+        <div class="register-done">
+          <img src="icons/alert-success.svg" alt="" width="96" height="96" aria-hidden="true" />
+          <div role="status" data-testid="register-success">
+            <h2 id="register-form-title">{{ registeredName() }} is now registered</h2>
+            <p class="muted">
+              Share the email and initial password with them. Opening the login screen...
+            </p>
+          </div>
+          <a class="btn btn-primary" routerLink="/login" data-testid="go-to-login">Go to login</a>
+        </div>
       } @else {
+        <div class="section-head">
+          <h2 id="register-form-title">Staff Details</h2>
+          <p>All fields are required. Each nurse needs their own hospital email.</p>
+        </div>
+
         @if (errorMessage(); as message) {
-          <div class="ns-alert ns-alert--danger" role="alert" data-testid="register-error">
+          <div
+            class="ns-alert ns-alert--danger register-alert"
+            role="alert"
+            data-testid="register-error"
+          >
             <img src="icons/alert-urgent.svg" alt="" width="38" height="38" aria-hidden="true" />
             <span>{{ message }}</span>
           </div>
         }
 
         <form class="ns-form" novalidate #registerForm="ngForm" (ngSubmit)="submit(registerForm)">
-          <div class="field">
-            <label class="field-label" for="register-name">Full name</label>
-            <input
-              id="register-name"
-              type="text"
-              name="name"
-              class="field-input"
-              autocomplete="name"
-              aria-describedby="register-name-error"
-              maxlength="255"
-              pattern=".*\S.*"
-              required
-              #nameField="ngModel"
-              [(ngModel)]="name"
-              [class.invalid]="submitted() && nameField.invalid"
-              [attr.aria-invalid]="submitted() && nameField.invalid"
-            />
-            @if (submitted() && nameField.invalid) {
-              <span id="register-name-error" class="field-error" data-testid="name-error">
-                Full name is required.
-              </span>
-            }
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="register-email">Email</label>
-            <input
-              id="register-email"
-              type="email"
-              name="email"
-              class="field-input"
-              autocomplete="username"
-              placeholder="e.g. name@example.com"
-              aria-describedby="register-email-error"
-              maxlength="255"
-              email
-              required
-              #emailField="ngModel"
-              [pattern]="emailPattern"
-              [(ngModel)]="email"
-              [class.invalid]="submitted() && emailField.invalid"
-              [attr.aria-invalid]="submitted() && emailField.invalid"
-            />
-            @if (submitted() && emailField.invalid) {
-              <span id="register-email-error" class="field-error" data-testid="email-error">
-                @if (emailField.hasError('required')) {
-                  Email is required.
-                } @else {
-                  Enter a valid email address.
-                }
-              </span>
-            }
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="register-password">Password</label>
-            <span class="password-wrap">
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="register-name">Full name</label>
               <input
-                id="register-password"
-                name="password"
+                id="register-name"
+                type="text"
+                name="name"
+                class="field-input"
+                autocomplete="off"
+                placeholder="e.g. Clara Nightingale"
+                aria-describedby="register-name-error"
+                maxlength="255"
+                pattern=".*\S.*"
+                required
+                #nameField="ngModel"
+                [(ngModel)]="name"
+                [class.invalid]="submitted() && nameField.invalid"
+                [attr.aria-invalid]="submitted() && nameField.invalid"
+              />
+              @if (submitted() && nameField.invalid) {
+                <span id="register-name-error" class="field-error" data-testid="name-error">
+                  Full name is required.
+                </span>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="register-email">Hospital email</label>
+              <input
+                id="register-email"
+                type="email"
+                name="email"
+                class="field-input"
+                autocomplete="off"
+                placeholder="e.g. clara@hospital.com"
+                aria-describedby="register-email-error"
+                maxlength="255"
+                email
+                required
+                #emailField="ngModel"
+                [pattern]="emailPattern"
+                [(ngModel)]="email"
+                [class.invalid]="submitted() && emailField.invalid"
+                [attr.aria-invalid]="submitted() && emailField.invalid"
+              />
+              @if (submitted() && emailField.invalid) {
+                <span id="register-email-error" class="field-error" data-testid="email-error">
+                  @if (emailField.hasError('required')) {
+                    Email is required.
+                  } @else {
+                    Enter a valid email address.
+                  }
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="register-password">Initial password</label>
+              <span class="password-wrap">
+                <input
+                  id="register-password"
+                  name="password"
+                  class="field-input"
+                  autocomplete="new-password"
+                  aria-describedby="register-password-error register-password-rules"
+                  required
+                  #passwordField="ngModel"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  [pattern]="passwordPattern"
+                  [(ngModel)]="password"
+                  [class.invalid]="submitted() && passwordField.invalid"
+                  [attr.aria-invalid]="submitted() && passwordField.invalid"
+                />
+                <button
+                  type="button"
+                  class="toggle-btn link-btn"
+                  data-testid="toggle-password"
+                  [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'"
+                  (click)="togglePassword()"
+                >
+                  {{ showPassword() ? 'Hide' : 'Show' }}
+                </button>
+              </span>
+              @if (submitted() && passwordField.invalid) {
+                <span id="register-password-error" class="field-error" data-testid="password-error">
+                  @if (passwordField.hasError('required')) {
+                    Password is required.
+                  } @else {
+                    Password must have at least 8 characters, including a letter and a number.
+                  }
+                </span>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="register-confirm-password">Confirm password</label>
+              <input
+                id="register-confirm-password"
+                name="confirmPassword"
                 class="field-input"
                 autocomplete="new-password"
-                aria-describedby="register-password-hint register-password-error"
+                aria-describedby="register-confirm-password-error"
                 required
-                #passwordField="ngModel"
+                #confirmField="ngModel"
                 [type]="showPassword() ? 'text' : 'password'"
-                [pattern]="passwordPattern"
-                [(ngModel)]="password"
-                [class.invalid]="submitted() && passwordField.invalid"
-                [attr.aria-invalid]="submitted() && passwordField.invalid"
+                [(ngModel)]="confirmPassword"
+                [class.invalid]="submitted() && (confirmField.invalid || !passwordsMatch())"
+                [attr.aria-invalid]="submitted() && (confirmField.invalid || !passwordsMatch())"
               />
-              <button
-                type="button"
-                class="toggle-btn link-btn"
-                data-testid="toggle-password"
-                [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'"
-                (click)="togglePassword()"
-              >
-                {{ showPassword() ? 'Hide' : 'Show' }}
-              </button>
-            </span>
-            @if (submitted() && passwordField.invalid) {
-              <span id="register-password-error" class="field-error" data-testid="password-error">
-                @if (passwordField.hasError('required')) {
-                  Password is required.
-                } @else {
-                  Password must have at least 8 characters, including a letter and a number.
-                }
-              </span>
-            } @else {
-              <span id="register-password-hint" class="field-hint">
-                At least 8 characters, including a letter and a number.
-              </span>
-            }
+              @if (submitted() && (confirmField.invalid || !passwordsMatch())) {
+                <span
+                  id="register-confirm-password-error"
+                  class="field-error"
+                  data-testid="confirm-password-error"
+                >
+                  @if (confirmField.hasError('required')) {
+                    Repeat the password.
+                  } @else {
+                    Passwords do not match.
+                  }
+                </span>
+              }
+            </div>
           </div>
 
-          <div class="field">
-            <label class="field-label" for="register-confirm-password">Confirm password</label>
-            <input
-              id="register-confirm-password"
-              name="confirmPassword"
-              class="field-input"
-              autocomplete="new-password"
-              aria-describedby="register-confirm-password-error"
-              required
-              #confirmField="ngModel"
-              [type]="showPassword() ? 'text' : 'password'"
-              [(ngModel)]="confirmPassword"
-              [class.invalid]="submitted() && (confirmField.invalid || !passwordsMatch())"
-              [attr.aria-invalid]="submitted() && (confirmField.invalid || !passwordsMatch())"
-            />
-            @if (submitted() && (confirmField.invalid || !passwordsMatch())) {
-              <span
-                id="register-confirm-password-error"
-                class="field-error"
-                data-testid="confirm-password-error"
-              >
-                @if (confirmField.hasError('required')) {
-                  Repeat your password.
-                } @else {
-                  Passwords do not match.
+          <ul id="register-password-rules" class="password-rules" aria-label="Password rules">
+            @for (rule of passwordRules(); track rule.label) {
+              <li class="password-rule" [class.password-rule--met]="rule.met">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  aria-hidden="true"
+                >
+                  @if (rule.met) {
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m5 12.5 4.5 4.5L19 7.5"
+                    />
+                  } @else {
+                    <circle cx="12" cy="12" r="6" />
+                  }
+                </svg>
+                {{ rule.label }}
+                @if (rule.met) {
+                  <span class="visually-hidden">(done)</span>
                 }
-              </span>
+              </li>
             }
-          </div>
+          </ul>
 
-          <button type="submit" class="btn btn-primary" [disabled]="status() === 'pending'">
-            {{ status() === 'pending' ? 'Creating account...' : 'Create account' }}
-          </button>
+          <div class="register-actions">
+            <button
+              type="submit"
+              class="ns-crud-btn ns-crud-btn--create"
+              [disabled]="status() === 'pending'"
+            >
+              {{ status() === 'pending' ? 'Registering...' : 'Register Nurse' }}
+            </button>
+          </div>
         </form>
-
-        <p class="login-hint">
-          Already have an account?
-          <a routerLink="/login" data-testid="login-link">Sign in</a>
-        </p>
       }
     </section>
+  </div>
+
+  <div class="navigation-footer">
+    <a routerLink="/home" class="nav-back-btn">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+      </svg>
+      Back to Home
+    </a>
   </div>
 </div>

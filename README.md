@@ -179,7 +179,7 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 ```mermaid
 flowchart LR
     Root["/ (root) & ** (fallback)"] -->|redirectTo| Home["/home - Home: Portal y Selector de Turno"]
-    Home -->|RouterLink| Register["/register - Register: Alta con POST /nurse"]
+    Home -->|RouterLink| Register["/register - Register: Alta de personal con POST /nurse"]
     Register <-->|RouterLink y redirección tras 201| Login["/login - Login: Acceso con la API"]
     Home <-->|RouterLink| Login
     Home <-->|RouterLink| List["/nurse-list - NurseList: Directorio de Enfermeros"]

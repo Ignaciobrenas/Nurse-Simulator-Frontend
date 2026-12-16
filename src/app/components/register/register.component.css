@@ -2,34 +2,48 @@
   display: block;
 }
 
-.register-card {
+.register-steps {
+  padding-inline: 0;
+  margin-block-end: 0;
+  list-style: none;
+}
+
+.register-grid {
   display: grid;
-  gap: 1.25rem;
-  max-inline-size: 600px;
-  margin-inline: auto;
-  padding: 2rem;
-  border-radius: var(--ns-radius-lg);
-  box-shadow: var(--ns-shadow-md);
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-block-start: 1.5rem;
 }
 
-.register-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.preview-avatar {
+  display: block;
+  border-radius: 50%;
 }
 
-.register-header img {
-  flex-shrink: 0;
+.inspection-name {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
-h1 {
-  margin: 0 0 0.4rem;
-  font-size: 1.5rem;
-  line-height: 1.2;
+.preview-pending {
+  background: var(--ns-surface-muted);
+  color: var(--ns-text-muted);
 }
 
-.register-header p {
-  margin: 0;
+.register-panel {
+  padding: 1.65rem;
+}
+
+.register-alert {
+  margin-block-end: 1.15rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem 1.25rem;
 }
 
 .password-wrap {
@@ -37,7 +51,7 @@ h1 {
 }
 
 .password-wrap .field-input {
-  padding-inline-end: 4rem;
+  padding-inline-end: 4.25rem;
 }
 
 .toggle-btn {
@@ -47,21 +61,79 @@ h1 {
   transform: translateY(-50%);
 }
 
-.login-hint {
+.password-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
   margin: 0;
-  padding-block-start: 1rem;
-  border-block-start: 1px dashed var(--ns-border);
-  font-size: 0.88rem;
+  padding: 0.8rem 1rem;
+  list-style: none;
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-surface-muted);
+}
+
+.password-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
   color: var(--ns-text-muted);
 }
 
-.login-hint a {
-  color: var(--ns-green-strong);
-  font-weight: 600;
+.password-rule svg {
+  inline-size: 16px;
+  block-size: 16px;
 }
 
-@media (max-width: 480px) {
-  .register-card {
-    padding: 1.25rem;
+.password-rule--met {
+  font-weight: 600;
+  color: var(--ns-green-strong);
+}
+
+.register-actions {
+  margin-block-start: 0.35rem;
+}
+
+.register-done {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.register-done h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.register-done p {
+  margin: 0.4rem 0 0;
+}
+
+@media (max-width: 860px) {
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* The form comes first once the columns stack. */
+  .register-preview {
+    order: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .mgmt-hero-brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Keeps the form close to the top on phones. */
+  .register-steps {
+    display: none;
   }
 }
