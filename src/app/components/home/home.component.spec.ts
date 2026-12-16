@@ -21,7 +21,7 @@ describe('Home', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the brand wordmark and all 3 module links', () => {
+  it('should render the brand wordmark and all 4 module links', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const wordmark = compiled.querySelector('img.ns-wordmark') as HTMLImageElement | null;
     expect(wordmark?.getAttribute('src')).toBe('nurse-logo-wordmark.svg');
@@ -29,7 +29,7 @@ describe('Home', () => {
     const links = Array.from(compiled.querySelectorAll('a.module-card')).map((el) =>
       el.getAttribute('href'),
     );
-    expect(links).toEqual(['/login', '/nurse-list', '/nurse-search']);
+    expect(links).toEqual(['/register', '/login', '/nurse-list', '/nurse-search']);
   });
 
   it('should update the visible shift and schedule note on click', async () => {

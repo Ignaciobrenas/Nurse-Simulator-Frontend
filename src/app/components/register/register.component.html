@@ -1,0 +1,167 @@
+<div class="register-page">
+  <div class="workspace">
+    <section class="register-card ns-card" aria-labelledby="register-title">
+      <header class="register-header">
+        <img src="icons/crud-create.svg" alt="" width="76" height="76" aria-hidden="true" />
+        <div>
+          <h1 id="register-title">Create your nurse account</h1>
+          <p class="muted">Register once, then sign in to open the staff directory.</p>
+        </div>
+      </header>
+
+      @if (status() === 'success') {
+        <div class="ns-alert ns-alert--success" role="status" data-testid="register-success">
+          <img src="icons/alert-success.svg" alt="" width="38" height="38" aria-hidden="true" />
+          <span>
+            Account created for {{ registeredName() }}. Taking you to the login screen...
+          </span>
+        </div>
+        <a class="btn btn-primary" routerLink="/login" data-testid="go-to-login">Go to login</a>
+      } @else {
+        @if (errorMessage(); as message) {
+          <div class="ns-alert ns-alert--danger" role="alert" data-testid="register-error">
+            <img src="icons/alert-urgent.svg" alt="" width="38" height="38" aria-hidden="true" />
+            <span>{{ message }}</span>
+          </div>
+        }
+
+        <form class="ns-form" novalidate #registerForm="ngForm" (ngSubmit)="submit(registerForm)">
+          <div class="field">
+            <label class="field-label" for="register-name">Full name</label>
+            <input
+              id="register-name"
+              type="text"
+              name="name"
+              class="field-input"
+              autocomplete="name"
+              aria-describedby="register-name-error"
+              maxlength="255"
+              pattern=".*\S.*"
+              required
+              #nameField="ngModel"
+              [(ngModel)]="name"
+              [class.invalid]="submitted() && nameField.invalid"
+              [attr.aria-invalid]="submitted() && nameField.invalid"
+            />
+            @if (submitted() && nameField.invalid) {
+              <span id="register-name-error" class="field-error" data-testid="name-error">
+                Full name is required.
+              </span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="register-email">Email</label>
+            <input
+              id="register-email"
+              type="email"
+              name="email"
+              class="field-input"
+              autocomplete="username"
+              placeholder="e.g. name@example.com"
+              aria-describedby="register-email-error"
+              maxlength="255"
+              email
+              required
+              #emailField="ngModel"
+              [pattern]="emailPattern"
+              [(ngModel)]="email"
+              [class.invalid]="submitted() && emailField.invalid"
+              [attr.aria-invalid]="submitted() && emailField.invalid"
+            />
+            @if (submitted() && emailField.invalid) {
+              <span id="register-email-error" class="field-error" data-testid="email-error">
+                @if (emailField.hasError('required')) {
+                  Email is required.
+                } @else {
+                  Enter a valid email address.
+                }
+              </span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="register-password">Password</label>
+            <span class="password-wrap">
+              <input
+                id="register-password"
+                name="password"
+                class="field-input"
+                autocomplete="new-password"
+                aria-describedby="register-password-hint register-password-error"
+                required
+                #passwordField="ngModel"
+                [type]="showPassword() ? 'text' : 'password'"
+                [pattern]="passwordPattern"
+                [(ngModel)]="password"
+                [class.invalid]="submitted() && passwordField.invalid"
+                [attr.aria-invalid]="submitted() && passwordField.invalid"
+              />
+              <button
+                type="button"
+                class="toggle-btn link-btn"
+                data-testid="toggle-password"
+                [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'"
+                (click)="togglePassword()"
+              >
+                {{ showPassword() ? 'Hide' : 'Show' }}
+              </button>
+            </span>
+            @if (submitted() && passwordField.invalid) {
+              <span id="register-password-error" class="field-error" data-testid="password-error">
+                @if (passwordField.hasError('required')) {
+                  Password is required.
+                } @else {
+                  Password must have at least 8 characters, including a letter and a number.
+                }
+              </span>
+            } @else {
+              <span id="register-password-hint" class="field-hint">
+                At least 8 characters, including a letter and a number.
+              </span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="register-confirm-password">Confirm password</label>
+            <input
+              id="register-confirm-password"
+              name="confirmPassword"
+              class="field-input"
+              autocomplete="new-password"
+              aria-describedby="register-confirm-password-error"
+              required
+              #confirmField="ngModel"
+              [type]="showPassword() ? 'text' : 'password'"
+              [(ngModel)]="confirmPassword"
+              [class.invalid]="submitted() && (confirmField.invalid || !passwordsMatch())"
+              [attr.aria-invalid]="submitted() && (confirmField.invalid || !passwordsMatch())"
+            />
+            @if (submitted() && (confirmField.invalid || !passwordsMatch())) {
+              <span
+                id="register-confirm-password-error"
+                class="field-error"
+                data-testid="confirm-password-error"
+              >
+                @if (confirmField.hasError('required')) {
+                  Repeat your password.
+                } @else {
+                  Passwords do not match.
+                }
+              </span>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="status() === 'pending'">
+            {{ status() === 'pending' ? 'Creating account...' : 'Create account' }}
+          </button>
+        </form>
+
+        <p class="login-hint">
+          Already have an account?
+          <a routerLink="/login" data-testid="login-link">Sign in</a>
+        </p>
+      }
+    </section>
+  </div>
+</div>

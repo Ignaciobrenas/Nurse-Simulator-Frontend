@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+
+.register-card {
+  display: grid;
+  gap: 1.25rem;
+  max-inline-size: 600px;
+  margin-inline: auto;
+  padding: 2rem;
+  border-radius: var(--ns-radius-lg);
+  box-shadow: var(--ns-shadow-md);
+}
+
+.register-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.register-header img {
+  flex-shrink: 0;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.register-header p {
+  margin: 0;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .field-input {
+  padding-inline-end: 4rem;
+}
+
+.toggle-btn {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.login-hint {
+  margin: 0;
+  padding-block-start: 1rem;
+  border-block-start: 1px dashed var(--ns-border);
+  font-size: 0.88rem;
+  color: var(--ns-text-muted);
+}
+
+.login-hint a {
+  color: var(--ns-green-strong);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 1.25rem;
+  }
+}
