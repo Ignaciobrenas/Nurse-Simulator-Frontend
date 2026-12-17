@@ -1,124 +1,262 @@
 <div class="hospital-home">
-  <div class="workspace">
-    <section class="brand-banner ns-card" aria-label="NurseSimulator brand welcome">
-      <h1 class="visually-hidden">Nurse Simulator — Hospital Nursing Staff Portal</h1>
-      <img
-        class="ns-wordmark"
-        src="nurse-logo-wordmark.svg"
-        alt="NurseSimulator Official Brand Wordmark"
-        height="58"
-      />
-      <p class="banner-copy">
-        Centralized clinical workspace for nursing shift handovers, staff roster inspection, and
-        role-based ward operations.
-      </p>
-      <span class="unit-badge">
-        <img src="icons/notification-bell.svg" alt="" width="24" height="24" aria-hidden="true" />
-        Nursing Station · Active
-      </span>
-    </section>
+  <app-home-search-bar
+    [results]="searchResults()"
+    [isSearching]="isSearching()"
+    [errorMessage]="searchError()"
+    [isLoggedIn]="isLoggedIn()"
+    (queryChange)="onHomeSearchQueryChange($event)"
+    (searchSubmit)="onHomeSearchSubmit($event)"
+    (searchClear)="onHomeSearchClear()"
+    (retryRequested)="onHomeSearchSubmit($event)"
+    (nurseSelected)="openDialog('inspect', $event)"
+  />
 
-    <section class="shift-card ns-card ns-card--accent" aria-label="Ward shift status">
-      <div class="shift-lead">
-        <img
-          class="shift-mascot"
-          [src]="activeShift() === 'Night' ? 'icons/alert-urgent.svg' : 'icons/shift-schedule.svg'"
-          alt=""
-          width="68"
-          height="68"
-          aria-hidden="true"
-        />
+  <div class="workspace mgmt-workspace">
+    <h1 class="visually-hidden">Nurse Simulator — Hospital Nursing Staff Portal</h1>
 
-        <div class="shift-details">
-          <span class="eyebrow">Current Ward Shift</span>
-          <div class="shift-title-row">
-            <h2 class="shift-value" data-testid="shift-value">{{ activeShift() }} Shift</h2>
-            <span
-              class="status-pill"
-              [class.status-pill--onduty]="activeShift() !== 'Night'"
-              [class.status-pill--night]="activeShift() === 'Night'"
-            >
-              {{ activeShift() === 'Night' ? 'On-Call Guard' : 'Standard Duty' }}
-            </span>
-          </div>
+    @if (deleteSuccessMessage(); as successMsg) {
+      <div class="ns-alert ns-alert--success h-fb" role="status" data-testid="home-delete-success">
+        <img src="icons/alert-success.svg" alt="" width="34" height="34" aria-hidden="true" />
+        <span class="h-ft">{{ successMsg }}</span>
+        <button
+          type="button"
+          class="h-fd"
+          aria-label="Dismiss notification"
+          (click)="deleteSuccessMessage.set(null)"
+        >
+          ×
+        </button>
+      </div>
+    }
 
-          @switch (activeShift()) {
-            @case ('Morning') {
-              <p class="shift-note" data-testid="shift-note">
-                Schedule: 07:00 – 15:00 · Primary care, medication rounds, and outpatient intake.
-              </p>
-            }
-            @case ('Afternoon') {
-              <p class="shift-note" data-testid="shift-note">
-                Schedule: 15:00 – 23:00 · Floor shift handover and inpatient care follow-up.
-              </p>
-            }
-            @case ('Night') {
-              <p class="shift-note" data-testid="shift-note">
-                Schedule: 23:00 – 07:00 · Night ward monitoring and emergency guard rotation.
-              </p>
-            }
+    <section class="mgmt-hero h-hero" aria-labelledby="hero-heading">
+      <div class="h-grid">
+        <div class="h-copy">
+          <span class="mgmt-eyebrow">
+            <span class="mgmt-live-dot" aria-hidden="true"></span>
+            {{
+              currentUser()
+                ? 'Nursing Station · Active Session #' + currentUser()!.id
+                : 'Hospital Staff Portal · Sign In Required'
+            }}
+          </span>
+
+          @if (currentUser(); as nurse) {
+            <h2 id="hero-heading" class="h-title" data-testid="session-user-name">
+              {{ greeting }}, <span class="h-acc">{{ nurse.name }}</span>
+            </h2>
+            <p class="mgmt-subtitle">
+              Manage your clinical team from one hub: search staff above, register or remove nurses,
+              and browse the live directory below.
+            </p>
+            <div class="mgmt-hero-actions">
+              <a class="mgmt-btn-mint" routerLink="/register" data-testid="session-add-nurse-cta">
+                + Add Nurse
+              </a>
+              <button
+                type="button"
+                class="mgmt-btn-glass h-del"
+                [disabled]="isLoadingNurses() || nurses().length === 0"
+                data-testid="session-delete-nurse-btn"
+                (click)="openDialog('pick-delete')"
+              >
+                Delete Nurse
+              </button>
+              <a class="mgmt-btn-glass" routerLink="/nurse-list" data-testid="session-list-link">
+                Full Directory
+              </a>
+              <a class="mgmt-btn-glass" routerLink="/profile" data-testid="session-profile-link">
+                My Profile
+              </a>
+            </div>
+          } @else {
+            <h2 id="hero-heading" class="h-title">
+              Hospital nursing care, <span class="h-acc">organized in one place.</span>
+            </h2>
+            <p class="mgmt-subtitle">
+              Sign in with your nursing credentials to add or remove staff, search in real time,
+              inspect colleagues and manage your profile.
+            </p>
+            <div class="mgmt-hero-actions">
+              <a class="mgmt-btn-mint" routerLink="/login" data-testid="guest-login-cta">
+                Staff Login
+              </a>
+            </div>
           }
         </div>
-      </div>
 
-      <div class="shift-controls">
-        <div class="shift-tabs" role="group" aria-label="Select ward shift">
-          @for (shift of shifts; track shift) {
-            <button
-              type="button"
-              class="shift-tab"
-              [class.shift-tab--active]="activeShift() === shift"
-              (click)="selectShift(shift)"
-            >
-              {{ shift }}
-            </button>
-          }
-        </div>
-
-        <button type="button" class="shift-cycle-btn" (click)="cycleShift()">Switch Shift</button>
-      </div>
-    </section>
-
-    <section class="modules-section" aria-label="Application screens">
-      <div class="section-head">
-        <h2>Nursing Modules</h2>
-        <p>Select a module to open the corresponding hospital view.</p>
-      </div>
-
-      <div class="modules-grid">
-        @for (screen of screens; track screen.route) {
-          <a class="module-card ns-card ns-card--interactive" [routerLink]="screen.route">
-            <div class="module-top">
+        <div>
+          @if (currentUser(); as nurse) {
+            <div class="h-card" data-testid="home-session-summary">
+              <span class="h-clip" aria-hidden="true"></span>
+              <div class="h-av">
+                <img
+                  [src]="nurse.profileImageUrl"
+                  [alt]="nurse.name + ' profile image'"
+                  width="72"
+                  height="72"
+                  data-testid="session-avatar"
+                />
+                <span class="session-initials" aria-hidden="true">{{ nurse.initials }}</span>
+              </div>
+              <strong class="h-nm">{{ nurse.name }}</strong>
+              <span class="h-em" data-testid="session-user-email">{{ nurse.email }}</span>
+              <span class="status-pill status-pill--onduty">
+                <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
+                Verified Nursing Staff
+              </span>
+              <button type="button" class="h-out" data-testid="home-logout-btn" (click)="logout()">
+                Sign Out
+              </button>
+            </div>
+          } @else {
+            <div class="h-card" data-testid="home-guest-banner">
               <img
-                class="module-icon-svg"
-                [src]="screen.iconSrc"
+                class="h-ill"
+                src="nurse-list.svg"
                 alt=""
-                width="54"
-                height="54"
+                width="104"
+                height="104"
+                fetchpriority="high"
                 aria-hidden="true"
               />
-              <span class="module-category">{{ screen.category }}</span>
+              <ul class="h-feats" role="list">
+                @for (feature of heroFeatures; track feature.label) {
+                  <li>
+                    <img [src]="feature.iconSrc" alt="" width="24" height="24" aria-hidden="true" />
+                    {{ feature.label }}
+                  </li>
+                }
+              </ul>
             </div>
+          }
+        </div>
+      </div>
 
-            <h3>{{ screen.title }}</h3>
-            <p class="module-desc">{{ screen.description }}</p>
-
-            <span class="module-cta">
-              {{ screen.cta }}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                aria-hidden="true"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </span>
-          </a>
+      <div class="mgmt-kpi-grid" aria-label="Hospital portal summary metrics">
+        @for (tile of kpiTiles(); track tile.label) {
+          <div class="mgmt-kpi-tile">
+            <img [src]="tile.icon" alt="" width="34" height="34" aria-hidden="true" />
+            <div class="mgmt-kpi-meta">
+              <span class="mgmt-kpi-label">{{ tile.label }}</span>
+              <strong class="mgmt-kpi-value" [attr.data-testid]="tile.testId">
+                {{ tile.value }}
+              </strong>
+            </div>
+          </div>
         }
       </div>
     </section>
+
+    <section class="ns-card h-flow" aria-labelledby="flow-heading" data-testid="home-flow-strip">
+      <div class="h-fh">
+        <div>
+          <span class="eyebrow">Navigation Flow</span>
+          <h2 id="flow-heading">Hospital Access Journey</h2>
+        </div>
+        <span class="unit-badge">
+          {{ isLoggedIn() ? 'Workspace Unlocked' : 'Sign In Required' }}
+        </span>
+      </div>
+
+      <ol class="flow-list">
+        @for (item of flowSteps; track item.step) {
+          <li
+            class="flow-item"
+            [class.flow-item--done]="isStepDone(item)"
+            [class.flow-item--active]="isStepActive(item)"
+            [attr.aria-current]="isStepActive(item) ? 'step' : null"
+          >
+            <span class="f-num" aria-hidden="true">
+              {{ isStepDone(item) ? '✓' : item.step }}
+            </span>
+            <span class="f-cp">
+              <strong>{{ item.label }}</strong>
+              <span>{{ item.detail }}</span>
+            </span>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="modules-heading">
+      <div class="section-head">
+        <span class="eyebrow">{{ isLoggedIn() ? 'Quick Workspace' : 'Staff Access' }}</span>
+        <h2 id="modules-heading" data-testid="modules-heading">
+          {{ isLoggedIn() ? 'Clinical Workspace Modules' : 'Sign In to Continue' }}
+        </h2>
+        <p>
+          {{
+            isLoggedIn()
+              ? 'One-click access to register staff, search nurses, open the full directory or update your profile.'
+              : 'Authenticate with your hospital credentials to unlock all clinical nursing tools.'
+          }}
+        </p>
+      </div>
+
+      <div
+        class="m-grid"
+        [attr.data-testid]="isLoggedIn() ? 'authenticated-modules-grid' : 'guest-modules-grid'"
+      >
+        @for (card of isLoggedIn() ? authenticatedCards : guestCards; track card.route) {
+          <a
+            class="module-card ns-card ns-card--interactive"
+            [routerLink]="card.route"
+            [attr.data-testid]="card.testId"
+          >
+            <article class="m-bd">
+              <div class="m-top">
+                <span class="m-ic">
+                  <img [src]="card.iconSrc" alt="" width="36" height="36" aria-hidden="true" />
+                </span>
+                <span class="status-pill status-pill--count">{{ card.category }}</span>
+              </div>
+              <h3>{{ card.title }}</h3>
+              <p class="m-desc">{{ card.description }}</p>
+              <span class="m-cta">{{ card.cta }} →</span>
+            </article>
+          </a>
+        }
+      </div>
+
+      @if (!isLoggedIn()) {
+        <div
+          class="ns-alert ns-alert--warning h-note"
+          role="alert"
+          data-testid="protected-routes-note"
+        >
+          <img src="icons/auth-security.svg" alt="" width="34" height="34" aria-hidden="true" />
+          <span>
+            <strong>Authentication required:</strong> You must sign in to add or delete nurses, view
+            the Nurse List, search staff or manage your profile.
+          </span>
+        </div>
+      }
+    </section>
+
+    <app-home-nurse-preview
+      [nurses]="nurses()"
+      [isLoading]="isLoadingNurses()"
+      [errorMessage]="nursesError()"
+      [isLoggedIn]="isLoggedIn()"
+      [currentUserId]="currentUser()?.id ?? null"
+      (nurseSelected)="openDialog('inspect', $event)"
+      (nurseDeleteRequested)="openDialog('delete', $event)"
+      (deletePickerRequested)="openDialog('pick-delete')"
+      (refreshRequested)="loadNurses()"
+    />
   </div>
+
+  <app-home-nurse-dialog
+    [isOpen]="dialogOpen()"
+    [mode]="dialogMode()"
+    [nurse]="inspectedNurse()"
+    [nurses]="nurses()"
+    [currentUserId]="currentUser()?.id ?? null"
+    [isDeleting]="isDeletingNurse()"
+    [deleteError]="deleteError()"
+    (nursePicked)="openDialog('delete', $event)"
+    (deleteConfirmed)="confirmNurseDelete($event)"
+    (closed)="closeNurseDialog()"
+  />
 </div>
