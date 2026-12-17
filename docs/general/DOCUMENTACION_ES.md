@@ -430,7 +430,7 @@ Todas las Pull Requests están fusionadas en `staging`.
 
 #### Integración continua del frontend (`#29`)
 
-Cada `push` y Pull Request a `staging` o `main` ejecuta tres workflows de GitHub Actions sobre Node.js 24:
+Este issue añade tres workflows de GitHub Actions, que se ejecutan sobre Node.js 24 en cada `push` y Pull Request a `staging` o `main`:
 
 | Workflow | Comprobación |
 | :--- | :--- |
