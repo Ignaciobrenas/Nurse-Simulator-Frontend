@@ -1,0 +1,252 @@
+<section
+  class="np-sec"
+  aria-labelledby="home-nurse-preview-heading"
+  data-testid="home-nurse-preview"
+>
+  <div class="np-hd">
+    <div>
+      <div class="np-ey">
+        <span class="eyebrow">Nurse List · Live Hospital Roster</span>
+        <span class="np-pill" data-testid="home-nurse-preview-count">
+          {{
+            !isLoggedIn()
+              ? 'Sign In Required'
+              : isLoading()
+                ? 'Syncing…'
+                : 'Showing ' + previewNurses().length + ' of ' + totalCount()
+          }}
+        </span>
+      </div>
+      <h2 id="home-nurse-preview-heading" class="np-t">Registered Nursing Staff</h2>
+      <p class="np-sub">
+        {{
+          isLoggedIn()
+            ? 'Quick snapshot of registered nurses. Inspect records, remove staff entries, or open the complete directory.'
+            : 'Sign in with your hospital staff credentials to view the Nurse List, add nurses, or remove staff records.'
+        }}
+      </p>
+    </div>
+
+    @if (isLoggedIn()) {
+      <div class="np-act">
+        <a
+          routerLink="/register"
+          class="btn btn-primary np-ab"
+          data-testid="home-preview-add-nurse"
+        >
+          + Add Nurse
+        </a>
+        @if (totalCount() > 0) {
+          <button
+            type="button"
+            class="btn btn-danger np-ab"
+            data-testid="home-preview-delete-picker-btn"
+            (click)="deletePickerRequested.emit()"
+          >
+            Delete Nurse
+          </button>
+        }
+        <button
+          type="button"
+          class="btn btn-ghost np-ab"
+          [disabled]="isLoading()"
+          data-testid="home-nurse-preview-refresh"
+          (click)="refreshRequested.emit()"
+        >
+          Refresh
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (!isLoggedIn()) {
+    <div
+      class="ns-card state-card state-card--error np-st"
+      role="alert"
+      data-testid="home-nurse-preview-locked"
+    >
+      <img
+        class="state-illustration"
+        src="illustrations/error-401.svg"
+        alt=""
+        width="220"
+        height="126"
+        loading="lazy"
+        aria-hidden="true"
+      />
+      <h3>Sign In Required to View the Nurse List</h3>
+      <p class="state-message">
+        Access to registered nursing staff records, onboarding new staff, and removing entries is
+        restricted to authenticated hospital staff.
+      </p>
+      <div class="state-actions">
+        <a routerLink="/login" class="btn btn-primary" data-testid="home-preview-login-cta">
+          Sign In to Access Directory
+        </a>
+      </div>
+    </div>
+  } @else if (isLoading()) {
+    <div
+      class="ns-card np-st"
+      role="status"
+      aria-live="polite"
+      data-testid="home-nurse-preview-loading"
+    >
+      <div class="loading-head">
+        <p class="loading-title">Loading nursing staff preview…</p>
+        <progress class="loading-progress" aria-label="Loading nursing staff preview"></progress>
+      </div>
+      <div class="np-sk" aria-hidden="true">
+        @for (slot of skeletonSlots; track slot) {
+          <div class="skeleton-card">
+            <div class="skeleton-avatar"></div>
+            <div class="skeleton-line skeleton-line--lg"></div>
+            <div class="skeleton-line skeleton-line--sm"></div>
+          </div>
+        }
+      </div>
+    </div>
+  } @else if (errorMessage(); as error) {
+    <div
+      class="ns-card state-card state-card--error np-st"
+      role="alert"
+      data-testid="home-nurse-preview-error"
+    >
+      <img
+        class="state-illustration"
+        src="illustrations/error-offline.svg"
+        alt=""
+        width="210"
+        height="120"
+        loading="lazy"
+        aria-hidden="true"
+      />
+      <h3>Unable to Load Nurse List Preview</h3>
+      <p class="state-message" data-testid="home-nurse-preview-error-message">{{ error }}</p>
+      <div class="state-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-testid="home-nurse-preview-retry"
+          (click)="refreshRequested.emit()"
+        >
+          Retry Connection
+        </button>
+        <a routerLink="/error/offline" class="btn btn-ghost">Diagnostic Center</a>
+      </div>
+    </div>
+  } @else if (previewNurses().length === 0) {
+    <div class="empty-state np-emp" data-testid="home-nurse-preview-empty">
+      <img
+        class="state-illustration"
+        src="illustrations/empty-state.svg"
+        alt=""
+        width="210"
+        height="120"
+        loading="lazy"
+        aria-hidden="true"
+      />
+      <h3>No Registered Nurses Yet</h3>
+      <p>The hospital staff directory is currently empty. Add the first nurse or reload.</p>
+      <div class="state-actions">
+        <a routerLink="/register" class="btn btn-primary" data-testid="home-preview-empty-add">
+          Add First Nurse
+        </a>
+        <button type="button" class="btn btn-secondary" (click)="refreshRequested.emit()">
+          Reload Directory
+        </button>
+      </div>
+    </div>
+  } @else {
+    <ul class="np-grid" role="list" data-testid="home-nurse-preview-grid">
+      @for (nurse of previewNurses(); track nurse.id) {
+        <li>
+          <article class="np-card ns-card ns-card--interactive">
+            <div class="np-top">
+              <span class="np-av">
+                <img
+                  [src]="nurse.profileImageUrl"
+                  [alt]="nurse.name + ' profile image'"
+                  width="46"
+                  height="46"
+                  loading="lazy"
+                />
+              </span>
+              <div class="np-bg">
+                @if (currentUserId() === nurse.id) {
+                  <span class="np-pill">You</span>
+                }
+                <span class="np-id">#{{ nurse.id }}</span>
+              </div>
+            </div>
+
+            <div class="np-bd">
+              <h3 class="np-nm">{{ nurse.name }}</h3>
+              <p class="np-em">
+                <img
+                  src="icons/contact-email.svg"
+                  alt=""
+                  width="17"
+                  height="17"
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+                <span>{{ nurse.email }}</span>
+              </p>
+            </div>
+
+            <div class="np-ft">
+              <button
+                type="button"
+                class="np-btn np-btn--i"
+                [attr.aria-label]="'Inspect ' + nurse.name"
+                [attr.data-testid]="'home-preview-nurse-' + nurse.id"
+                (click)="nurseSelected.emit(nurse)"
+              >
+                Inspect
+              </button>
+              <button
+                type="button"
+                class="np-btn np-btn--d"
+                [attr.aria-label]="'Delete ' + nurse.name"
+                [attr.data-testid]="'home-preview-delete-' + nurse.id"
+                (click)="nurseDeleteRequested.emit(nurse)"
+              >
+                Delete
+              </button>
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
+
+    <div class="np-bar ns-card" data-testid="home-nurse-preview-footer">
+      <div class="np-bc">
+        <img src="nurse-list.svg" alt="" width="44" height="44" loading="lazy" aria-hidden="true" />
+        <div>
+          <strong>
+            Showing {{ previewNurses().length }} of {{ totalCount() }} registered
+            {{ totalCount() === 1 ? 'nurse' : 'nurses' }}
+          </strong>
+          <p class="np-bs">
+            Open the complete Nurse Management Panel for full sorting, table view and pagination.
+          </p>
+        </div>
+      </div>
+
+      <a
+        routerLink="/nurse-list"
+        class="btn btn-primary np-vm"
+        data-testid="home-nurse-list-view-more"
+      >
+        <span>View More</span>
+        @if (hiddenCount() > 0) {
+          <span class="np-mb" data-testid="home-nurse-preview-more-badge">
+            +{{ hiddenCount() }} more
+          </span>
+        }
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  }
+</section>

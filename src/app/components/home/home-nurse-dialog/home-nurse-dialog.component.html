@@ -1,0 +1,217 @@
+<dialog
+  #nurseInspectDialog
+  class="hd-dlg"
+  [attr.closedby]="isDeleting() ? 'none' : 'any'"
+  aria-labelledby="home-inspect-dialog-title"
+  data-testid="home-nurse-inspect-dialog"
+  (close)="onNativeClose()"
+  (pointerdown)="onPointerDown($event)"
+  (pointerup)="onPointerUp($event)"
+>
+  @if (isOpen()) {
+    <div
+      class="inspector-card"
+      [attr.data-testid]="
+        mode() === 'pick-delete' && nurse() === null ? 'home-delete-picker' : null
+      "
+    >
+      <div
+        class="inspector-banner"
+        [class.hd-dan]="confirmingDelete() || (mode() === 'pick-delete' && nurse() === null)"
+      >
+        <span class="inspector-tag">{{ bannerTag() }}</span>
+        <form method="dialog">
+          <button
+            type="submit"
+            value="close"
+            class="close-detail-btn"
+            aria-label="Close dialog"
+            [disabled]="isDeleting()"
+            data-testid="home-inspect-close"
+            (click)="onCloseButtonClick($event)"
+          >
+            ×
+          </button>
+        </form>
+      </div>
+
+      @if (mode() === 'pick-delete' && nurse() === null) {
+        <div class="hd-pb">
+          <div class="hd-ph">
+            <img src="icons/crud-delete.svg" alt="" width="44" height="44" aria-hidden="true" />
+            <div>
+              <h1 id="home-inspect-dialog-title" class="hd-pt">Delete a Registered Nurse</h1>
+              <p class="hd-ps">Select the nurse you want to remove from the directory.</p>
+            </div>
+          </div>
+
+          <label class="visually-hidden" for="delete-picker-filter">Filter nurses to delete</label>
+          <input
+            id="delete-picker-filter"
+            type="search"
+            class="field-input"
+            placeholder="Filter by name, email, or #ID…"
+            [value]="pickerFilter()"
+            data-testid="home-delete-picker-filter"
+            autofocus
+            (input)="onPickerFilterInput($event)"
+          />
+
+          @if (filteredPickerNurses().length === 0) {
+            <p class="hd-pe" data-testid="home-delete-picker-empty">
+              No matching nurses available to delete.
+            </p>
+          } @else {
+            <ul class="hd-pl" role="list">
+              @for (item of filteredPickerNurses(); track item.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="hd-pi"
+                    [attr.data-testid]="'home-delete-pick-' + item.id"
+                    (click)="pickNurseToDelete(item)"
+                  >
+                    <img
+                      class="hd-pa"
+                      [src]="item.profileImageUrl"
+                      [alt]="item.name + ' profile image'"
+                      width="36"
+                      height="36"
+                    />
+                    <span class="hd-pm">
+                      <strong>
+                        {{ item.name }}
+                        @if (currentUserId() === item.id) {
+                          <span class="hd-you">You</span>
+                        }
+                      </strong>
+                      <span>#{{ item.id }} · {{ item.email }}</span>
+                    </span>
+                    <span class="hd-rm">Remove →</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      } @else if (nurse(); as activeNurse) {
+        <div class="inspector-profile">
+          <div class="inspector-avatar-wrap">
+            <img
+              class="nurse-detail-avatar"
+              [src]="activeNurse.profileImageUrl"
+              [alt]="activeNurse.name + ' profile image'"
+              width="76"
+              height="76"
+            />
+            <span class="inspector-initials" aria-hidden="true">{{ activeNurse.initials }}</span>
+          </div>
+          <h1
+            id="home-inspect-dialog-title"
+            class="inspection-name"
+            data-testid="home-inspect-name"
+          >
+            {{ activeNurse.name }}
+          </h1>
+          <span class="status-pill status-pill--onduty">
+            <span class="status-dot status-dot--onduty" aria-hidden="true"></span>
+            {{ isOwnAccount() ? 'Active Staff Session (You)' : 'Registered Nursing Staff' }}
+          </span>
+        </div>
+
+        <dl class="inspector-meta-list">
+          <div class="inspector-meta-row">
+            <img src="icons/inspect-detail.svg" alt="" width="30" height="30" aria-hidden="true" />
+            <div>
+              <dt class="eyebrow">Staff ID</dt>
+              <dd class="item-value" data-testid="home-inspect-id">#{{ activeNurse.id }}</dd>
+            </div>
+          </div>
+
+          <div class="inspector-meta-row">
+            <img src="icons/contact-email.svg" alt="" width="30" height="30" aria-hidden="true" />
+            <div>
+              <dt class="eyebrow">Hospital Email</dt>
+              <dd class="item-value" data-testid="home-inspect-email">{{ activeNurse.email }}</dd>
+            </div>
+          </div>
+        </dl>
+
+        @if (activeAlert(); as alert) {
+          <div
+            class="ns-alert ns-alert--danger hd-al"
+            role="alert"
+            [attr.data-testid]="alert.testId"
+          >
+            <img src="icons/alert-urgent.svg" alt="" width="24" height="24" aria-hidden="true" />
+            <span>{{ alert.message }}</span>
+          </div>
+        }
+
+        @if (confirmingDelete()) {
+          <div class="hd-del" data-testid="home-delete-confirm-box">
+            <div class="hd-dh">
+              <img src="icons/crud-delete.svg" alt="" width="34" height="34" aria-hidden="true" />
+              <p>
+                Permanently delete <strong>{{ activeNurse.name }}</strong> (#{{ activeNurse.id }})?
+                @if (isOwnAccount()) {
+                  <strong>Your active session will be signed out immediately.</strong>
+                } @else {
+                  This action cannot be undone.
+                }
+              </p>
+            </div>
+            <div class="hd-da">
+              <button
+                type="button"
+                class="btn btn-ghost"
+                [disabled]="isDeleting()"
+                data-testid="home-delete-cancel"
+                autofocus
+                (click)="cancelDeleteConfirm()"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                class="ns-crud-btn ns-crud-btn--delete"
+                [disabled]="isDeleting()"
+                data-testid="home-delete-confirm"
+                (click)="submitDelete()"
+              >
+                {{ isDeleting() ? 'Deleting…' : 'Confirm Delete' }}
+              </button>
+            </div>
+          </div>
+        } @else {
+          <div class="inspector-actions">
+            <button
+              type="button"
+              class="btn btn-secondary inspector-action-btn"
+              data-testid="home-inspect-copy-email"
+              (click)="copyEmail(activeNurse.email)"
+            >
+              {{ copiedEmail() ? 'Email Copied ✓' : 'Copy Email' }}
+            </button>
+            <a
+              routerLink="/nurse-list"
+              class="btn btn-primary inspector-action-btn"
+              data-testid="home-inspect-open-list"
+              (click)="closeDialog()"
+            >
+              Open Full Nurse List
+            </a>
+            <button
+              type="button"
+              class="ns-crud-btn ns-crud-btn--delete inspector-action-btn"
+              data-testid="home-inspect-delete"
+              (click)="startDeleteConfirm()"
+            >
+              Delete Nurse
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+</dialog>

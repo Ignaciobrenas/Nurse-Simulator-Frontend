@@ -1,0 +1,250 @@
+<search class="hb-band" aria-label="Quick nurse directory search">
+  <div class="hb-in">
+    <div class="hb-sh">
+      <form class="hb-frm" (submit)="onSubmit($event)">
+        <label class="visually-hidden" for="home-nurse-search">
+          Search registered nurses by name
+        </label>
+
+        <div class="hb-fld">
+          <svg
+            class="hb-ic"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="6.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5" />
+          </svg>
+
+          <input
+            #searchInput
+            id="home-nurse-search"
+            type="search"
+            class="hb-inp"
+            name="homeNurseSearch"
+            [placeholder]="
+              isLoggedIn()
+                ? 'Search nurses by name…'
+                : 'Sign in required to search registered nurses…'
+            "
+            autocomplete="off"
+            [value]="query()"
+            [attr.aria-expanded]="isPopupOpen()"
+            [attr.aria-controls]="isPopupOpen() ? 'home-search-popup' : null"
+            data-testid="home-search-input"
+            (input)="onInput($event)"
+            (focus)="onFocus()"
+            (keydown)="onKeydown($event)"
+          />
+
+          @if (query().length > 0) {
+            <button
+              type="button"
+              class="hb-clr"
+              aria-label="Clear search query"
+              data-testid="home-search-clear"
+              (click)="clearSearch()"
+            >
+              ×
+            </button>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary hb-sub" data-testid="home-search-submit">
+          Search
+        </button>
+
+        <span class="hb-meta" aria-hidden="true">
+          <span class="hb-dot" [class.hb-de]="!isLoggedIn() || errorMessage() !== null"></span>
+          {{ metaLabel() }}
+        </span>
+      </form>
+
+      <p class="visually-hidden" aria-live="polite" aria-atomic="true">
+        {{ liveAnnouncement() }}
+      </p>
+
+      @if (isPopupOpen()) {
+        <section
+          id="home-search-popup"
+          class="sp"
+          aria-labelledby="home-search-popup-title"
+          data-testid="home-search-popup"
+        >
+          <header class="sp-hd">
+            <div class="sp-h">
+              <img
+                [src]="isLoggedIn() ? 'icons/crud-search.svg' : 'icons/auth-security.svg'"
+                alt=""
+                width="28"
+                height="28"
+                aria-hidden="true"
+              />
+              <div>
+                <h2 id="home-search-popup-title" class="sp-t">{{ popupTitle() }}</h2>
+                <p class="sp-s" data-testid="home-search-summary">{{ popupSummary() }}</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="sp-cls"
+              aria-label="Close search results popup"
+              data-testid="home-search-popup-close"
+              (click)="closePopup()"
+            >
+              ×
+            </button>
+          </header>
+
+          <div class="sp-bd">
+            @if (!isLoggedIn()) {
+              <div class="sp-st sp-err" role="alert" data-testid="home-search-auth-error">
+                <img
+                  src="icons/auth-security.svg"
+                  alt=""
+                  width="42"
+                  height="42"
+                  aria-hidden="true"
+                />
+                <p>
+                  <strong>Authentication required:</strong> You must be signed in as hospital staff
+                  to search registered nursing records.
+                </p>
+                <a
+                  routerLink="/login"
+                  class="btn btn-primary"
+                  data-testid="home-search-login-cta"
+                  (click)="closePopup()"
+                >
+                  Sign In to Search
+                </a>
+              </div>
+            } @else if (validationError(); as validation) {
+              <div class="sp-st sp-err" role="alert" data-testid="home-search-validation-error">
+                <img
+                  src="icons/alert-warning.svg"
+                  alt=""
+                  width="38"
+                  height="38"
+                  aria-hidden="true"
+                />
+                <p>{{ validation }}</p>
+              </div>
+            } @else if (isSearching()) {
+              <div class="sp-st" data-testid="home-search-loading">
+                <p>Searching registered nursing staff…</p>
+                <progress class="loading-progress" aria-label="Searching nurses"></progress>
+              </div>
+            } @else if (errorMessage(); as error) {
+              <div class="sp-st sp-err" role="alert" data-testid="home-search-error">
+                <img
+                  src="icons/alert-urgent.svg"
+                  alt=""
+                  width="38"
+                  height="38"
+                  aria-hidden="true"
+                />
+                <p>{{ error }}</p>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-testid="home-search-retry"
+                  (click)="requestRetry()"
+                >
+                  Retry Search
+                </button>
+              </div>
+            } @else if (results().length === 0) {
+              <div class="sp-st" data-testid="home-search-empty">
+                <img src="icons/help-empty.svg" alt="" width="44" height="44" aria-hidden="true" />
+                <p>No registered nurses matched “{{ trimmedQuery() }}”.</p>
+                <button type="button" class="btn btn-ghost" (click)="clearSearch()">
+                  Clear Search
+                </button>
+              </div>
+            } @else {
+              <ul class="sp-ls" role="list" data-testid="home-search-results">
+                @for (nurse of results(); track nurse.id; let idx = $index) {
+                  <li>
+                    <button
+                      type="button"
+                      class="sp-it"
+                      [class.sp-on]="activeIndex() === idx"
+                      [attr.data-testid]="'home-search-result-' + nurse.id"
+                      (click)="selectNurse(nurse)"
+                    >
+                      <span class="sp-av">
+                        <img
+                          [src]="nurse.profileImageUrl"
+                          [alt]="nurse.name + ' profile image'"
+                          width="38"
+                          height="38"
+                        />
+                      </span>
+                      <span class="sp-m">
+                        <span class="sp-top">
+                          <strong>{{ nurse.name }}</strong>
+                          <span class="sp-id">#{{ nurse.id }}</span>
+                        </span>
+                        <span class="sp-em">{{ nurse.email }}</span>
+                      </span>
+                      <span class="sp-end">
+                        <span class="sp-ini" aria-hidden="true">{{ nurse.initials }}</span>
+                        <span class="sp-go">Inspect →</span>
+                      </span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+
+          <footer class="sp-ft">
+            <span class="sp-hint">
+              {{
+                isLoggedIn()
+                  ? 'Click a nurse to inspect · Esc to close'
+                  : 'Esc to close · Staff login required'
+              }}
+            </span>
+            @if (isLoggedIn()) {
+              <div class="sp-fl">
+                <a
+                  routerLink="/nurse-search"
+                  class="sp-lk"
+                  data-testid="home-search-open-page"
+                  (click)="closePopup()"
+                >
+                  Advanced Search
+                </a>
+                <a
+                  routerLink="/nurse-list"
+                  class="sp-lk"
+                  data-testid="home-search-view-all"
+                  (click)="closePopup()"
+                >
+                  Full Nurse List →
+                </a>
+              </div>
+            } @else {
+              <a
+                routerLink="/login"
+                class="sp-lk"
+                data-testid="home-search-foot-login"
+                (click)="closePopup()"
+              >
+                Staff Login →
+              </a>
+            }
+          </footer>
+        </section>
+      }
+    </div>
+  </div>
+</search>
