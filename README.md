@@ -23,7 +23,7 @@
   <sub><em>SPA moderna en Angular 22 para gestión, autenticación, búsqueda en tiempo real y supervisión de personal de enfermería · M0616 Proyecto Intermodular</em></sub>
 </p>
 
-[Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Design System (`DESIGN.md`)](DESIGN.md) • [Pentesting &amp; 100k+ Load](docs/pentesting/README.md) • [Walkthrough &amp; Error Videos](docs/videos/README.md) • [AI Guidelines (`AGENTS.md`)](AGENTS.md) • [Backend API (`Nurse-Simulator`)](https://github.com/Ignaciobrenas/Nurse-Simulator)
+[Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [PR07 Word Report (`.docx`)](docs/general/Nurse-Simulator-Frontend-pr07.docx) • [PR07 PDF](docs/general/Nurse-Simulator-Frontend-pr07.pdf) • [Design System (`DESIGN.md`)](DESIGN.md) • [Pentesting &amp; 100k+ Load](docs/pentesting/README.md) • [Walkthrough &amp; Error Videos](docs/videos/README.md) • [AI Guidelines (`AGENTS.md`)](AGENTS.md) • [Backend API (`Nurse-Simulator`)](https://github.com/Ignaciobrenas/Nurse-Simulator)
 
 ---
 
@@ -298,13 +298,15 @@ sequenceDiagram
 
 <sub><em>Suite reproducible en Python + Playwright probada al máximo contra 101.006 registros reales</em></sub>
 
-Full report & reproducible scripts: **[`docs/pentesting/README.md`](docs/pentesting/README.md)** ([`run_full_qa_suite.py`](docs/pentesting/run_full_qa_suite.py), [`seed_load_dataset.py`](docs/pentesting/seed_load_dataset.py), [`qa_report.json`](docs/pentesting/qa_report.json)).
+Full report & reproducible scripts: **[`docs/pentesting/README.md`](docs/pentesting/README.md)** ([`run_full_qa_suite.py`](docs/pentesting/run_full_qa_suite.py), [`seed_load_dataset.py`](docs/pentesting/seed_load_dataset.py), [`run_multi_session_test.py`](docs/pentesting/run_multi_session_test.py), [`qa_report.json`](docs/pentesting/qa_report.json), [`multi_session_report.json`](docs/pentesting/multi_session_report.json)) and direct Symfony API security & ApacheBench level load audit (**[`docs/pentesting/backend-api-audit/README.md`](docs/pentesting/backend-api-audit/README.md)** by `@RogerTito455`).
 
 | Verification Pillar                                        |    Result    | Verified Highlights                                                                                                                                                                                                               |
 | :--------------------------------------------------------- | :----------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Security & Access Control (`SEC-01`–`SEC-05`)**          | **5/5 PASS** | `authGuard` redirects, `0` guest API calls, `0` password/Bcrypt leaks across `101,006` records, XSS literal escaping (`0` alerts) & SQLi rejection (`0` HTTP `5xx`), 3-attempt Login lockout.                                     |
 | **Full-Stack E2E (`E2E-01`–`E2E-03`)**                     | **3/3 PASS** | All 6 SVG error scenes, responsive mobile navbar + `Escape` dismiss, complete live CRUD (`POST` -> `Login` -> `Nurse List` -> `Home` -> `Search` -> `PUT` -> `DELETE` + cleanup).                                                 |
 | **Concurrent Load & 101k UI Stress (`LOAD-01`–`LOAD-03`)** | **3/3 PASS** | `60/60` concurrent HTTP requests (`100%` OK, 5 workers), `12` rapid SPA transitions (`46.23 ms` avg, `0` errors), and **101,006 live Supabase nurses** (`9.41 MB` JSON) rendered in `1.39 s` with **`26.63 ms`** quick filtering. |
+| **Multi-Session Concurrency (`MS-01`–`MS-04`)**            | **4/4 PASS** | 3 isolated Chromium contexts authenticated simultaneously (`PUT 200 OK`, `101k` live roster, parallel search & isolated `Logout` -> `authGuard` with `0` cross-session bleed).                                                    |
+| **Direct Symfony API Audit & Load Levels (`S1`–`S9`)**     | **Audited**  | ApacheBench Levels 1–5 (`1.45` -> `45.41 req/s`, `×30` gain with 8 workers + persistent Doctrine) and transparent backend hardening roadmap (`S1`–`S9`).                                                                          |
 
 ### 5.2. User Tour & Individual Error Simulation Videos (`docs/videos/`)
 
@@ -392,12 +394,16 @@ Nurse-Simulator-Frontend/
 │   ├── ci/                             # GitHub Actions green run evidences (#29)
 │   ├── general/
 │   │   ├── DOCUMENTACION_ES.md         # Complete technical report (Spanish)
-│   │   └── DOCUMENTATION_EN.md         # Complete technical report (English)
-│   ├── pentesting/                     # Python + Playwright QA, security & 101k load suite (#31)
-│   │   ├── README.md                   # Reproducible instructions & verified metrics (11/11 PASS)
+│   │   ├── DOCUMENTATION_EN.md         # Complete technical report (English)
+│   │   └── Nurse-Simulator-Frontend-pr0{6,7}.{docx,pdf}  # Official PR06 & PR07 Word/PDF deliverables
+│   ├── pentesting/                     # Python + Playwright QA, security, 101k load & multi-session (#31)
+│   │   ├── README.md                   # Reproducible instructions & verified metrics (11/11 + 4/4 PASS)
 │   │   ├── run_full_qa_suite.py        # Security + E2E + concurrent HTTP + 101k UI stress script
+│   │   ├── run_multi_session_test.py   # 3-session isolated Chromium concurrency verification script
 │   │   ├── seed_load_dataset.py        # PostgreSQL COPY 100,000-row generator & cleanup script
-│   │   └── qa_report.json              # Last verified execution telemetry
+│   │   ├── qa_report.json              # Last verified QA execution telemetry
+│   │   ├── multi_session_report.json   # Verified 3-session concurrency report
+│   │   └── backend-api-audit/          # Direct Symfony API audit (S1–S9) & ApacheBench levels 1–5
 │   ├── screens/                        # Organized desktop/tablet/mobile & state captures
 │   │   ├── api-proxy/                  # Proxy & HttpClient verification (#20)
 │   │   ├── brand-layout/               # Shared Navbar, Footer & Diagnostic ErrorPage (#22, #23)
