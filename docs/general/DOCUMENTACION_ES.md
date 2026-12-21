@@ -491,3 +491,206 @@ sequenceDiagram
   - [`login-api-locked.png`](../screens/login/login-api-locked.png) — Formulario bloqueado tras 3 intentos.
   - [`login-api-unavailable.png`](../screens/login/login-api-unavailable.png) — Servidor no disponible.
   - [`login-api-success.png`](../screens/login/login-api-success.png) — Sesión iniciada, con el nombre del enfermero en la barra superior.
+
+---
+
+### 11.2. Identidad de Marca, Layout Compartido, Nurse List API y Home — Ignacio Breñas (`#23`, `#22`, `#33`, `#24`)
+
+| Issue | Repositorio | Rama | Pull Request |
+| :--- | :--- | :--- | :--- |
+| [#23](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/23) Identidad visual, activos SVG y centro diagnóstico | Frontend y Backend | `23-integrate-new-brand-identity-logo-favicon-color-tokens-and-assets-across-app-and-repos` y `docs/integrate-brand-identity` (Backend) | [PR #35](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/35) (+ commit `12a1ba7` en `staging` del Backend) |
+| [#22](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/22) Layout compartido (`Navbar`, `Footer`) y CSS base | Frontend | `22-extract-shared-layout-components-header-navbar-footer-and-base-css-structure` | [PR #40](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/40) |
+| [#33](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/33) Nurse List conectado a `GET /nurse/index` con avatares | Frontend | `33-connect-nurse-list-screen-to-get-nurse-index-with-profile-images` | [PR #43](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/43) |
+| [#24](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/24) Reorganización de `Home`, buscador en vivo y flujo PR07 | Frontend | `24-reorganize-home-screen-and-adapt-angular-routing-flow` | [PR #50](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/pull/50) |
+
+Todas las Pull Requests están fusionadas en `staging`.
+
+#### Identidad de marca, sistema SVG y centro de diagnóstico (`#23`)
+
+- **Objetivo:** unificar la identidad visual **Clinical Mint & Nurse Pokémon** al 100 % en formato vectorial `.svg` en toda la aplicación Angular y en ambos repositorios (`Nurse-Simulator-Frontend` y `Nurse-Simulator`), garantizando contraste accesible **WCAG 2.1 AA/AAA** y coherencia entre todas las pantallas de PR07.
+- **Activos y archivos principales:**
+  - **Guía de diseño:** [`DESIGN.md`](../../DESIGN.md) (y réplica en el repositorio Backend junto con `README.md` y `docs/assets/nurse-logo*.svg`).
+  - **Logotipos y favicons (`public/` y `src/index.html`):** `nurse-logo.svg`, `nurse-logo-wordmark.svg`, `nurse-logo-wordmark-dark.svg`, `nurse-logo-stacked.svg`, `favicon.svg`, `favicon.ico` (fallback multirresolución), `nurse-list.svg`, `nurse-silhouette.svg`, `user-avatar.svg`, `<meta name="theme-color" content="#114f4e" />` y `apple-touch-icon`.
+  - **Catálogo vectorial:** **30 iconos SVG personalizados** en `public/icons/` (operaciones CRUD `crud-create`, `crud-search`, `inspect-detail`, `crud-update`, `crud-delete`, `crud-delete-doc`; alertas/notificaciones; perfiles, turnos y planta) y **6 ilustraciones panorámicas SVG** en `public/illustrations/` (`error-404.svg`, `error-401.svg`, `error-403.svg`, `error-500.svg`, `error-offline.svg`, `empty-state.svg`).
+  - **Tokens globales (`src/styles.css`):** sistema `--ns-*` completo (colores nucleares `#114F4E`, `#0B3736`, `#147A63`, `#60D3A8`, `#F1FAF6`; estados semánticos `--ns-success-*`, `--ns-amber-*`, `--ns-danger-*`, `--ns-info-*`; clases reutilizables `.ns-card`, `.ns-alert`, `.ns-crud-btn--*`, accesibilidad `:focus-visible`, `prefers-reduced-motion` y `forced-colors`).
+  - **Componente diagnóstico `ErrorPage` (`src/app/components/error-page/`):** componente standalone conectado a `/error/:code`, `/error` y el fallback wildcard `**` en `src/app/app.routes.ts`. Usa señales (`activeCode`, `scenario`), `@for` para el selector interactivo (`404`, `401`, `403`, `500`, `offline`), `@switch (scenario().tone)` para las píldoras de severidad y enlaces directos de recuperación a `/home` y `/login`.
+- **Verificación:** **3 tests** en `src/app/components/error-page/error-page.component.spec.ts` (resolución de parámetros de ruta, cambio interactivo de escenario y enlaces de retorno) y compilación `npm run build` limpia sin avisos.
+- **Evidencias ([`docs/screens/brand-layout/`](../screens/brand-layout/)):**
+
+| Error 404 (`/error/404` y `**`) | Error 401 (`/error/401`) | Error 403 (`/error/403`) |
+| :---: | :---: | :---: |
+| <img src="../screens/brand-layout/error-404-desktop.png" alt="Centro diagnóstico Error 404" width="290" /> | <img src="../screens/brand-layout/error-401-desktop.png" alt="Centro diagnóstico Error 401" width="290" /> | <img src="../screens/brand-layout/error-403-desktop.png" alt="Centro diagnóstico Error 403" width="290" /> |
+
+| Error 500 (`/error/500`) | Offline móvil (`390x844`, `/error/offline`) |
+| :---: | :---: |
+| <img src="../screens/brand-layout/error-500-desktop.png" alt="Centro diagnóstico Error 500" width="340" /> | <img src="../screens/brand-layout/error-offline-mobile.png" alt="Centro diagnóstico Offline en móvil" width="150" /> |
+
+  - [`error-404-desktop.png`](../screens/brand-layout/error-404-desktop.png) — Escenario `404` con ilustración SVG, pestañas interactivas de diagnóstico y consejos de recuperación.
+  - [`error-401-desktop.png`](../screens/brand-layout/error-401-desktop.png) — Escenario `401` (sesión de personal requerida, tono `warning`).
+  - [`error-403-desktop.png`](../screens/brand-layout/error-403-desktop.png) — Escenario `403` (acceso restringido o bloqueado, tono `danger`).
+  - [`error-500-desktop.png`](../screens/brand-layout/error-500-desktop.png) — Escenario `500` (fallo interno del servidor Symfony/PostgreSQL, tono `danger`).
+  - [`error-offline-mobile.png`](../screens/brand-layout/error-offline-mobile.png) — Escenario `offline` verificado en viewport móvil (`390x844`).
+
+#### Componentes de layout compartido y CSS base (`#22`)
+
+- **Problema resuelto:** en la PR06 cada pantalla duplicaba su propia cabecera `<header class="top-bar">`, etiquetas `<main>` anidadas y decenas de reglas CSS repetidas (llegando a provocar avisos de presupuesto `anyComponentStyle` de `4 kB` en `nurse-list` y `nurse-search`).
+- **Archivos principales:** `src/app/layout/navbar/`, `src/app/layout/footer/`, `src/app/app.component.html`, `src/app/app.component.ts` y `src/styles.css`.
+- **Implementación técnica:**
+  - **Shell global (`App`):** `app.component.html` centraliza el enlace accesible `Skip to main content`, `<app-navbar />`, un único landmark `<main id="main-content" class="app-main" tabindex="-1"><router-outlet /></main>` y `<app-footer />`.
+  - **Barra de navegación `Navbar` (`<app-navbar />`):**
+    - Cambio responsive de logotipo mediante `<picture>`: `nurse-logo-wordmark-dark.svg` en escritorio y `nurse-logo.svg` por debajo de `860px`.
+    - Enlaces dinámicos regidos por `AuthService.isLoggedIn()` con `@if`, `RouterLink`, `RouterLinkActive` y `ariaCurrentWhenActive="page"`: sin sesión muestra `Home` y `Staff Login`; con sesión muestra `Home`, `Nurse List`, `Nurse Search`, acceso a `Profile` (con icono, punto verde activo y nombre `authService.currentUser()?.name`) y botón `Logout` que cierra sesión y navega a `/home`.
+    - Menú desplegable flotante móvil (`<= 860px`) controlado por señal `menuOpen()`, con cierre al pulsar el backdrop (`navbar-backdrop`), al pulsar `Escape` (`host: { '(document:keydown.escape)': 'closeMenu()' }`) y automáticamente en cada `NavigationEnd` con `takeUntilDestroyed()`.
+  - **Pie de página `Footer` (`<app-footer />`):** fila compacta responsive con isotipo `nurse-logo.svg`, enlaces contextuales según sesión, acceso directo a `Diagnostics` (`/error/404`) y año dinámico (`currentYear`).
+  - **Consolidación CSS (`src/styles.css`):** se movieron a la hoja global los estilos compartidos de `.workspace`, `.ns-card`, botones, alertas, badges, formularios y accesibilidad, dejando todas las hojas de componente por debajo del presupuesto de `4 kB` con **0 advertencias** en `npm run build`.
+- **Verificación:** **5 tests** en `navbar.component.spec.ts`, **2 tests** en `footer.component.spec.ts` y **9 tests** en `app.component.spec.ts` (total **16 tests** de layout/shell en verde).
+- **Evidencias ([`docs/screens/brand-layout/`](../screens/brand-layout/)):**
+
+| Navbar sin sesión (Escritorio) | Navbar autenticado con usuario activo (Escritorio) |
+| :---: | :---: |
+| <img src="../screens/brand-layout/layout-navbar-guest-desktop.png" alt="Navbar invitado escritorio" width="440" /> | <img src="../screens/brand-layout/layout-navbar-auth-desktop.png" alt="Navbar autenticado escritorio" width="440" /> |
+
+| Footer compartido (Escritorio) | Menú móvil desplegado con backdrop (`390x844`) |
+| :---: | :---: |
+| <img src="../screens/brand-layout/layout-footer-desktop.png" alt="Footer compartido escritorio" width="440" /> | <img src="../screens/brand-layout/layout-navbar-mobile-menu.png" alt="Menú móvil desplegado" width="155" /> |
+
+  - [`layout-navbar-guest-desktop.png`](../screens/brand-layout/layout-navbar-guest-desktop.png) — Cabecera en modo invitado (`Home` y `Staff Login`) con wordmark vectorial oscuro.
+  - [`layout-navbar-auth-desktop.png`](../screens/brand-layout/layout-navbar-auth-desktop.png) — Cabecera autenticada con `Nurse List`, `Nurse Search`, perfil de `Ana` y botón `Logout`.
+  - [`layout-navbar-mobile-menu.png`](../screens/brand-layout/layout-navbar-mobile-menu.png) — Cambio `<picture>` a isotipo circular y menú flotante desplegado en móvil (`390x844`).
+  - [`layout-footer-desktop.png`](../screens/brand-layout/layout-footer-desktop.png) — Pie compartido con enlaces contextuales, acceso a `Diagnostics` y marca institucional.
+
+#### Nurse List conectado a `GET /nurse/index` con imágenes de perfil (`#33`)
+
+- **Archivos principales:** `src/app/components/nurse-list/` (`nurse-list.component.ts`, `.html`, `.css`, `.spec.ts`), `src/app/models/nurse.model.ts` y `src/styles.css`.
+- **Cambios respecto a la PR06:**
+  - Se elimina `MOCK_NURSES` y los campos simulados que no existen en el backend (`shift`, `status`, `department`, `phone`, `roomOrWard`, `licenseNumber`, `yearsOfExperience`).
+  - El componente consume `NurseService.getAll()` (`GET /nurse/index`), mostrando únicamente los campos reales de la entidad (`id`, `name`, `email`) y nunca la contraseña (descartada en `Nurse.fromJson()`).
+  - **Imágenes de perfil deterministas (`Nurse.profileImageUrl`):** en `src/app/models/nurse.model.ts` se define `NURSE_AVATAR_ASSETS` (`nurse-silhouette.svg`, `user-avatar.svg`, `icons/nurse-profile.svg`, `icons/profile-photo.svg`) asignado de forma determinista por `(id - 1) % 4` junto con iniciales calculadas (`Nurse.initials`), renderizando `<img [src]="nurse.profileImageUrl">` en tarjetas, filas de tabla e inspector lateral.
+- **Panel de gestión escalable (verificado contra 1.006 registros reales en Supabase):**
+  - **Cabecera KPI:** total de enfermeros registrados (`totalCount()`), rango visible (`pageRangeLabel()`) y estado en vivo con hora de última sincronización (`lastSyncedAt()`), más accesos a `/nurse-search` y `Refresh`.
+  - **Barra de herramientas reactiva (Signals + `computed`):** filtro instantáneo por nombre, email o `#ID` (`onSearchInput()` / `clearSearch()`), ordenación (`ID ↑`, `A–Z`, `Z–A`), selector de vista **Cards / Table** (`setViewMode()`), paginación inteligente con elipsis (`12 / 24 / 48` filas por página) y botón `Copy Email` con confirmación temporal de 2 segundos (`Email Copied ✓`).
+  - **Workspace Master-Detail y control de estados (`@if` / `@else if` / `@else`):** estado de carga con `skeleton-grid` y `<progress>`, estado vacío de directorio, estado sin coincidencias de filtro, estado de error con sanitización de respuestas HTML `5xx` (evitando mostrar trazas HTML crudas de Symfony) y botón `Retry Connection`, además de limpieza de suscripciones y temporizadores con `DestroyRef`.
+
+```mermaid
+sequenceDiagram
+    actor U as Enfermero
+    participant NL as NurseList
+    participant NS as NurseService
+    participant API as Symfony API
+    U->>NL: Accede a /nurse-list (authGuard OK)
+    NL->>NS: getAll()
+    NS->>API: GET /api/nurse/index
+    alt 200 OK
+        API-->>NS: Array JSON (id, name, email)
+        NS-->>NL: Nurse[] con profileImageUrl
+        NL-->>U: Renderiza KPIs, Cards/Table, paginación e Inspector
+        U->>NL: Filtra / ordena / cambia vista / selecciona registro
+        NL-->>U: Actualiza signals computed e Inspector lateral
+    else Error 0 / 5xx
+        NS-->>NL: NurseApiError (sanitiza HTML 5xx)
+        NL-->>U: Muestra error-offline.svg y botón Retry Connection
+    end
+```
+
+- **Verificación:** **14 tests** en `src/app/components/nurse-list/nurse-list.component.spec.ts` (+ **15 tests** en `nurse.model.spec.ts`) verificando carga, renderizado de avatares sin exponer contraseñas, ordenación, filtro rápido, vista tabla, paginación, selección/cierre de inspector, copia de email, estado vacío, sanitización HTML `500` y recuperación tras reintento. Probado en Chromium contra el backend Symfony + Supabase con **1.006 enfermeros reales**.
+- **Evidencias ([`docs/screens/nurse-list/`](../screens/nurse-list/)):**
+
+| Ordenador (`1440x900`) — Vista Cards + Inspector | Tablet (`768x1024`) | Móvil (`390x844`) |
+| :---: | :---: | :---: |
+| <img src="../screens/nurse-list/nurse-list-api-desktop.png" alt="Nurse List API escritorio" width="320" /> | <img src="../screens/nurse-list/nurse-list-api-tablet.png" alt="Nurse List API tablet" width="210" /> | <img src="../screens/nurse-list/nurse-list-api-mobile.png" alt="Nurse List API móvil" width="125" /> |
+
+| Vista Tabla (`Table`) | Filtro rápido (`Garcia`) + Orden `A–Z` + `Email Copied ✓` |
+| :---: | :---: |
+| <img src="../screens/nurse-list/nurse-list-api-table-view.png" alt="Nurse List vista tabla" width="420" /> | <img src="../screens/nurse-list/nurse-list-api-filter-sort.png" alt="Nurse List filtrado y ordenado" width="420" /> |
+
+| Inspector cerrado (`@else` placeholder) | Error de conexión con API (`Retry Connection`) |
+| :---: | :---: |
+| <img src="../screens/nurse-list/nurse-list-api-placeholder.png" alt="Nurse List placeholder inspector" width="420" /> | <img src="../screens/nurse-list/nurse-list-api-error.png" alt="Nurse List error backend offline" width="420" /> |
+
+  - [`nurse-list-api-desktop.png`](../screens/nurse-list/nurse-list-api-desktop.png), [`nurse-list-api-tablet.png`](../screens/nurse-list/nurse-list-api-tablet.png) y [`nurse-list-api-mobile.png`](../screens/nurse-list/nurse-list-api-mobile.png) — Vista responsive del panel conectado a `GET /nurse/index` con 1.006 registros y avatares.
+  - [`nurse-list-api-table-view.png`](../screens/nurse-list/nurse-list-api-table-view.png) — Modo tabla compacto con avatares, IDs, correos y selección sincronizada con el inspector.
+  - [`nurse-list-api-filter-sort.png`](../screens/nurse-list/nurse-list-api-filter-sort.png) — Filtro rápido `"Garcia"` (`1–24 de 59`), orden alfabético `A–Z` y confirmación `Email Copied ✓`.
+  - [`nurse-list-api-placeholder.png`](../screens/nurse-list/nurse-list-api-placeholder.png) — Inspector cerrado mostrando el bloque `@else` informativo.
+  - [`nurse-list-api-error.png`](../screens/nurse-list/nurse-list-api-error.png) — Estado de fallo de conexión con ilustración `error-offline.svg` y recuperación mediante `Retry Connection`.
+
+#### Reorganización de `Home`, buscador en vivo y flujo de rutas PR07 (`#24`)
+
+- **Archivos principales:** `src/app/app.routes.ts` y arquitectura modular de `src/app/components/home/`:
+  - `home.component.*` — Contenedor principal, estado de sesión, KPIs dinámicos, recorrido de 3 pasos y coordinación de peticiones API (`getAll`, `search`, `delete`).
+  - `home-search-bar/home-search-bar.component.*` — Banda superior de búsqueda en vivo con popup desplegable de resultados.
+  - `home-nurse-preview/home-nurse-preview.component.*` — Vista previa inferior del directorio (hasta `HOME_NURSE_PREVIEW_LIMIT = 10` enfermeros).
+  - `home-nurse-dialog/home-nurse-dialog.component.*` — Modal nativo `<dialog>` reutilizable con tres modos (`'inspect' | 'delete' | 'pick-delete'`).
+- **Cambios respecto a la PR06 y cumplimiento del flujo PR07:**
+  - Se retira el selector simulado de turnos (`Morning` / `Afternoon` / `Night`) y se adopta el flujo oficial de PR07 en `src/app/app.routes.ts`: rutas públicas (`/home`, `/register`, `/login`, `/error/:code`), rutas protegidas por `authGuard` (`/nurse-list`, `/nurse-search`, `/profile`) y redirección base `'' -> /home`.
+  - **Control estricto por autenticación (`AuthService.isLoggedIn()`):**
+    - **Sin sesión (invitado):** no dispara peticiones al backend; muestra cabecera de bienvenida con CTA `Staff Login`, tarjetas de acceso restringido, alerta de autenticación requerida, bloque `401` bloqueado en la vista previa inferior (`error-401.svg`) y mensaje de inicio de sesión obligatorio si intenta usar el buscador superior.
+    - **Con sesión activa:** saludo horario dinámico (`Good morning` / `afternoon` / `evening`), tarjeta identificativa del enfermero autenticado con avatar e iniciales (`Sign Out`), 3 métricas KPI en tiempo real, recorrido de 3 pasos desbloqueado (`Home Portal -> Staff Login -> Clinical Workspace`), cuadrícula de 4 módulos (`Add New Nurse`, `Nurse Search`, `Registered Nurses`, `My Profile`) y acciones directas `+ Add Nurse` y `Delete Nurse`.
+  - **Buscador superior en vivo (`HomeSearchBar`):** conectado a `NurseService.search()` (`GET /nurse/search?q=...`) con *debounce* de `250 ms` al escribir, envío inmediato al pulsar `Search`, mapeo limpio de HTTP `404` a estado sin coincidencias, validación de consulta vacía, manejo de errores con `Retry Search`, cierre al pulsar fuera o `Escape` y navegación por teclado segura frente a IME (`ArrowDown`, `ArrowUp`, `Enter`, `Escape`).
+  - **Vista previa de 10 enfermeros (`HomeNursePreview`):** muestra hasta 10 enfermeros reales con imagen de perfil, insignia `"You"` en la cuenta activa, botones `Inspect` y `Delete` en cada tarjeta, barra inferior con contador y botón `View More` con distintivo `+<N> more` hacia `/nurse-list`.
+  - **Flujo de inspección y borrado seguro en 2 pasos (`HomeNurseDialog`):** usa `<dialog>` nativo con `closedby="any"` (y fallback `pointerdown`/`pointerup` para navegadores sin soporte), selector filtrable de enfermero a eliminar (`pick-delete`), confirmación explícita con foco inicial en **Cancel**, llamada real a `DELETE /nurse/{id}`, gestión de errores HTTP (`401`, `403`, `404`, `409`, `5xx`), banner de confirmación descartable y cierre de sesión automático si el usuario elimina su propia cuenta.
+
+```mermaid
+flowchart LR
+    Root["/ (root)"] -->|redirectTo| Home["/home · Home Hub"]
+    Home -->|Pública| Login["/login · Staff Login"]
+    Home -->|Pública / Alta| Register["/register · Add Nurse"]
+    Login -->|Sesión activa| Home
+    Login -->|Tras 200 OK| List["/nurse-list · authGuard"]
+    Home -->|authGuard| Search["/nurse-search · Nurse Search"]
+    Home -->|authGuard| List
+    Home -->|authGuard| Profile["/profile · My Profile"]
+    Home -.-> Error["/error/:code & ** · ErrorPage"]
+```
+
+```mermaid
+sequenceDiagram
+    actor U as Enfermero autenticado
+    participant H as Home + Subcomponentes
+    participant NS as NurseService
+    participant API as Symfony API
+    U->>H: Abre /home con sesión activa
+    H->>NS: getAll()
+    NS->>API: GET /api/nurse/index
+    API-->>H: Lista real (1.006) -> Muestra 10 en Preview + KPI
+    U->>H: Escribe "Garcia" en HomeSearchBar (250ms debounce)
+    H->>NS: search("Garcia")
+    NS->>API: GET /api/nurse/search?q=Garcia
+    alt 200 OK
+        API-->>H: Coincidencias -> Popup de resultados
+    else 404 Not Found
+        API-->>H: Sin coincidencias -> Estado vacío limpio
+    end
+    U->>H: Pulsa Delete -> Selecciona enfermero -> Confirm Delete
+    H->>NS: delete(id)
+    NS->>API: DELETE /api/nurse/{id}
+    API-->>H: 200 OK -> Actualiza lista o cierra sesión si es cuenta propia
+```
+
+- **Verificación:** **12 tests** en `src/app/components/home/home.component.spec.ts` y **4 tests** en `src/app/components/home/home-search-bar/home-search-bar.component.spec.ts` (16 tests dedicados dentro de la suite global de **16 archivos y 179/179 tests** en verde), más compilación limpia `npm run build` con todos los estilos dentro del presupuesto de `4 kB`.
+- **Evidencias ([`docs/screens/home/`](../screens/home/)):**
+
+| Home invitado (`1440x900`) | Preview bloqueada `401` (invitado) | Buscador bloqueado sin sesión |
+| :---: | :---: | :---: |
+| <img src="../screens/home/home-api-guest-desktop.png" alt="Home invitado escritorio" width="290" /> | <img src="../screens/home/home-api-guest-locked-preview.png" alt="Home preview bloqueada 401" width="290" /> | <img src="../screens/home/home-api-guest-search-auth.png" alt="Buscador Home requiere login" width="290" /> |
+
+| Home autenticado (`1440x900`) | Tablet (`768x1024`) | Móvil (`390x844`) |
+| :---: | :---: | :---: |
+| <img src="../screens/home/home-api-auth-desktop.png" alt="Home autenticado escritorio" width="320" /> | <img src="../screens/home/home-api-tablet.png" alt="Home autenticado tablet" width="210" /> | <img src="../screens/home/home-api-mobile.png" alt="Home autenticado móvil" width="125" /> |
+
+| Preview de 10 enfermeros + `View More (+996 more)` | Buscador en vivo con resultados (`Garcia`, 59 coincidencias) |
+| :---: | :---: |
+| <img src="../screens/home/home-api-auth-preview.png" alt="Preview de 10 enfermeros en Home" width="420" /> | <img src="../screens/home/home-api-search-results.png" alt="Popup buscador en vivo con resultados" width="420" /> |
+
+| Buscador sin coincidencias (`404` -> estado vacío) | Modal `<dialog>` Quick Record Inspector |
+| :---: | :---: |
+| <img src="../screens/home/home-api-search-empty.png" alt="Popup buscador sin coincidencias" width="420" /> | <img src="../screens/home/home-api-inspect-dialog.png" alt="Modal inspección rápida Home" width="420" /> |
+
+| Modal `<dialog>` Selector de baja (`pick-delete`) | Modal `<dialog>` Confirmación en 2 pasos (`Cancel` enfocado) |
+| :---: | :---: |
+| <img src="../screens/home/home-api-delete-picker.png" alt="Modal selector de enfermero a eliminar" width="420" /> | <img src="../screens/home/home-api-delete-confirm.png" alt="Modal confirmación de borrado en 2 pasos" width="420" /> |
+
+  - [`home-api-guest-desktop.png`](../screens/home/home-api-guest-desktop.png), [`home-api-guest-locked-preview.png`](../screens/home/home-api-guest-locked-preview.png) y [`home-api-guest-search-auth.png`](../screens/home/home-api-guest-search-auth.png) — Comportamiento completo en modo invitado (acceso protegido, preview `401` y buscador bloqueado).
+  - [`home-api-auth-desktop.png`](../screens/home/home-api-auth-desktop.png), [`home-api-tablet.png`](../screens/home/home-api-tablet.png) y [`home-api-mobile.png`](../screens/home/home-api-mobile.png) — Vista responsive autenticada en escritorio, tablet y móvil.
+  - [`home-api-auth-preview.png`](../screens/home/home-api-auth-preview.png) — Cuadrícula inferior de 10 enfermeros reales con insignia `You`, acciones `Inspect`/`Delete` y barra `View More (+996 more)`.
+  - [`home-api-search-results.png`](../screens/home/home-api-search-results.png) y [`home-api-search-empty.png`](../screens/home/home-api-search-empty.png) — Popup de búsqueda en tiempo real contra `GET /nurse/search` con resultados y estado vacío (`404`).
+  - [`home-api-inspect-dialog.png`](../screens/home/home-api-inspect-dialog.png), [`home-api-delete-picker.png`](../screens/home/home-api-delete-picker.png) y [`home-api-delete-confirm.png`](../screens/home/home-api-delete-confirm.png) — Los tres modos del modal nativo `<dialog>` (inspección rápida, selector filtrable de baja y confirmación segura en 2 pasos).
