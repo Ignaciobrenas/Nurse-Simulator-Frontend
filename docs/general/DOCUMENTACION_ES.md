@@ -694,3 +694,25 @@ sequenceDiagram
   - [`home-api-auth-preview.png`](../screens/home/home-api-auth-preview.png) — Cuadrícula inferior de 10 enfermeros reales con insignia `You`, acciones `Inspect`/`Delete` y barra `View More (+996 more)`.
   - [`home-api-search-results.png`](../screens/home/home-api-search-results.png) y [`home-api-search-empty.png`](../screens/home/home-api-search-empty.png) — Popup de búsqueda en tiempo real contra `GET /nurse/search` con resultados y estado vacío (`404`).
   - [`home-api-inspect-dialog.png`](../screens/home/home-api-inspect-dialog.png), [`home-api-delete-picker.png`](../screens/home/home-api-delete-picker.png) y [`home-api-delete-confirm.png`](../screens/home/home-api-delete-confirm.png) — Los tres modos del modal nativo `<dialog>` (inspección rápida, selector filtrable de baja y confirmación segura en 2 pasos).
+
+#### Pentesting, QA End-to-End con Playwright, Carga sobre 100.000+ Registros y Vídeos Demostrativos (`#31`)
+
+Para garantizar que toda la aplicación ha sido probada y verificada al máximo antes de la entrega final de PR07, se ha añadido una batería completamente reproducible de **Python + Playwright** junto con **7 vídeos grabados en vivo**:
+
+- **Suite de Pentesting, E2E y Carga ([`docs/pentesting/README.md`](../pentesting/README.md)):**
+  - **Scripts reproducibles:** [`docs/pentesting/run_full_qa_suite.py`](../pentesting/run_full_qa_suite.py), [`docs/pentesting/seed_load_dataset.py`](../pentesting/seed_load_dataset.py) (generador y cargador `COPY` de **100.000 registros** en PostgreSQL con script de limpieza) y [`docs/pentesting/requirements.txt`](../pentesting/requirements.txt).
+  - **Resultado real verificado (`11/11 PASS`, `0` errores de consola / `pageerror`):**
+    - **Seguridad y acceso (`SEC-01`–`SEC-05`):** redirección `authGuard`, aislamiento del `Home` invitado (`0` peticiones API), `0` fugas de contraseñas/hashes Bcrypt en `101.006` registros, escape XSS y rechazo SQLi (`0` HTTP `5xx`), y bloqueo tras 3 intentos fallidos en `Login`.
+    - **E2E completo (`E2E-01`–`E2E-03`):** los 6 estados diagnósticos SVG, layout responsive con tecla `Escape`, y ciclo CRUD completo (`POST /nurse` -> `POST /nurse/login` -> `Nurse List` -> `Home` -> `Nurse Search` -> `PUT /nurse/{id}` -> `DELETE /nurse/{id}` con limpieza automática).
+    - **Carga concurrente y estrés sobre 101.006 registros reales (`LOAD-01`–`LOAD-03`):** `60/60` peticiones HTTP concurrentes (`100 %` éxito con 5 workers), `12` transiciones SPA rápidas (`46,23 ms` de media) y renderizado real de **101.006 enfermeros (`9,41 MB` JSON)** en `/nurse-list` en `1.393,99 ms` con DOM acotado a `24` tarjetas (`4.209` páginas), filtro instantáneo en **`26,63 ms`**, ordenación `A–Z` en `195,32 ms` y cambio a tabla en `66,54 ms`.
+  - **Evidencias:** [`docs/pentesting/qa_report.json`](../pentesting/qa_report.json), [`docs/pentesting/load-100k-nurse-list.png`](../pentesting/load-100k-nurse-list.png) y [`docs/pentesting/e2e-profile-verified.png`](../pentesting/e2e-profile-verified.png).
+- **Vídeos Demostrativos y Simulación Individual de Errores ([`docs/videos/README.md`](../videos/README.md)):**
+  - **Script reproducible:** [`docs/videos/record_demo_videos.py`](../videos/record_demo_videos.py) (grabación WebM VP8 `1280×720`).
+  - **Tour de usuario normal:** [`docs/videos/user-tour/README.md`](../videos/user-tour/README.md) ([`user-tour-full-flow.webm`](../videos/user-tour/user-tour-full-flow.webm)).
+  - **Un vídeo dedicado por cada escenario de error (cada uno con su propio `README.md`):**
+    - [`error-404`](../videos/error-404/README.md) — Ruta no encontrada (`**` / `/error/404`).
+    - [`error-401`](../videos/error-401/README.md) — Acceso no autorizado, `authGuard` y preview `401`.
+    - [`error-403`](../videos/error-403/README.md) — Bloqueo por 3 intentos fallidos en `Login` y `/error/403`.
+    - [`error-500`](../videos/error-500/README.md) — Fallo interno HTTP `500`, saneamiento HTML y recuperación con `Retry Connection`.
+    - [`error-offline`](../videos/error-offline/README.md) — Caída de red/servidor Symfony (`status 0`) en `Login`, `Nurse List` y `/error/offline`.
+    - [`error-validation-conflict`](../videos/error-validation-conflict/README.md) — Validación de formularios, correo duplicado `409 Conflict`, credenciales erróneas `401` y búsqueda sin resultados `404`.

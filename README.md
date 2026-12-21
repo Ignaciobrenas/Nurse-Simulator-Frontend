@@ -18,7 +18,7 @@
   M0616 — Proyecto Intermodular | 2º Desarrollo de Aplicaciones Web (DAW)
 </p>
 
-[Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Sistema de Diseño (DESIGN.md)](DESIGN.md) • [Guía de Agentes (AGENTS.md)](AGENTS.md) • [API Backend (Nurse-Simulator)](https://github.com/Ignaciobrenas/Nurse-Simulator)
+[Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Pentesting & Carga (100k+)](docs/pentesting/README.md) • [Vídeos Demo y Errores](docs/videos/README.md) • [Sistema de Diseño (DESIGN.md)](DESIGN.md) • [Guía de Agentes (AGENTS.md)](AGENTS.md) • [API Backend (Nurse-Simulator)](https://github.com/Ignaciobrenas/Nurse-Simulator)
 
 ---
 
@@ -387,6 +387,12 @@ Nurse-Simulator-Frontend/
 │   ├── general/
 │   │   ├── DOCUMENTACION_ES.md         # Memoria técnica completa en español
 │   │   └── DOCUMENTATION_EN.md         # Complete technical documentation in English
+│   ├── pentesting/                     # Suite Python + Playwright (seguridad, E2E y carga 100k+) (#31)
+│   │   ├── README.md                   # Guía reproducible y resultados verificados (11/11 PASS)
+│   │   ├── run_full_qa_suite.py        # Script completo Playwright + concurrencia HTTP + estrés 101k
+│   │   ├── seed_load_dataset.py        # Generador/cargador PostgreSQL COPY de 100.000 registros
+│   │   ├── requirements.txt            # Dependencias Python (playwright)
+│   │   └── qa_report.json              # Informe estructurado de la última ejecución real
 │   ├── screens/                        # Evidencias gráficas unificadas por pantalla
 │   │   ├── api-proxy/                  # Evidencias del proxy /api y HttpClient (#20)
 │   │   ├── brand-layout/               # Evidencias de Navbar, Footer y ErrorPage (#22, #23)
@@ -396,7 +402,17 @@ Nurse-Simulator-Frontend/
 │   │   ├── nurse-search/               # Capturas de Nurse Search (PR06 y nurse-search-api-* de #26)
 │   │   ├── profile/                    # Capturas de Profile (#27)
 │   │   └── register/                   # Capturas de Register (#25)
-│   └── tutorials/                      # Evidencias de ejercicios angular.dev
+│   ├── tutorials/                      # Evidencias de ejercicios angular.dev
+│   └── videos/                         # Vídeos tour de usuario y simulación de errores (#31)
+│       ├── README.md                   # Índice maestro de vídeos y guía de grabación
+│       ├── record_demo_videos.py       # Script Python + Playwright para grabar los 7 vídeos WebM
+│       ├── user-tour/                  # Vídeo y README del flujo completo de usuario normal
+│       ├── error-404/                  # Vídeo y README de Error 404 (ruta inexistente)
+│       ├── error-401/                  # Vídeo y README de Error 401 y authGuard
+│       ├── error-403/                  # Vídeo y README de Error 403 y bloqueo de Login
+│       ├── error-500/                  # Vídeo y README de Error 500 y saneamiento HTML
+│       ├── error-offline/              # Vídeo y README de Error Offline / sin conexión
+│       └── error-validation-conflict/  # Vídeo y README de validaciones y 409 Conflict
 ├── public/
 │   ├── icons/                          # 30 iconos SVG personalizados del Pokémon enfermera
 │   ├── illustrations/                  # 6 ilustraciones escénicas SVG (404, 401, 403, 500, Offline, Empty)

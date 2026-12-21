@@ -694,3 +694,25 @@ sequenceDiagram
   - [`home-api-auth-preview.png`](../screens/home/home-api-auth-preview.png) — Bottom 10-nurse snapshot with `"You"` badge, `Inspect`/`Delete` controls, and `View More (+996 more)` CTA.
   - [`home-api-search-results.png`](../screens/home/home-api-search-results.png) and [`home-api-search-empty.png`](../screens/home/home-api-search-empty.png) — Live search popup connected to `GET /nurse/search` showing multi-match results and clean HTTP `404` empty state.
   - [`home-api-inspect-dialog.png`](../screens/home/home-api-inspect-dialog.png), [`home-api-delete-picker.png`](../screens/home/home-api-delete-picker.png) and [`home-api-delete-confirm.png`](../screens/home/home-api-delete-confirm.png) — All three modes of the native `<dialog>` (quick inspect, filterable delete picker, and safe 2-step removal confirmation).
+
+#### Pentesting, End-to-End Playwright QA, 100,000+ Record Load Tests and Demo Videos (`#31`)
+
+To verify the full-stack application thoroughly prior to the PR07 review, a 100% reproducible **Python + Playwright** verification suite and **7 live-recorded walkthrough videos** were added:
+
+- **Pentesting, E2E & Load Testing Suite ([`docs/pentesting/README.md`](../pentesting/README.md)):**
+  - **Reproducible scripts:** [`docs/pentesting/run_full_qa_suite.py`](../pentesting/run_full_qa_suite.py), [`docs/pentesting/seed_load_dataset.py`](../pentesting/seed_load_dataset.py) (PostgreSQL `COPY` generator & seeder for **100,000 synthetic rows** with surgical cleanup), and [`docs/pentesting/requirements.txt`](../pentesting/requirements.txt).
+  - **Verified live results (`11/11 PASS`, `0` browser console or `pageerror` exceptions):**
+    - **Security & access control (`SEC-01`–`SEC-05`):** `authGuard` redirects, unauthenticated Home gating (`0` API calls), `0` password/Bcrypt hash leaks across `101,006` records, XSS escaping & SQLi rejection (`0` HTTP `5xx`), and 3-attempt Login brute-force UI lockout.
+    - **Full E2E functional checks (`E2E-01`–`E2E-03`):** all 6 SVG diagnostic error states, responsive layout & `Escape` dismiss, and full live CRUD lifecycle (`POST /nurse` -> `POST /nurse/login` -> `Nurse List` -> `Home` -> `Nurse Search` -> `PUT /nurse/{id}` -> `DELETE /nurse/{id}` with automatic cleanup).
+    - **Concurrent load & 101,006-record stress benchmark (`LOAD-01`–`LOAD-03`):** `60/60` concurrent HTTP requests (`100%` success across 5 workers), `12` rapid SPA transitions (`46.23 ms` avg), and live rendering of **101,006 real nurses (`9.41 MB` JSON)** in `/nurse-list` in `1,393.99 ms` with DOM capped at `24` cards (`4,209` pages), real-time quick filter in **`26.63 ms`**, `A–Z` sort in `195.32 ms`, and Cards->Table switch in `66.54 ms`.
+  - **Evidence:** [`docs/pentesting/qa_report.json`](../pentesting/qa_report.json), [`docs/pentesting/load-100k-nurse-list.png`](../pentesting/load-100k-nurse-list.png), and [`docs/pentesting/e2e-profile-verified.png`](../pentesting/e2e-profile-verified.png).
+- **Demo Tour & Individual Error Simulation Videos ([`docs/videos/README.md`](../videos/README.md)):**
+  - **Reproducible recorder script:** [`docs/videos/record_demo_videos.py`](../videos/record_demo_videos.py) (WebM VP8 `1280×720`).
+  - **Normal user tour:** [`docs/videos/user-tour/README.md`](../videos/user-tour/README.md) ([`user-tour-full-flow.webm`](../videos/user-tour/user-tour-full-flow.webm)).
+  - **One dedicated video + explanatory `README.md` per error scenario:**
+    - [`error-404`](../videos/error-404/README.md) — Route not found (`**` / `/error/404`).
+    - [`error-401`](../videos/error-401/README.md) — Unauthorized access, `authGuard` redirect, and `401` locked preview.
+    - [`error-403`](../videos/error-403/README.md) — Login 3-attempt lockout and `/error/403` restricted area.
+    - [`error-500`](../videos/error-500/README.md) — HTTP `500` server error, HTML sanitization, and `Retry Connection` recovery.
+    - [`error-offline`](../videos/error-offline/README.md) — Network/backend outage (`status 0`) on Login, Nurse List, and `/error/offline`.
+    - [`error-validation-conflict`](../videos/error-validation-conflict/README.md) — Client/server validation, `409 Conflict` duplicate email, `401` invalid credentials, and `404` empty search.
