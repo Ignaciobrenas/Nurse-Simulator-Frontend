@@ -32,12 +32,12 @@ Este repositorio corresponde a la fase **PR06 (Introducció al Front-End)** del 
 
 ### Equipo de Desarrollo y Roles (Grupo PR06)
 
-| Miembro                    | Rol y Responsabilidades                                                                                                                                                                                                                                                                                                                                                                                                                    | Issues / PRs                                                                                                                                                                                                                                       | GitHub                                             |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| **Ignacio Breñas Muñoz**   | **Project Manager & Tech Lead**<br>• Organización del tablero de proyecto, creación de ramas y revisión/integración de Pull Requests.<br>• Setup inicial de Angular 22, `<router-outlet />` base, tokens visuales (`--ns-*`) y logotipo hospitalario (`#1`).<br>• Desarrollo de la pantalla **Home** con selector de turnos y tarjetas de módulos (`#2`).<br>• Coordinación de la documentación técnica bilingüe y plantilla de PR (`#6`). | [#1](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/1), [#2](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/2), [#6](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/6)<br>(`PR #8`, `PR #9`) | [@Ignaciobrenas](https://github.com/Ignaciobrenas) |
-| **Christopher Roger Tito** | **Desarrollador Frontend**<br>• Implementación de la pantalla **Login** con selector de roles, validación de campos, visibilidad de contraseña y bloqueo tras 3 intentos fallidos (`#3`).<br>• Pruebas unitarias en Vitest y evidencias gráficas de estados y responsive.                                                                                                                                                                  | [#3](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/3)<br>(`PR #10`)                                                                                                                                                             | [@RogerTito455](https://github.com/RogerTito455)   |
-| **Gorka Ramirez**          | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse List** con listado completo de 10 enfermeros, filtros por turno y panel de inspección de perfil (`#4`).<br>• Modelo `Nurse`, dataset `MOCK_NURSES`, pruebas unitarias y capturas desktop/móvil.                                                                                                                                                                      | [#4](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/4)<br>(`PR #11`)                                                                                                                                                             | [@gorkarmz](https://github.com/gorkarmz)           |
-| **Zehao Yin**              | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse Search** con búsqueda por nombre, consulta inicial de 3 resultados simulados (`'An'`), chips rápidos y detalles desplegables (`#5`).<br>• Pruebas unitarias en Vitest y capturas de todos los estados de búsqueda.                                                                                                                                                   | [#5](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/5)<br>(`PR #12`)                                                                                                                                                             | [@zyin-08](https://github.com/zyin-08)             |
+| Miembro                    | Rol y Responsabilidades                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Issues / PRs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | GitHub                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **Ignacio Breñas Muñoz**   | **Project Manager & Tech Lead**<br>• Organización del tablero de proyecto, revisión/integración de Pull Requests y documentación técnica (`#6`, `#31`).<br>• **PR06:** Setup inicial de Angular 22 (`#1`) y pantalla Home inicial (`#2`).<br>• **PR07:** Identidad visual SVG 100 % vectorial + `DESIGN.md` + centro diagnóstico `ErrorPage` (`#23`); layout compartido `<app-navbar />` / `<app-footer />` y consolidación CSS (`#22`); panel **Nurse List** conectado a `GET /nurse/index` con imágenes de perfil (`#33`); reorganización modular de **Home** con buscador en vivo, vista previa de 10 enfermeros y borrado en 2 pasos (`#24`). | [#1](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/1), [#2](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/2), [#6](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/6), [#22](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/22), [#23](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/23), [#24](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/24), [#33](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/33), [#31](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/31)<br>(`PR #8`, `PR #9`, `PR #35`, `PR #40`, `PR #43`, `PR #50`) | [@Ignaciobrenas](https://github.com/Ignaciobrenas) |
+| **Christopher Roger Tito** | **Desarrollador Frontend**<br>• Implementación de la pantalla **Login** con selector de roles, validación de campos, visibilidad de contraseña y bloqueo tras 3 intentos fallidos (`#3`).<br>• Pruebas unitarias en Vitest y evidencias gráficas de estados y responsive.                                                                                                                                                                                                                                                                                                                                                                         | [#3](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/3)<br>(`PR #10`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | [@RogerTito455](https://github.com/RogerTito455)   |
+| **Gorka Ramirez**          | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse List** con listado completo de 10 enfermeros, filtros por turno y panel de inspección de perfil (`#4`).<br>• Modelo `Nurse`, dataset `MOCK_NURSES`, pruebas unitarias y capturas desktop/móvil.                                                                                                                                                                                                                                                                                                                                                                             | [#4](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/4)<br>(`PR #11`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | [@gorkarmz](https://github.com/gorkarmz)           |
+| **Zehao Yin**              | **Desarrollador Frontend**<br>• Implementación de la pantalla **Nurse Search** con búsqueda por nombre, consulta inicial de 3 resultados simulados (`'An'`), chips rápidos y detalles desplegables (`#5`).<br>• Pruebas unitarias en Vitest y capturas de todos los estados de búsqueda.                                                                                                                                                                                                                                                                                                                                                          | [#5](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend/issues/5)<br>(`PR #12`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | [@zyin-08](https://github.com/zyin-08)             |
 
 ---
 
@@ -92,23 +92,23 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 ## 4. Vistas de la Aplicación
 
-### 4.1. Home (`/home`) — Portal Principal y Selector de Turno
+### 4.1. Home (`/home`) — Portal Principal, Buscador en Vivo y Vista Previa (`#24`)
 
-- **Componente:** `Home` ([`home.component.html`](src/app/components/home/home.component.html) | [`home.component.ts`](src/app/components/home/home.component.ts))
-- **Funcionalidad:** presenta el turno activo de planta (`Morning`, `Afternoon`, `Night`) con actualización dinámica del horario e insignia (`Standard Duty` / `On-Call Guard`) mediante `selectShift()` y `cycleShift()`, además de las 4 tarjetas de navegación hacia `/register`, `/login`, `/nurse-list` y `/nurse-search`.
-- **Directivas:** `@switch (activeShift())`, `@for (shift of shifts; track shift)` y `@for (screen of screens; track screen.route)`.
+- **Componentes:** `Home` ([`home.component.html`](src/app/components/home/home.component.html) | [`home.component.ts`](src/app/components/home/home.component.ts)), `HomeSearchBar`, `HomeNursePreview` y `HomeNurseDialog` (`<dialog>` nativo).
+- **Funcionalidad:** portal central regido por `AuthService.isLoggedIn()`. Sin sesión protege el acceso mostrando una vista de invitado, alerta de autenticación y preview bloqueada `401`. Con sesión activa ofrece saludo dinámico, credencial personal con avatar, 3 KPIs en tiempo real, recorrido de 3 pasos, cuadrícula de 4 módulos (`/register`, `/nurse-search`, `/nurse-list`, `/profile`), barra superior de búsqueda en vivo (`GET /nurse/search?q=...` con debounce de 250 ms), vista previa de los primeros 10 enfermeros con `+N more -> /nurse-list` y flujo completo de inspección rápida y baja segura en 2 pasos (`DELETE /nurse/{id}`).
+- **Directivas:** `@if` / `@else if` / `@else` (sesión, carga, errores, estado vacío y confirmación de borrado) y `@for` (KPIs, pasos del recorrido, módulos, resultados del popup y tarjetas de vista previa).
 
-**Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
+**Adaptabilidad Responsive (Ordenador, Tablet y Móvil — PR07 conectado a API):**
 
-|                              Ordenador (`1440x900`)                               |                              Tablet (`768x1024`)                              |                              Móvil (`390x844`)                               |
-| :-------------------------------------------------------------------------------: | :---------------------------------------------------------------------------: | :--------------------------------------------------------------------------: |
-| <img src="docs/screens/home/home-desktop.png" alt="Home Ordenador" width="310" /> | <img src="docs/screens/home/home-tablet.png" alt="Home Tablet" width="210" /> | <img src="docs/screens/home/home-mobile.png" alt="Home Móvil" width="125" /> |
+|                                     Ordenador (`1440x900`)                                     |                                  Tablet (`768x1024`)                                  |                                  Móvil (`390x844`)                                   |
+| :--------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------: |
+| <img src="docs/screens/home/home-api-auth-desktop.png" alt="Home API Ordenador" width="310" /> | <img src="docs/screens/home/home-api-tablet.png" alt="Home API Tablet" width="210" /> | <img src="docs/screens/home/home-api-mobile.png" alt="Home API Móvil" width="125" /> |
 
-**Estados Interactivos:**
+**Estados Interactivos (Invitado, Buscador en Vivo, Preview y Modal `<dialog>`):**
 
-|                            Turno Mañana (`Morning Shift`)                             |               Turno Noche (`(click)` -> `Night Shift` + `@switch`)                |
-| :-----------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
-| <img src="docs/screens/home/home-morning.png" alt="Home Morning Shift" width="330" /> | <img src="docs/screens/home/home-night.png" alt="Home Night Shift" width="330" /> |
+|                              Modo Invitado (`401` protegido)                               |                               Buscador en Vivo (`GET /nurse/search`)                                |                                        Preview de 10 Enfermeros                                        |                                        Confirmación de Baja (`<dialog>`)                                         |
+| :----------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/screens/home/home-api-guest-desktop.png" alt="Home invitado" width="200" /> | <img src="docs/screens/home/home-api-search-results.png" alt="Buscador en vivo Home" width="200" /> | <img src="docs/screens/home/home-api-auth-preview.png" alt="Preview 10 enfermeros Home" width="200" /> | <img src="docs/screens/home/home-api-delete-confirm.png" alt="Confirmación de borrado en 2 pasos" width="200" /> |
 
 ---
 
@@ -132,23 +132,23 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 ---
 
-### 4.3. Nurse List (`/nurse-list`) — Directorio de Enfermeros Registrados
+### 4.3. Nurse List (`/nurse-list`) — Panel de Gestión de Enfermeros (`#33`)
 
 - **Componente:** `NurseList` ([`nurse-list.component.html`](src/app/components/nurse-list/nurse-list.component.html) | [`nurse-list.component.ts`](src/app/components/nurse-list/nurse-list.component.ts))
-- **Funcionalidad:** muestra el catálogo de 10 enfermeros simulados (`MOCK_NURSES`), contadores en tiempo real (`10 of 10 Staff`, `7 On Duty`), filtros por turno (`All`, `Morning`, `Afternoon`, `Night`) y botón `Cycle Filter`. Al hacer clic en cualquier tarjeta (`selectNurse()`), actualiza el panel superior de inspección con correo, teléfono, planta y experiencia; el botón `×` (`clearSelection()`) muestra un placeholder `@else`.
-- **Directivas:** `@if` / `@else` (detalle vs placeholder y cuadrícula vs estado vacío), `@switch` (descripción del filtro y estado del enfermero) y `@for` (pestañas y tarjetas).
+- **Funcionalidad:** conectado en tiempo real a `GET /nurse/index` mediante `NurseService.getAll()` (verificado con más de 1.000 registros en Supabase PostgreSQL). Muestra imágenes de perfil deterministas (`Nurse.profileImageUrl`) e iniciales (`Nurse.initials`) sin exponer nunca contraseñas, cabecera KPI con hora de sincronización, filtro instantáneo por nombre/email/`#ID`, ordenación (`ID ↑`, `A–Z`, `Z–A`), selector **Cards / Table**, paginación inteligente (`12 / 24 / 48` filas), inspector lateral _sticky_ con botón `Copy Email` y manejo de estados de carga, vacío y error con sanitización HTML `5xx`.
+- **Directivas:** `@if` / `@else if` / `@else` (carga con skeletons, error offline, vacío, filtro sin resultados, Cards vs Table, inspector vs placeholder) y `@for` (opciones de orden, tarjetas/filas y controles de paginación).
 
-**Adaptabilidad Responsive (Ordenador, Tablet y Móvil):**
+**Adaptabilidad Responsive (Ordenador, Tablet y Móvil — PR07 conectado a API):**
 
-|                                       Ordenador (`1440x900`)                                        |                                       Tablet (`768x1024`)                                       |                                       Móvil (`390x844`)                                        |
-| :-------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
-| <img src="docs/screens/nurse-list/nurse-list-desktop.png" alt="Nurse List Ordenador" width="310" /> | <img src="docs/screens/nurse-list/nurse-list-tablet.png" alt="Nurse List Tablet" width="210" /> | <img src="docs/screens/nurse-list/nurse-list-mobile.png" alt="Nurse List Móvil" width="125" /> |
+|                                           Ordenador (`1440x900`)                                            |                                           Tablet (`768x1024`)                                           |                                           Móvil (`390x844`)                                            |
+| :---------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: |
+| <img src="docs/screens/nurse-list/nurse-list-api-desktop.png" alt="Nurse List API Ordenador" width="310" /> | <img src="docs/screens/nurse-list/nurse-list-api-tablet.png" alt="Nurse List API Tablet" width="210" /> | <img src="docs/screens/nurse-list/nurse-list-api-mobile.png" alt="Nurse List API Móvil" width="125" /> |
 
-**Estados Interactivos:**
+**Estados Interactivos (Tabla, Filtro/Orden, Placeholder y Error API):**
 
-|                                      Catálogo Completo (`All`)                                       |                                        Filtro Nocturno (`Night Shift`)                                         |                                       Enfermero Seleccionado (`Lucia`)                                       |
-| :--------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: |
-| <img src="docs/screens/nurse-list/02_nurse_list_default_all.png" alt="Nurse List All" width="240" /> | <img src="docs/screens/nurse-list/05_nurse_list_filter_night.png" alt="Nurse List Night Filter" width="240" /> | <img src="docs/screens/nurse-list/06_nurse_list_nurse_selected.png" alt="Nurse List Selected" width="240" /> |
+|                                         Vista Tabla (`Table`)                                          |                                      Filtro `Garcia` + `A–Z` + `Email Copied ✓`                                       |                                          Inspector Cerrado (`@else`)                                          |                                          Error API / Offline                                          |
+| :----------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
+| <img src="docs/screens/nurse-list/nurse-list-api-table-view.png" alt="Nurse List Tabla" width="200" /> | <img src="docs/screens/nurse-list/nurse-list-api-filter-sort.png" alt="Nurse List filtrado y ordenado" width="200" /> | <img src="docs/screens/nurse-list/nurse-list-api-placeholder.png" alt="Nurse List placeholder" width="200" /> | <img src="docs/screens/nurse-list/nurse-list-api-error.png" alt="Nurse List error API" width="200" /> |
 
 ---
 
@@ -170,6 +170,15 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 | :-------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------: |
 | <img src="docs/screens/nurse-search/nurse-search-api-validation-error.png" alt="Nurse Search consulta vacía" width="200" /> | <img src="docs/screens/nurse-search/nurse-search-api-loading.png" alt="Nurse Search cargando" width="200" /> | <img src="docs/screens/nurse-search/nurse-search-api-no-results.png" alt="Nurse Search sin resultados" width="200" /> | <img src="docs/screens/nurse-search/nurse-search-api-unavailable.png" alt="Nurse Search servidor no disponible" width="200" /> |
 
+### 4.5. Layout Compartido (`Navbar` / `Footer`) y Centro Diagnóstico (`ErrorPage`) (`#22`, `#23`)
+
+- **Componentes:** `Navbar` ([`navbar.component.html`](src/app/layout/navbar/navbar.component.html)), `Footer` ([`footer.component.html`](src/app/layout/footer/footer.component.html)) y `ErrorPage` ([`error-page.component.html`](src/app/components/error-page/error-page.component.html)).
+- **Funcionalidad:** cabecera global única con cambio `<picture>` responsive (`nurse-logo-wordmark-dark.svg` / `nurse-logo.svg`), navegación adaptada a `AuthService.isLoggedIn()` con menú móvil desplegable + backdrop + cierre con `Escape`, pie institucional compartido con acceso a `Diagnostics` y centro diagnóstico interactivo (`/error/404`, `/error/401`, `/error/403`, `/error/500`, `/error/offline` y fallback `**`).
+
+|                                  Navbar Autenticado y Menú Móvil (`#22`)                                  |                          Centro Diagnóstico `/error/404` (`#23`)                          |                          Centro Diagnóstico `/error/500` (`#23`)                          |
+| :-------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: |
+| <img src="docs/screens/brand-layout/layout-navbar-mobile-menu.png" alt="Menú móvil Navbar" width="145" /> | <img src="docs/screens/brand-layout/error-404-desktop.png" alt="Error 404" width="280" /> | <img src="docs/screens/brand-layout/error-500-desktop.png" alt="Error 500" width="280" /> |
+
 ---
 
 ## 5. Arquitectura y Flujo de Navegación
@@ -178,26 +187,35 @@ Todos los componentes comparten variables CSS globales (`--ns-*`) definidas en [
 
 ```mermaid
 flowchart LR
-    Root["/ (root) & ** (fallback)"] -->|redirectTo| Home["/home - Home: Portal y Selector de Turno"]
-    Home -->|RouterLink| Register["/register - Register: Alta de personal con POST /nurse"]
+    Root["/ (root)"] -->|redirectTo| Home["/home - Home: Portal, Buscador y Preview"]
+    Home <-->|RouterLink| Register["/register - Register: Alta de personal (POST /nurse)"]
     Register <-->|RouterLink y redirección tras 201| Login["/login - Login: Acceso con la API"]
     Home <-->|RouterLink| Login
-    Home <-->|RouterLink| List["/nurse-list - NurseList: Directorio de Enfermeros"]
-    Home <-->|RouterLink| Search["/nurse-search - NurseSearch: Búsqueda por Nombre"]
+    Home <-->|RouterLink + authGuard| List["/nurse-list - NurseList: Panel de Gestión API"]
+    Home <-->|RouterLink + authGuard| Search["/nurse-search - NurseSearch: Búsqueda API"]
+    Home <-->|RouterLink + authGuard| Profile["/profile - Profile: Perfil y Baja"]
+    Home -.->|Rutas /error/:code y **| Error["/error/:code - ErrorPage: Centro Diagnóstico"]
 ```
 
-### 5.2. Arquitectura de Componentes y Datos Simulados
+### 5.2. Arquitectura de Componentes, Layout y Servicios
 
 ```mermaid
 graph TD
-    App["App (app.component.html) - router-outlet"] --> Home["Home - WardShift signals"]
+    App["App (app.component.html) - Navbar + main + Footer"] --> Home["Home - HomeSearchBar + HomeNursePreview + HomeNurseDialog"]
+    App --> Register["Register - NurseService.create()"]
     App --> Login["Login - NurseService.login() + AuthService"]
-    App --> List["NurseList - FilterShift + selectedNurse signals"]
-    App --> Search["NurseSearch - NurseService.search() + results signal"]
+    App --> List["NurseList - NurseService.getAll() + Inspector"]
+    App --> Search["NurseSearch - NurseService.search()"]
+    App --> Profile["Profile - NurseService.update()/delete()"]
+    App --> Error["ErrorPage - 404 / 401 / 403 / 500 / Offline"]
 
-    Model["models/nurse.model.ts - Nurse | ShiftType | NurseStatus"] --> Mock["mocks/nurses.mock.ts - MOCK_NURSES (10 registros)"]
-    Mock --> List
-    Styles["styles.css + public/nurse-logo.png - Tokens --ns-* e Identidad Visual"] -.-> App
+    Model["models/nurse.model.ts - Clase Nurse + profileImageUrl"] --> Services["services/ - NurseService + AuthService + authGuard"]
+    Services --> Home
+    Services --> Login
+    Services --> List
+    Services --> Search
+    Services --> Profile
+    Styles["styles.css + public/ SVG - Tokens --ns-* e Identidad Visual"] -.-> App
 ```
 
 ### 5.3. Diagrama de Flujo: Autenticación y Control de Intentos (`Login`)
@@ -221,28 +239,24 @@ flowchart TD
     Unavailable --> FillCreds
 ```
 
-### 5.4. Diagrama de Flujo: Directorio y Filtrado por Turno (`Nurse List`)
+### 5.4. Diagrama de Flujo: Panel de Gestión conectado a la API (`Nurse List`)
 
 ```mermaid
 flowchart TD
-    StartList(["Inicio: Usuario accede a /nurse-list"]) --> LoadData["Cargar MOCK_NURSES (10 registros) y métricas"]
-    LoadData --> DefaultView["Filtro activo: 'All' / Panel superior: placeholder (@else)"]
-    DefaultView --> UserAction{"Acción del Usuario"}
+    StartList(["Inicio: Usuario autenticado accede a /nurse-list"]) --> FetchApi["NurseService.getAll() - GET /api/nurse/index"]
+    FetchApi -- "Cargando" --> Skeleton["Mostrar skeleton-grid y barra progress (@if)"]
+    FetchApi -- "Error 0 / 5xx" --> ErrState["Sanitizar HTML 5xx, mostrar error-offline.svg y 'Retry Connection'"]
+    ErrState --> FetchApi
+    FetchApi -- "200 [] vacío" --> EmptyDir["Mostrar estado vacío (@else if) y 'Reload Directory'"]
+    FetchApi -- "200 con registros" --> Ready["Renderizar KPIs, avatares deterministas y primer registro en Inspector"]
+    Ready --> UserAction{"Acción del Usuario"}
 
-    UserAction -- "Pulsar pestaña de turno" --> ApplyFilter["selectFilter(shift): Actualizar activeFilter signal"]
-    UserAction -- "Pulsar botón 'Cycle Filter'" --> CycleFilter["cycleFilter(): Avanzar al siguiente turno cíclicamente"]
-
-    ApplyFilter --> EvalSwitch["Evaluar @switch (activeFilter) y filtrar personal"]
-    CycleFilter --> EvalSwitch
-
-    EvalSwitch --> CheckCount{"¿filteredNurses().length > 0?"}
-    CheckCount -- "No" --> EmptyState["Mostrar estado vacío (@else) y botón 'Reset Filter'"]
-    CheckCount -- "Sí" --> RenderGrid["Renderizar cuadrícula con @for e insignias de turno"]
-
-    UserAction -- "Pulsar tarjeta de enfermero" --> SelectNurse["selectNurse(nurse): Asignar selectedNurse signal"]
-    SelectNurse --> ShowDetail["Renderizar panel de inspección (@if) con ficha completa"]
-    ShowDetail --> ClearNurse["Pulsar botón '×' (clearSelection)"]
-    ClearNurse --> DefaultView
+    UserAction -- "Escribir en Quick Filter" --> Filter["Filtrar por nombre, email o #ID"]
+    UserAction -- "Cambiar orden (ID / A-Z / Z-A)" --> Sort["Recalcular filteredNurses() y volver a página 1"]
+    UserAction -- "Alternar Cards / Table" --> Mode["Cambiar vista con setViewMode()"]
+    UserAction -- "Cambiar página o tamaño (12/24/48)" --> Page["Recalcular paginatedNurses()"]
+    UserAction -- "Pulsar tarjeta o fila" --> Inspect["Actualizar selectedNurse() e Inspector sticky"]
+    Inspect -- "Copiar email / Cerrar ×" --> Ready
 ```
 
 ### 5.5. Diagrama de Flujo: Búsqueda contra la API (`Nurse Search`)
@@ -309,7 +323,7 @@ Cada `push` y Pull Request hacia `staging` o `main` ejecuta estos workflows (`.g
 | **Angular**        | `^22.2.0`            | Componentes standalone, `@if` / `@switch` / `@for`, Signals y `@angular/router`. |
 | **TypeScript**     | `~6.0.2`             | Tipado estricto (`tsconfig.json`) de componentes, modelos y mocks.               |
 | **RxJS**           | `~7.8.0`             | Utilidades reactivas base del ecosistema Angular.                                |
-| **Vitest + jsdom** | `^5.0.0` / `^30.0.0` | Suite de pruebas unitarias de los 5 archivos `.spec.ts` (`28/28` tests).         |
+| **Vitest + jsdom** | `^5.0.0` / `^30.0.0` | Suite de pruebas unitarias de los 16 archivos `.spec.ts` (`179/179` tests).      |
 | **Prettier**       | `^3.8.1`             | Formateo consistente para TypeScript y plantillas Angular (`.prettierrc`).       |
 
 ### Instalación y Ejecución Local
@@ -375,10 +389,13 @@ Nurse-Simulator-Frontend/
 │   │   └── DOCUMENTATION_EN.md         # Complete technical documentation in English
 │   ├── screens/                        # Evidencias gráficas unificadas por pantalla
 │   │   ├── api-proxy/                  # Evidencias del proxy /api y HttpClient (#20)
-│   │   ├── home/                       # Capturas de Home (3 PNGs)
+│   │   ├── brand-layout/               # Evidencias de Navbar, Footer y ErrorPage (#22, #23)
+│   │   ├── home/                       # Capturas de Home (PR06 y home-api-* de #24)
 │   │   ├── login/                      # Capturas de Login (PR06 y login-api-* de #32)
-│   │   ├── nurse-list/                 # Capturas de Nurse List (13 PNGs)
-│   │   └── nurse-search/               # Capturas de Nurse Search (6 PNGs)
+│   │   ├── nurse-list/                 # Capturas de Nurse List (PR06 y nurse-list-api-* de #33)
+│   │   ├── nurse-search/               # Capturas de Nurse Search (PR06 y nurse-search-api-* de #26)
+│   │   ├── profile/                    # Capturas de Profile (#27)
+│   │   └── register/                   # Capturas de Register (#25)
 │   └── tutorials/                      # Evidencias de ejercicios angular.dev
 ├── public/
 │   ├── icons/                          # 30 iconos SVG personalizados del Pokémon enfermera
@@ -396,14 +413,22 @@ Nurse-Simulator-Frontend/
 │   ├── app/
 │   │   ├── components/
 │   │   │   ├── error-page/             # Páginas diagnósticas 404/401/403/500/Offline (#23)
-│   │   │   ├── home/                   # Pantalla Home (#2)
-│   │   │   ├── login/                  # Pantalla Login (#3)
-│   │   │   ├── nurse-list/             # Pantalla Nurse List (#4)
-│   │   │   └── nurse-search/           # Pantalla Nurse Search (#5)
-│   │   ├── mocks/
-│   │   │   └── nurses.mock.ts          # Dataset simulado MOCK_NURSES
+│   │   │   ├── home/                   # Home + home-search-bar + home-nurse-preview + home-nurse-dialog (#24)
+│   │   │   ├── login/                  # Pantalla Login conectada a API (#32)
+│   │   │   ├── nurse-list/             # Panel de Gestión Nurse List conectado a API (#33)
+│   │   │   ├── nurse-search/           # Pantalla Nurse Search conectada a API (#26)
+│   │   │   ├── profile/                # Pantalla Profile: ver, editar y eliminar cuenta (#27)
+│   │   │   └── register/               # Pantalla Register con POST /nurse (#25)
+│   │   ├── guards/
+│   │   │   └── auth.guard.ts           # Protección de rutas autenticadas (#21)
+│   │   ├── layout/
+│   │   │   ├── footer/                 # Pie de página compartido (#22)
+│   │   │   └── navbar/                 # Barra de navegación compartida responsive (#22)
 │   │   ├── models/
-│   │   │   └── nurse.model.ts          # Clase Nurse alineada con Backend
+│   │   │   └── nurse.model.ts          # Clase Nurse + avatares deterministas (#19, #33)
+│   │   ├── services/
+│   │   │   ├── auth.service.ts         # Estado de sesión en signals + sessionStorage (#21)
+│   │   │   └── nurse.service.ts        # Cliente REST centralizado hacia Symfony (#21)
 │   │   ├── app.component.css
 │   │   ├── app.component.html          # Shell raíz con <router-outlet />
 │   │   ├── app.component.spec.ts
